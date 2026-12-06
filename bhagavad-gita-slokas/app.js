@@ -1,0 +1,404 @@
+(function () {
+  const DATA = window.GITA_DATA;
+  const STORAGE_KEY = 'bhagavad_gita_slokas_mastered_v1';
+
+  const masteredIds = new Set();
+  try {
+    const storedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(storedIds)) {
+      for (const verse of DATA.shlokas) {
+        if (storedIds.includes(verse.id)) masteredIds.add(verse.id);
+      }
+    }
+  } catch {
+    // Continue in memory when saved progress is corrupt or storage is unavailable.
+  }
+  let filteredShlokas = [...DATA.shlokas];
+  let currentIndex = 0;
+  let triggerMode = true; // true = First-Word Trigger mode, false = Full Verse
+  let revealed = false;
+  let verseScale = 1;
+  let presIndex = 0;
+
+  // DOM References
+  const progressCountEl = document.getElementById('progress-count');
+  const scopeSelect = document.getElementById('scope-select');
+  const btnModeTrigger = document.getElementById('btn-mode-trigger');
+  const btnModeFull = document.getElementById('btn-mode-full');
+  const flashcardEl = document.getElementById('flashcard');
+
+  function saveMastered() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+    } catch {
+      progressCountEl.title = 'यो ब्राउजरमा प्रगति स्थायी रूपमा सुरक्षित गर्न सकिएन।';
+    }
+    updateProgressUI();
+  }
+
+  function updateProgressUI() {
+    progressCountEl.textContent = `${masteredIds.size} / ${DATA.shlokas.length}`;
+  }
+
+  // Populate Scope Filter (All, Days 1-14, Themes 1-7)
+  function initFilters() {
+    const dayGroup = document.createElement('optgroup');
+    dayGroup.label = '१४-दिने तालिका अनुसार';
+    DATA.schedule.forEach((d) => {
+      const opt = document.createElement('option');
+      opt.value = `day-${d.day}`;
+      opt.textContent = `${d.title} (${d.ids.length} श्लोक)`;
+      dayGroup.appendChild(opt);
+    });
+    scopeSelect.appendChild(dayGroup);
+
+    const themeGroup = document.createElement('optgroup');
+    themeGroup.label = 'विषय अनुसार';
+    DATA.themes.forEach((t) => {
+      const opt = document.createElement('option');
+      opt.value = `theme-${t.id}`;
+      opt.textContent = t.title;
+      themeGroup.appendChild(opt);
+    });
+    scopeSelect.appendChild(themeGroup);
+
+    // Also populate Reference Theme Filter
+    const refThemeSelect = document.getElementById('ref-theme-select');
+    DATA.themes.forEach((t) => {
+      const opt = document.createElement('option');
+      opt.value = String(t.id);
+      opt.textContent = t.title;
+      refThemeSelect.appendChild(opt);
+    });
+  }
+
+  function applyScopeFilter(val) {
+    if (val === 'all') {
+      filteredShlokas = [...DATA.shlokas];
+    } else if (val.startsWith('day-')) {
+      const dayNum = Number(val.split('-')[1]);
+      const dayObj = DATA.schedule.find((d) => d.day === dayNum);
+      filteredShlokas = dayObj
+        ? dayObj.ids.map((id) => DATA.shlokas.find((s) => s.id === id))
+        : [...DATA.shlokas];
+    } else if (val.startsWith('theme-')) {
+      const themeId = Number(val.split('-')[1]);
+      filteredShlokas = DATA.shlokas.filter((s) => s.theme === themeId);
+    }
+    currentIndex = 0;
+    revealed = false;
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    if (!filteredShlokas.length) return;
+    const item = filteredShlokas[currentIndex];
+    const themeObj = DATA.themes.find((t) => t.id === item.theme);
+    const isDone = masteredIds.has(item.id);
+
+    document.getElementById('card-ref').textContent = `श्लोक ${item.id} (${item.ref}) • ${currentIndex + 1}/${filteredShlokas.length}`;
+    document.getElementById('card-theme').textContent = themeObj ? themeObj.title : '';
+
+    const triggerBox = document.getElementById('trigger-box');
+    const verseDisplay = document.getElementById('verse-display');
+
+    if (triggerMode && !revealed) {
+      triggerBox.style.display = 'block';
+      verseDisplay.style.display = 'none';
+      document.getElementById('trigger-words').textContent = `${item.trigger} (${item.ref})`;
+    } else {
+      triggerBox.style.display = 'none';
+      verseDisplay.style.display = 'block';
+      document.getElementById('card-sanskrit').textContent = item.sanskrit;
+      document.getElementById('card-meaning').textContent = item.meaning;
+      document.getElementById('card-tip').textContent = item.tip;
+    }
+
+    const masteredBtn = document.getElementById('btn-mastered');
+    masteredBtn.textContent = isDone ? 'कण्ठस्थ भयो ✓' : 'कण्ठस्थ चिन्ह लगाउनुहोस्';
+    masteredBtn.classList.toggle('is-mastered', isDone);
+  }
+
+  function nextCard() {
+    currentIndex = (currentIndex + 1) % filteredShlokas.length;
+    revealed = false;
+    renderFlashcard();
+  }
+
+  function prevCard() {
+    currentIndex = (currentIndex - 1 + filteredShlokas.length) % filteredShlokas.length;
+    revealed = false;
+    renderFlashcard();
+  }
+
+  // Swipe gestures for Flashcard
+  let touchStartX = 0;
+  flashcardEl.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  flashcardEl.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 48) {
+      if (dx < 0) nextCard();
+      else prevCard();
+    }
+  }, { passive: true });
+
+  // Render Chanting List with Cadence Highlights
+  function renderChanting() {
+    const container = document.getElementById('chant-list');
+    container.innerHTML = '';
+    DATA.shlokas.forEach((s) => {
+      const card = document.createElement('div');
+      card.className = 'chant-item';
+      const highlighted = s.cadence
+        .replace(/\|\|/g, '<span class="cadence-bar">||</span>')
+        .replace(/\|/g, '<span class="cadence-bar">|</span>');
+
+      card.innerHTML = `
+        <div class="chant-item-head">
+          <strong>श्लोक ${s.id} (${s.ref})</strong>
+          <span>दिन ${s.day}</span>
+        </div>
+        <div class="chant-text">${highlighted}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // Render 14-Day Schedule & Transition Bridges
+  function renderSchedule() {
+    const listEl = document.getElementById('schedule-list');
+    listEl.innerHTML = '';
+
+    DATA.schedule.forEach((d) => {
+      const doneCount = d.ids.filter((id) => masteredIds.has(id)).length;
+      const card = document.createElement('div');
+      card.className = 'day-card';
+
+      const pillsHtml = d.ids
+        .map((id) => {
+          const s = DATA.shlokas.find((item) => item.id === id);
+          const done = masteredIds.has(id);
+          return `<button class="verse-pill ${done ? 'done' : ''}" data-jump-id="${id}">
+            ${done ? '✓' : '○'} ${s.id}. (${s.ref})
+          </button>`;
+        })
+        .join('');
+
+      const reviewHtml = d.review.length
+        ? `<div class="review-note">पुनरावृत्ति (Review): श्लोक ${d.review.join(', ')}</div>`
+        : '';
+
+      card.innerHTML = `
+        <div class="day-card-header">
+          <div class="day-title">${d.title}</div>
+          <div class="day-status">${doneCount}/${d.ids.length} कण्ठस्थ</div>
+        </div>
+        <div class="pill-list">${pillsHtml}</div>
+        ${reviewHtml}
+      `;
+      listEl.appendChild(card);
+    });
+
+    listEl.querySelectorAll('[data-jump-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = Number(btn.getAttribute('data-jump-id'));
+        scopeSelect.value = 'all';
+        filteredShlokas = [...DATA.shlokas];
+        currentIndex = filteredShlokas.findIndex((s) => s.id === targetId);
+        revealed = false;
+        switchTab('practice');
+        renderFlashcard();
+      });
+    });
+
+    const bridgesEl = document.getElementById('bridges-list');
+    bridgesEl.innerHTML = '';
+    DATA.bridges.forEach((b) => {
+      const div = document.createElement('div');
+      div.className = 'bridge-card';
+      div.innerHTML = `
+        <div class="bridge-label">${b.from}</div>
+        <div class="bridge-quote">“${b.text}”</div>
+      `;
+      bridgesEl.appendChild(div);
+    });
+  }
+
+  // Render Full Reference Library
+  function renderReference() {
+    const query = document.getElementById('ref-search').value.trim().toLowerCase();
+    const themeFilter = document.getElementById('ref-theme-select').value;
+    const container = document.getElementById('ref-list');
+    container.innerHTML = '';
+
+    const results = DATA.shlokas.filter((s) => {
+      const matchesTheme = themeFilter === 'all' || String(s.theme) === themeFilter;
+      const matchesQuery =
+        !query ||
+        s.sanskrit.toLowerCase().includes(query) ||
+        s.meaning.toLowerCase().includes(query) ||
+        s.ref.includes(query) ||
+        String(s.id) === query;
+      return matchesTheme && matchesQuery;
+    });
+
+    results.forEach((s) => {
+      const card = document.createElement('div');
+      card.className = 'ref-card';
+      card.innerHTML = `
+        <div class="ref-card-top">
+          <span class="badge-ref">श्लोक ${s.id} (${s.ref})</span>
+          <button class="copy-mini-btn" data-copy-id="${s.id}">प्रतिलिपि (Copy)</button>
+        </div>
+        <div class="sanskrit-verse" style="text-align:left;padding:4px 0;">${s.sanskrit}</div>
+        <div class="meaning-box"><span class="meaning-label">भावार्थ:</span>${s.meaning}</div>
+        <div class="tip-box"><strong>कण्ठस्थ सूत्र:</strong> ${s.tip}</div>
+      `;
+      container.appendChild(card);
+    });
+
+    container.querySelectorAll('[data-copy-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const s = DATA.shlokas.find((item) => item.id === Number(btn.getAttribute('data-copy-id')));
+        const text = `${s.sanskrit}
+(${s.ref})
+भावार्थ: ${s.meaning}`;
+        navigator.clipboard?.writeText(text);
+        btn.textContent = 'कपी भयो ✓';
+        setTimeout(() => (btn.textContent = 'प्रतिलिपि (Copy)'), 1500);
+      });
+    });
+  }
+
+  // Presentation Mode
+  function openPresentation() {
+    presIndex = 0;
+    document.getElementById('pres-overlay').classList.add('open');
+    renderPresentationSlide();
+  }
+
+  function renderPresentationSlide() {
+    const s = DATA.shlokas[presIndex];
+    const themeObj = DATA.themes.find((t) => t.id === s.theme);
+    document.getElementById('pres-counter').textContent = `${presIndex + 1} / ${DATA.shlokas.length} • अध्याय ${s.ref}`;
+    document.getElementById('pres-theme').textContent = themeObj ? themeObj.title : '';
+    document.getElementById('pres-sanskrit').textContent = s.sanskrit;
+    document.getElementById('pres-meaning').textContent = s.meaning;
+  }
+
+  // Voice Memo Recorder
+  async function toggleRecording() { await window.chantStudio.toggleRecording(); }
+
+  // Tab Navigation
+  function switchTab(tabName) {
+    document.querySelectorAll('.view-panel').forEach((p) => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+    document.getElementById(`view-${tabName}`).classList.add('active');
+    document.querySelector(`.tab-btn[data-tab="${tabName}"]`).classList.add('active');
+
+    if (tabName === 'schedule') renderSchedule();
+    if (tabName === 'reference') renderReference();
+  }
+
+  // Event Listeners
+  scopeSelect.addEventListener('change', (e) => applyScopeFilter(e.target.value));
+
+  btnModeTrigger.addEventListener('click', () => {
+    triggerMode = true;
+    revealed = false;
+    btnModeTrigger.classList.add('active');
+    btnModeFull.classList.remove('active');
+    renderFlashcard();
+  });
+
+  btnModeFull.addEventListener('click', () => {
+    triggerMode = false;
+    btnModeFull.classList.add('active');
+    btnModeTrigger.classList.remove('active');
+    renderFlashcard();
+  });
+
+  document.getElementById('btn-reveal').addEventListener('click', () => {
+    revealed = true;
+    renderFlashcard();
+  });
+
+  document.getElementById('btn-prev').addEventListener('click', prevCard);
+  document.getElementById('btn-next').addEventListener('click', nextCard);
+
+  document.getElementById('btn-mastered').addEventListener('click', () => {
+    const item = filteredShlokas[currentIndex];
+    if (masteredIds.has(item.id)) masteredIds.delete(item.id);
+    else masteredIds.add(item.id);
+    saveMastered();
+    renderFlashcard();
+  });
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+  });
+
+  document.getElementById('btn-record').addEventListener('click', toggleRecording);
+
+  document.getElementById('font-dec').addEventListener('click', () => {
+    verseScale = Math.max(0.85, +(verseScale - 0.08).toFixed(2));
+    document.documentElement.style.setProperty('--verse-scale', verseScale);
+  });
+  document.getElementById('font-reset').addEventListener('click', () => {
+    verseScale = 1;
+    document.documentElement.style.setProperty('--verse-scale', verseScale);
+  });
+  document.getElementById('font-inc').addEventListener('click', () => {
+    verseScale = Math.min(1.4, +(verseScale + 0.08).toFixed(2));
+    document.documentElement.style.setProperty('--verse-scale', verseScale);
+  });
+
+  document.getElementById('ref-search').addEventListener('input', renderReference);
+  document.getElementById('ref-theme-select').addEventListener('change', renderReference);
+  document.getElementById('btn-open-pres').addEventListener('click', openPresentation);
+  document.getElementById('btn-close-pres').addEventListener('click', () => {
+    document.getElementById('pres-overlay').classList.remove('open');
+  });
+  document.getElementById('pres-prev').addEventListener('click', () => {
+    presIndex = (presIndex - 1 + DATA.shlokas.length) % DATA.shlokas.length;
+    renderPresentationSlide();
+  });
+  document.getElementById('pres-next').addEventListener('click', () => {
+    presIndex = (presIndex + 1) % DATA.shlokas.length;
+    renderPresentationSlide();
+  });
+
+  // PWA Install Prompt Handling
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('btn-install-pwa');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.classList.add('visible');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.classList.remove('visible');
+  });
+
+  // Register Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(error => console.warn('Offline setup failed', error));
+    });
+  }
+
+  // Initialize App
+  initFilters();
+  updateProgressUI();
+  renderFlashcard();
+  renderChanting();
+})();

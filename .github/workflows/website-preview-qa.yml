@@ -10,6 +10,8 @@ on:
       - 'service-worker.js'
       - '.github/workflows/website-preview-qa.yml'
       - 'tests/website-qa.mjs'
+      - 'tests/gita-qa.mjs'
+      - 'bhagavad-gita-slokas/**'
       - 'sitemap.xml'
       - 'scripts/audit_site.py'
   workflow_dispatch:
@@ -42,6 +44,8 @@ jobs:
           echo $! > /tmp/sattva-preview.pid
       - name: Run responsive and PWA browser checks
         run: node tests/website-qa.mjs
+      - name: Run Bhagavad Gītā app browser checks
+        run: node tests/gita-qa.mjs
       - name: Upload screenshots and browser report
         if: always()
         uses: actions/upload-artifact@v4
