@@ -35,3 +35,7 @@ The 19 additions cover defined gaps in the first 31 verses. The selection follow
 | Speech and deliberation | 17.15 articulates the discipline of speech. 18.63 invites full consideration before action and provides a counterpoint to the anthology’s existing conclusion at 18.66. |
 
 The Sanskrit of each new verse was checked against the [IIT Kanpur Gita Supersite](https://www.gitasupersite.iitk.ac.in/srimad?language=dv&field_chapter_value=13&field_nsutra_value=2) and [the Sanskrit verse dataset at a pinned revision](https://github.com/gita/gita/blob/c6fce39595445768876ddbb8d1268a9c935e1d2b/data/verse.json), disregarding punctuation, line wrapping, and speaker labels. The app follows those sources in numbering the field-and-knower verse 13.2. The Nepali glosses and rehearsal cues were written for the app.
+
+## Pāda-by-pāda reading
+
+Practice, chanting, reference, presentation, and revealed recall each display four metrical quarters. A small gap separates the two halves. The 47 anuṣṭubh verses have eight syllables per pāda. Verses 2.20, 2.22 and 11.32 have eleven and are labeled as belonging to the triṣṭubh family. Some break points display sandhi resolved across a pāda boundary for recitation. The running Sanskrit remains the basis for copying and typed recall.

@@ -501,9 +501,20 @@ html, body {
   white-space: pre-line;
 }
 
-.cadence-bar {
-  color: var(--accent-saffron);
-  font-weight: 700;
+/* Start each metrical unit on its own line and separate the two halves. */
+.pada-meter {
+  display: block;
+  font: 600 0.78rem/1.5 var(--font-sans);
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+.pada-line {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pada-second-half {
+  margin-top: 0.5em;
 }
 
 /* Practice Schedule & Transition Bridges */
@@ -661,6 +672,7 @@ html, body {
 
 .presentation-overlay.open {
   display: flex;
+  overflow-y: auto;
 }
 
 .pres-top {

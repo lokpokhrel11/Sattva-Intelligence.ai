@@ -109,7 +109,7 @@
     } else {
       triggerBox.style.display = 'none';
       verseDisplay.style.display = 'block';
-      document.getElementById('card-sanskrit').textContent = item.sanskrit;
+      window.GitaPada.render(document.getElementById('card-sanskrit'), item);
       document.getElementById('card-meaning').textContent = item.meaning;
       document.getElementById('card-tip').textContent = item.tip;
     }
@@ -152,17 +152,14 @@
     DATA.shlokas.forEach((s) => {
       const card = document.createElement('div');
       card.className = 'chant-item';
-      const highlighted = s.cadence
-        .replace(/\|\|/g, '<span class="cadence-bar">||</span>')
-        .replace(/\|/g, '<span class="cadence-bar">|</span>');
-
       card.innerHTML = `
         <div class="chant-item-head">
           <strong>श्लोक ${s.id} (${s.ref})</strong>
           <span>दिन ${s.day}</span>
         </div>
-        <div class="chant-text">${highlighted}</div>
+        <div class="chant-text"></div>
       `;
+      window.GitaPada.render(card.querySelector('.chant-text'), s);
       container.appendChild(card);
     });
   }
@@ -254,10 +251,11 @@
           <span class="badge-ref">श्लोक ${s.id} (${s.ref})</span>
           <button class="copy-mini-btn" data-copy-id="${s.id}">प्रतिलिपि (Copy)</button>
         </div>
-        <div class="sanskrit-verse" style="text-align:left;padding:4px 0;">${s.sanskrit}</div>
+        <div class="sanskrit-verse" style="text-align:left;padding:4px 0;"></div>
         <div class="meaning-box"><span class="meaning-label">भावार्थ:</span>${s.meaning}</div>
         <div class="tip-box"><strong>कण्ठस्थ सूत्र:</strong> ${s.tip}</div>
       `;
+      window.GitaPada.render(card.querySelector('.sanskrit-verse'), s);
       container.appendChild(card);
     });
 
@@ -286,7 +284,7 @@
     const themeObj = DATA.themes.find((t) => t.id === s.theme);
     document.getElementById('pres-counter').textContent = `${presIndex + 1} / ${DATA.shlokas.length} • अध्याय ${s.ref}`;
     document.getElementById('pres-theme').textContent = themeObj ? themeObj.title : '';
-    document.getElementById('pres-sanskrit').textContent = s.sanskrit;
+    window.GitaPada.render(document.getElementById('pres-sanskrit'), s);
     document.getElementById('pres-meaning').textContent = s.meaning;
   }
 
