@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Bhagavad Gītā Ślokas</title>
-  <meta name="description" content="श्रीमद्भगवद्गीताका ३१ महत्वपूर्ण दार्शनिक तथा आध्यात्मिक श्लोकहरू — कण्ठस्थ अभ्यास तथा प्रवचन मार्गदर्शिका" />
+  <meta name="description" content="श्रीमद्भगवद्गीताका ५० महत्वपूर्ण दार्शनिक तथा आध्यात्मिक श्लोकहरू — कण्ठस्थ अभ्यास तथा प्रवचन मार्गदर्शिका" />
   <meta name="theme-color" content="#B84A27" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -32,7 +32,7 @@
         <button id="btn-install-pwa" class="install-btn" type="button">+ Install App</button>
         <div class="progress-pill" title="कण्ठस्थ भएका श्लोकहरू">
           <span>कण्ठस्थ:</span>
-          <span id="progress-count">0 / 31</span>
+          <span id="progress-count">0 / 50</span>
         </div>
       </div>
     </div>
@@ -40,14 +40,14 @@
 
   <main class="main-content">
 <section id="view-memory" class="view-panel">
-<article class="flashcard memory-panel"><h2>कण्ठस्थ साधना</h2><p>पूर्ण गीता लक्ष्य: ७०० श्लोक। हाल उपलब्ध: ३१ चयनित श्लोक (पूर्ण अध्याय होइनन्)।</p><p id="mem-stats" aria-live="polite"></p>
+<article class="flashcard memory-panel"><h2>कण्ठस्थ साधना</h2><p>पूर्ण गीता लक्ष्य: ७०० श्लोक। हाल उपलब्ध: ५० चयनित श्लोक (पूर्ण अध्याय होइनन्)।</p><p id="mem-stats" aria-live="polite"></p>
 <div class="memory-controls"><label>अध्याय<select id="mem-chapter"><option value="all">सबै उपलब्ध</option></select></label><label>सत्र<select id="mem-session"><option value="new">नयाँ श्लोक</option><option value="due">आजको पुनरावृत्ति</option><option value="all">क्रमिक अभ्यास</option></select></label><label>नयाँ श्लोक प्रति सत्र<select id="mem-limit"><option>2</option><option>3</option><option>5</option><option>10</option></select></label><button id="mem-start">सत्र सुरु</button></div>
 <p id="mem-empty"></p><div id="mem-exercise"><p id="mem-ref"></p><label>अभ्यास विधि<select id="mem-mode"><option value="read">पूर्ण पाठ</option><option value="first">प्रथम शब्द</option><option value="line">पहिलो हरफ</option><option value="blank">रिक्त स्थान</option><option value="recall">पूर्ण स्मरण</option></select></label><div id="mem-prompt" class="sanskrit-verse" lang="sa"></div><p id="mem-meaning"></p><div class="memory-controls"><button id="mem-hint">सङ्केत</button><button id="mem-reveal">मूल पाठ</button><button id="mem-skip">पछि अभ्यास</button></div><label>लेखेर स्मरण जाँच<textarea id="mem-answer" rows="4" lang="sa" placeholder="स्मरणबाट श्लोक लेख्नुहोस्"></textarea></label><button id="mem-check">पाठ तुलना</button><p id="mem-feedback" aria-live="polite"></p><div id="mem-ratings" hidden><p>मूल पाठसँग तुलना गरी आफ्नो स्मरण मूल्याङ्कन गर्नुहोस्।</p><div class="memory-controls"><button data-memory-rating="0">बिर्सिएँ</button><button data-memory-rating="1">कठिन</button><button data-memory-rating="2">स्मरण भयो</button></div></div></div><hr><div class="memory-controls"><button id="mem-export">Backup</button><label>Backup पुनर्स्थापना<input id="mem-import" type="file" accept="application/json"></label></div><p id="mem-status" aria-live="polite"></p></article></section>
     <!-- TAB 1: PRACTICE FLASHCARDS -->
     <section id="view-practice" class="view-panel active">
       <div class="filter-row">
         <select id="scope-select" class="select-control" aria-label="अभ्यास समूह छान्नुहोस्">
-          <option value="all">सबै ३१ श्लोकहरू (क्रमशः)</option>
+          <option value="all">सबै ५० श्लोकहरू (क्रमशः)</option>
         </select>
         <div class="mode-toggle" role="group" aria-label="अभ्यास मोड">
           <button id="btn-mode-trigger" class="active" type="button">प्रथम शब्द</button>
@@ -116,9 +116,9 @@
       <div id="chant-list"></div>
     </section>
 
-    <!-- TAB 3: 14-DAY SCHEDULE & TRANSITION BRIDGES -->
+    <!-- TAB 3: PRACTICE SCHEDULE & TRANSITION BRIDGES -->
     <section id="view-schedule" class="view-panel">
-      <h2 class="section-heading">१४-दिने कण्ठस्थ अभ्यास तालिका</h2>
+      <h2 class="section-heading">२२-दिने कण्ठस्थ अभ्यास तालिका</h2>
       <div id="schedule-list"></div>
 
       <h2 class="section-heading" style="margin-top:22px;">प्रवचन सूत्र (विषय जोड्ने वाक्यहरू)</h2>
@@ -141,7 +141,7 @@
   <!-- FULLSCREEN PRESENTATION MODAL -->
   <div id="pres-overlay" class="presentation-overlay" role="dialog" aria-modal="true" aria-label="प्रवचन मोड">
     <div class="pres-top">
-      <span id="pres-counter" class="badge-ref">1 / 31</span>
+      <span id="pres-counter" class="badge-ref">1 / 50</span>
       <button id="btn-close-pres" class="nav-btn" type="button">बन्द गर्नुहोस् ✕</button>
     </div>
     <div class="pres-body">
@@ -167,7 +167,7 @@
     </button>
     <button class="tab-btn" data-tab="schedule" type="button">
       <span class="tab-icon">📅</span>
-      <span>१४-दिने तालिका</span>
+      <span>२२-दिने तालिका</span>
     </button>
     <button class="tab-btn" data-tab="reference" type="button">
       <span class="tab-icon">📖</span>
