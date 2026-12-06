@@ -42,12 +42,28 @@ try {
   assert.equal(schedule.length, 22);
   assert.deepEqual(schedule.at(-1).ids, corpus.map(verse => verse.id));
   for (const verse of corpus.slice(31)) assert(schedule.find(day => day.day === verse.day).ids.includes(verse.id));
+  const readings = await page.evaluate(() => window.GITA_DATA.shlokas.map(window.GitaPada.lines));
+  const stripSpacing = text => text.normalize('NFC').replace(/[।॥\s]/gu, '');
+  for (const [index, verse] of corpus.entries()) {
+    const lines = readings[index];
+    assert.deepEqual(lines.map(line => line.pause), ['', '।', '', '॥'], verse.ref);
+    const joined = [0, 2].map(i => (lines[i].text + ' ' + lines[i + 1].text)
+      .replace(/्\s+अ/gu, '').replace(/्\s+आ/gu, 'ा')).join(' ');
+    assert.equal(stripSpacing(joined), stripSpacing(verse.sanskrit), verse.ref);
+    const expected = ['2.20', '2.22', '11.32'].includes(`${verse.chapter}.${verse.verse}`) ? 11 : 8;
+    for (const {text} of lines) {
+      const vowels = [...text.matchAll(/[अआइईउऊऋॠऌएऐओऔािीुूृॄॢेैोौ]/gu)].length;
+      const inherent = [...text.matchAll(/[क-ह](?![ािीुूृॄॢेैोौ्])/gu)].length;
+      assert.equal(vowels + inherent, expected, verse.ref);
+    }
+  }
+  assert.equal(await page.locator('#chant-list .pada-line').count(), 200);
   const click = selector => page.locator(selector).click();
   const tab = name => click(`[data-tab="${name}"]`);
   const text = selector => page.locator(selector).textContent();
 
   await click('#btn-reveal');
-  assert.equal(await text('#card-sanskrit'), corpus[0].sanskrit);
+  assert.deepEqual(await page.locator('#card-sanskrit .pada-line').allTextContents(), readings[0].map(line => line.text + line.pause));
   assert.equal(await text('#card-meaning'), corpus[0].meaning);
   await click('#btn-mastered');
   assert.match(await text('#progress-count'), /1 \/ 50/);
@@ -62,9 +78,11 @@ try {
     await page.locator('#ref-search').fill(query);
     assert.equal(await page.locator('.ref-card').count(), 1);
     assert.match(await text('.ref-card .sanskrit-verse'), /इदं शरीरं/);
+    assert.equal(await page.locator('.ref-card .pada-line').count(), 4);
   }
   await click('#btn-open-pres');
   assert(await page.locator('#pres-sanskrit').isVisible());
+  assert.equal(await page.locator('#pres-sanskrit .pada-line').count(), 4);
   await click('#pres-next');
   await click('#btn-close-pres');
 
@@ -75,9 +93,9 @@ try {
   await click('#mem-start');
   assert.match(await text('#mem-ref'), new RegExp('^' + memoryKey.replace('.', '\\.')));
   for (const [mode, validate] of [
-    ['read', value => value === first.sanskrit],
+    ['read', value => value.includes('अनुष्टुप्')],
     ['first', value => value.endsWith(' …') && value.length < first.sanskrit.length],
-    ['line', value => value === first.sanskrit.split('\n')[0] + ' …'],
+    ['line', value => value === readings[corpus.indexOf(first)][0].text + ' …'],
     ['blank', value => value.includes('____')],
     ['recall', value => value === 'श्लोक स्मरण गर्नुहोस्।']
   ]) {
@@ -90,6 +108,7 @@ try {
   await click('#mem-check');
   assert.equal(await text('#mem-feedback'), 'पाठ मिल्यो।');
   assert.equal(await text('#mem-meaning'), first.meaning);
+  assert.equal(await page.locator('#mem-prompt .pada-line').count(), 4);
   await click('[data-memory-rating="0"]');
   const record = await page.evaluate(key => JSON.parse(localStorage.getItem('gita-memory-v2'))[key], memoryKey);
   assert.equal(record.attempts, 1);
