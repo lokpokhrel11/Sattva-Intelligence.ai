@@ -1,10 +1,10 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const base = 'http://127.0.0.1:8765/';
+const base = process.env.SITE_URL || 'http://127.0.0.1:8765/';
 const results = [];
 await mkdir('qa-artifacts', { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH });
 let failures = 0;
 function check(label, condition, detail = '') {
   const pass = Boolean(condition);
@@ -49,6 +49,49 @@ try {
     }
     await context.close();
   }
+  const isolationContext = await browser.newContext({ serviceWorkers: 'allow' });
+  try {
+    const isolationPage = await isolationContext.newPage();
+    await isolationPage.goto(base + 'google7e941b2123c0763a.html');
+    await isolationPage.evaluate(async () => {
+      const unrelated = await caches.open('bhagavad-gita-slokas-test');
+      await unrelated.put('./only-in-unrelated-cache.txt', new Response('unrelated'));
+      await caches.open('sattva-intelligence-obsolete-test');
+      await navigator.serviceWorker.register('./service-worker.js');
+    });
+    await isolationPage.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+    const isolated = await isolationPage.evaluate(async () => {
+      const keys = await caches.keys();
+      const parent = await caches.open(keys.find(key => key.startsWith('sattva-intelligence-')));
+      await parent.put('./bhagavad-gita-slokas/index.html', new Response('stale Gita app'));
+      await parent.put('./bhagavad-gita-slokas', new Response('stale directory redirect'));
+      return {
+        unrelatedPreserved: keys.includes('bhagavad-gita-slokas-test'),
+        obsoleteRemoved: !keys.includes('sattva-intelligence-obsolete-test')
+      };
+    });
+    check('Sattva worker keeps independent PWA caches', isolated.unrelatedPreserved);
+    check('Sattva worker removes its obsolete caches', isolated.obsoleteRemoved);
+
+    await isolationContext.setOffline(true);
+    const responses = await isolationPage.evaluate(async () => {
+      const isAvailable = async url => {
+        try { return (await fetch(url)).ok; } catch { return false; }
+      };
+      return {
+        parent: await isAvailable('./index.html'),
+        app: await isAvailable('./bhagavad-gita-slokas/index.html'),
+        appDirectory: await isAvailable('./bhagavad-gita-slokas'),
+        unrelated: await isAvailable('./only-in-unrelated-cache.txt')
+      };
+    });
+    check('Sattva worker still serves its own offline homepage', responses.parent);
+    check('Sattva worker leaves the Gita application offline handling to its own worker', !responses.app && !responses.appDirectory);
+    check('Sattva worker cannot serve another PWA cache as an offline fallback', !responses.unrelated);
+  } finally {
+    await isolationContext.close();
+  }
+
   const page = await browser.newPage();
   for (const path of ['research.html', 'method.html', 'episodes.html', 'search.html']) {
     const response = await page.goto(base + path, { waitUntil: 'domcontentloaded' });

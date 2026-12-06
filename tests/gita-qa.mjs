@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium, webkit } from 'playwright';
+
+const site = new URL(process.env.SITE_URL || 'http://127.0.0.1:8765/');
+const app = new URL('bhagavad-gita-slokas/', site);
+const useWebKit = process.env.BROWSER === 'webkit';
+const checkAudio = !useWebKit && process.env.SKIP_MIC !== '1';
+const browser = await (useWebKit ? webkit : chromium).launch({
+  executablePath: process.env.CHROMIUM_PATH,
+  args: [
+    ...(checkAudio ? ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] : []),
+    ...(!useWebKit && process.env.LOCAL_HTTPS === '1' ? ['--ignore-certificate-errors'] : [])
+  ]
+});
+try {
+  const context = await browser.newContext({
+    ignoreHTTPSErrors: process.env.LOCAL_HTTPS === '1',
+    viewport: { width: 360, height: 780 },
+    permissions: checkAudio ? ['microphone'] : []
+  });
+  const page = await context.newPage();
+  const errors = [];
+  const resources = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
+  page.on('request', request => {
+    if (/^https?:/.test(request.url())) resources.push(request.url());
+  });
+  page.setDefaultTimeout(12000);
+  assert((await page.goto(app.href)).ok());
+  assert.equal(await page.evaluate(() => isSecureContext), true);
+  const corpus = await page.evaluate(() => window.GITA_DATA.shlokas);
+  assert.equal(corpus.length, 31);
+  assert.equal(new Set(corpus.map(verse => verse.id)).size, 31);
+  assert.equal(new Set(corpus.map(verse => [verse.chapter, verse.verse].join('.'))).size, 31);
+  assert(corpus.every(verse => /[\u0900-\u097F]/.test(verse.sanskrit) && verse.meaning.length > 0));
+  const click = selector => page.locator(selector).click();
+  const tab = name => click(`[data-tab="${name}"]`);
+  const text = selector => page.locator(selector).textContent();
+
+  await click('#btn-reveal');
+  assert.equal(await text('#card-sanskrit'), corpus[0].sanskrit);
+  assert.equal(await text('#card-meaning'), corpus[0].meaning);
+  await click('#btn-mastered');
+  assert.match(await text('#progress-count'), /1 \/ 31/);
+  await click('#btn-next');
+  await click('#btn-prev');
+  assert.match(await text('#btn-mastered'), /✓/);
+  await tab('schedule');
+  assert(await page.locator('#view-schedule').isVisible());
+  await tab('reference');
+  assert.equal(await page.locator('.ref-card').count(), 31);
+  await page.locator('#ref-search').fill(corpus[0].ref);
+  assert(await page.locator('.ref-card').count() >= 1);
+  await click('#btn-open-pres');
+  assert(await page.locator('#pres-sanskrit').isVisible());
+  await click('#pres-next');
+  await click('#btn-close-pres');
+
+  await tab('memory');
+  const first = [...corpus].sort((a,b) => a.chapter-b.chapter || a.verse-b.verse)[0];
+  const memoryKey = `${first.chapter}.${first.verse}`;
+  await page.locator('#mem-chapter').selectOption(String(first.chapter));
+  await click('#mem-start');
+  assert.match(await text('#mem-ref'), new RegExp('^' + memoryKey.replace('.', '\\.')));
+  for (const [mode, validate] of [
+    ['read', value => value === first.sanskrit],
+    ['first', value => value.endsWith(' …') && value.length < first.sanskrit.length],
+    ['line', value => value === first.sanskrit.split('\n')[0] + ' …'],
+    ['blank', value => value.includes('____')],
+    ['recall', value => value === 'श्लोक स्मरण गर्नुहोस्।']
+  ]) {
+    await page.locator('#mem-mode').selectOption(mode);
+    assert(validate(await text('#mem-prompt')), mode);
+  }
+  await click('#mem-hint');
+  assert.match(await text('#mem-prompt'), / …$/);
+  await page.locator('#mem-answer').fill(first.sanskrit);
+  await click('#mem-check');
+  assert.equal(await text('#mem-feedback'), 'पाठ मिल्यो।');
+  assert.equal(await text('#mem-meaning'), first.meaning);
+  await click('[data-memory-rating="0"]');
+  const record = await page.evaluate(key => JSON.parse(localStorage.getItem('gita-memory-v2'))[key], memoryKey);
+  assert.equal(record.attempts, 1);
+  assert(record.due > Date.now());
+  const backupEvent = page.waitForEvent('download');
+  await click('#mem-export');
+  const backup = await backupEvent;
+  const data = JSON.parse(await readFile(await backup.path(), 'utf8'));
+  assert.deepEqual(data.records[memoryKey], record);
+  data.records[memoryKey].due = Date.now() - 1000;
+  await page.locator('#mem-import').setInputFiles({
+    name: 'gita-progress.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data))
+  });
+  await page.locator('#mem-session').selectOption('due');
+  await page.waitForFunction(key => JSON.parse(localStorage.getItem('gita-memory-v2'))[key].due < Date.now(), memoryKey);
+  await click('#mem-start');
+  assert.match(await text('#mem-ref'), /1\/1/);
+
+  if (checkAudio) {
+    await tab('chant');
+    assert(await page.locator('#mix-drone').isVisible());
+    await page.locator('#drone-key').selectOption('146.83');
+    await page.locator('#drone-volume').fill('8');
+    for (const withDrone of [false, true]) {
+      await page.locator('#mix-drone').setChecked(withDrone);
+      if (withDrone) {
+        await click('#drone-toggle');
+        await page.waitForFunction(() => document.getElementById('drone-toggle').textContent.includes('रोक्नुहोस्'));
+      }
+      await click('#btn-record');
+      await page.waitForFunction(() => document.getElementById('btn-record').classList.contains('recording'));
+      await page.waitForTimeout(650);
+      await click('#btn-record');
+      await page.waitForFunction(() => document.getElementById('rec-status').textContent.includes('तयार'));
+      const audio = page.locator('#audio-player');
+      await audio.evaluate(async element => {
+        await element.play();
+        element.pause();
+      });
+      const downloadEvent = page.waitForEvent('download');
+      await click('#save-chant');
+      const download = await downloadEvent;
+      assert.match(download.suggestedFilename(), /\.(webm|ogg|m4a|audio)$/);
+      assert((await readFile(await download.path())).length > 100);
+      if (withDrone) await click('#drone-toggle');
+      console.log(`PASS recording, playback and download ${withDrone ? 'with drone' : 'voice-only'}`);
+    }
+  }
+
+  const manifest = await (await page.request.get(new URL('manifest.json', app).href)).json();
+  assert.equal(manifest.display, 'standalone');
+  for (const key of ['start_url', 'scope', 'id']) assert.equal(new URL(manifest[key], app).href, app.href);
+  for (const icon of manifest.icons) assert((await page.request.get(new URL(icon.src, app).href)).ok());
+  try {
+    await page.waitForFunction(() => navigator.serviceWorker.controller?.scriptURL.endsWith('/bhagavad-gita-slokas/sw.js'));
+  } catch (error) {
+    const registrations = await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).map(reg => ({
+      scope: reg.scope, state: reg.active?.state ?? reg.installing?.state ?? reg.waiting?.state
+    })));
+    throw new Error(`App service worker did not take control: ${JSON.stringify(registrations)}
+${errors.join('\n')}`, { cause: error });
+  }
+  assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.ready).scope), app.href);
+  const cached = await page.evaluate(async () => {
+    const name = (await caches.keys()).find(key => key.startsWith('bhagavad-gita-slokas-'));
+    if (!name) return [];
+    return (await (await caches.open(name)).keys()).map(request => request.url);
+  });
+  for (const path of ['', 'app.js', 'memory.js', 'studio.js', 'shlokas-data.js', 'styles.css']) {
+    assert(cached.includes(new URL(path, app).href), `missing cached asset: ${path}`);
+  }
+  if (!useWebKit) await context.setOffline(true);
+  assert((await page.goto(app.href)).ok());
+  assert.match(await text('#progress-count'), /1 \/ 31/);
+  await tab('memory');
+  assert.match(await text('#mem-stats'), /1\/31/);
+  for (const width of [320, 360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}px`);
+  }
+  const offOrigin = resources.filter(url => new URL(url).origin !== app.origin);
+  assert.deepEqual(offOrigin, []);
+  assert.deepEqual(errors, []);
+  const parentContext = await browser.newContext({ ignoreHTTPSErrors: process.env.LOCAL_HTTPS === '1' });
+  await parentContext.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
+  const parentPage = await parentContext.newPage();
+  assert((await parentPage.goto(new URL('teaching-learning.html', site).href, {waitUntil: 'domcontentloaded'})).ok());
+  const entry = parentPage.getByRole('link', { name: 'Open Application: Bhagavad Gītā Ślokas' });
+  await Promise.all([parentPage.waitForURL(app.href, {waitUntil: 'domcontentloaded'}), entry.click()]);
+  assert(await parentPage.locator('#flashcard').isVisible());
+  await parentContext.close();
+  console.log(`PASS corpus, practice, schedule, reference, recall, review, backup, install metadata, ${useWebKit ? 'cache and reload persistence' : 'offline persistence'}, and Teaching & Learning on ${browser.version()}`);
+} finally {
+  await browser.close();
+}

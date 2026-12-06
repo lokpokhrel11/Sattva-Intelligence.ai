@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bhagavad Gītā Ślokas</title>
+  <meta name="description" content="श्रीमद्भगवद्गीताका ३१ महत्वपूर्ण दार्शनिक तथा आध्यात्मिक श्लोकहरू — कण्ठस्थ अभ्यास तथा प्रवचन मार्गदर्शिका" />
+  <meta name="theme-color" content="#B84A27" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bhagavad Gītā Ślokas" />
+
+  <link rel="canonical" href="https://lokpokhrel11.github.io/Sattva-Intelligence.ai/bhagavad-gita-slokas/" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">ॐ</div>
+        <div>
+          <h1 class="brand-title">Bhagavad Gītā Ślokas</h1>
+          <p class="brand-subtitle">कण्ठस्थ साधना · Sattva Intelligence</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-install-pwa" class="install-btn" type="button">+ Install App</button>
+        <div class="progress-pill" title="कण्ठस्थ भएका श्लोकहरू">
+          <span>कण्ठस्थ:</span>
+          <span id="progress-count">0 / 31</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+<section id="view-memory" class="view-panel">
+<article class="flashcard memory-panel"><h2>कण्ठस्थ साधना</h2><p>पूर्ण गीता लक्ष्य: ७०० श्लोक। हाल उपलब्ध: ३१ चयनित श्लोक (पूर्ण अध्याय होइनन्)।</p><p id="mem-stats" aria-live="polite"></p>
+<div class="memory-controls"><label>अध्याय<select id="mem-chapter"><option value="all">सबै उपलब्ध</option></select></label><label>सत्र<select id="mem-session"><option value="new">नयाँ श्लोक</option><option value="due">आजको पुनरावृत्ति</option><option value="all">क्रमिक अभ्यास</option></select></label><label>नयाँ श्लोक प्रति सत्र<select id="mem-limit"><option>2</option><option>3</option><option>5</option><option>10</option></select></label><button id="mem-start">सत्र सुरु</button></div>
+<p id="mem-empty"></p><div id="mem-exercise"><p id="mem-ref"></p><label>अभ्यास विधि<select id="mem-mode"><option value="read">पूर्ण पाठ</option><option value="first">प्रथम शब्द</option><option value="line">पहिलो हरफ</option><option value="blank">रिक्त स्थान</option><option value="recall">पूर्ण स्मरण</option></select></label><div id="mem-prompt" class="sanskrit-verse" lang="sa"></div><p id="mem-meaning"></p><div class="memory-controls"><button id="mem-hint">सङ्केत</button><button id="mem-reveal">मूल पाठ</button><button id="mem-skip">पछि अभ्यास</button></div><label>लेखेर स्मरण जाँच<textarea id="mem-answer" rows="4" lang="sa" placeholder="स्मरणबाट श्लोक लेख्नुहोस्"></textarea></label><button id="mem-check">पाठ तुलना</button><p id="mem-feedback" aria-live="polite"></p><div id="mem-ratings" hidden><p>मूल पाठसँग तुलना गरी आफ्नो स्मरण मूल्याङ्कन गर्नुहोस्।</p><div class="memory-controls"><button data-memory-rating="0">बिर्सिएँ</button><button data-memory-rating="1">कठिन</button><button data-memory-rating="2">स्मरण भयो</button></div></div></div><hr><div class="memory-controls"><button id="mem-export">Backup</button><label>Backup पुनर्स्थापना<input id="mem-import" type="file" accept="application/json"></label></div><p id="mem-status" aria-live="polite"></p></article></section>
+    <!-- TAB 1: PRACTICE FLASHCARDS -->
+    <section id="view-practice" class="view-panel active">
+      <div class="filter-row">
+        <select id="scope-select" class="select-control" aria-label="अभ्यास समूह छान्नुहोस्">
+          <option value="all">सबै ३१ श्लोकहरू (क्रमशः)</option>
+        </select>
+        <div class="mode-toggle" role="group" aria-label="अभ्यास मोड">
+          <button id="btn-mode-trigger" class="active" type="button">प्रथम शब्द</button>
+          <button id="btn-mode-full" type="button">पूर्ण श्लोक</button>
+        </div>
+      </div>
+
+      <article id="flashcard" class="flashcard">
+        <div class="card-meta">
+          <span id="card-ref" class="badge-ref">श्लोक 1 (२.२०)</span>
+          <span id="card-theme" class="badge-theme">१. आत्माको अमरता</span>
+        </div>
+
+        <div id="trigger-box" class="trigger-box">
+          <div class="trigger-label">प्रथम शब्द संकेत — आँखा चिम्लेर पूरा श्लोक पाठ गर्नुहोस्</div>
+          <div id="trigger-words" class="trigger-words">न जायते म्रियते...</div>
+          <button id="btn-reveal" class="reveal-btn" type="button">श्लोक हेर्नुहोस्</button>
+        </div>
+
+        <div id="verse-display" class="verse-display" style="display:none;">
+          <div id="card-sanskrit" class="sanskrit-verse"></div>
+          <div class="meaning-box">
+            <span class="meaning-label">भावार्थ:</span>
+            <span id="card-meaning"></span>
+          </div>
+          <div class="tip-box">
+            <strong>कण्ठस्थ सूत्र / सन्धि:</strong> <span id="card-tip"></span>
+          </div>
+        </div>
+
+        <div class="card-footer-actions">
+          <button id="btn-prev" class="nav-btn" type="button">← अघिल्लो</button>
+          <button id="btn-mastered" class="mastered-btn" type="button">कण्ठस्थ चिन्ह लगाउनुहोस्</button>
+          <button id="btn-next" class="nav-btn" type="button">अर्को →</button>
+        </div>
+      </article>
+      <p class="swipe-hint">सुझाव: कार्डलाई बायाँ वा दायाँ स्वाइप (Swipe) गरेर पनि श्लोक बदल्न सकिन्छ।</p>
+    </section>
+
+    <!-- TAB 2: CHANTING CADENCE & VOICE RECORDER -->
+    <section id="view-chant" class="view-panel">
+      <div class="recorder-card">
+        <div class="recorder-header">
+          <div class="recorder-title">स्वर पाठ तथा ध्वनि अभ्यास (Voice Memo)</div>
+          <div class="font-controls">
+            <button id="font-dec" type="button" aria-label="अक्षर सानो बनाउनुहोस्">A-</button>
+            <button id="font-reset" type="button" aria-label="सामान्य अक्षर">A</button>
+            <button id="font-inc" type="button" aria-label="अक्षर ठूलो बनाउनुहोस्">A+</button>
+          </div>
+        </div>
+        <div class="recorder-controls">
+          <button id="btn-record" class="rec-btn" type="button">● स्वर रेकर्ड गर्नुहोस्</button>
+          <span id="rec-status" class="rec-status">छन्द विराम (| र ||) अनुसार उच्चारण अभ्यास गर्नुहोस्</span>
+        </div>
+        <div class="studio-controls">
+          <button id="drone-toggle" type="button">तानपुरा सुरु गर्नुहोस्</button>
+          <label>स्वर (Sa) <select id="drone-key"><option value="130.81">C</option><option value="146.83">D</option><option value="164.81">E</option><option value="174.61">F</option><option value="196">G</option><option value="110">A</option><option value="123.47">B</option></select></label>
+          <label>तानपुरा ध्वनि <input id="drone-volume" type="range" min="0" max="100" value="20"></label>
+          <label><input id="mix-drone" type="checkbox"> रेकर्डिङमा तानपुरा मिसाउनुहोस्</label>
+          <p>हेडफोन प्रयोग गर्दा स्वर स्पष्ट हुन्छ। रेकर्डिङ उपकरणमै रहन्छ।</p>
+          <a id="save-chant" hidden download>रेकर्डिङ सुरक्षित गर्नुहोस्</a>
+        </div>
+        <audio id="audio-player" class="audio-playback" controls style="display:none;"></audio>
+      </div>
+
+      <div id="chant-list"></div>
+    </section>
+
+    <!-- TAB 3: 14-DAY SCHEDULE & TRANSITION BRIDGES -->
+    <section id="view-schedule" class="view-panel">
+      <h2 class="section-heading">१४-दिने कण्ठस्थ अभ्यास तालिका</h2>
+      <div id="schedule-list"></div>
+
+      <h2 class="section-heading" style="margin-top:22px;">प्रवचन सूत्र (विषय जोड्ने वाक्यहरू)</h2>
+      <div id="bridges-list"></div>
+    </section>
+
+    <!-- TAB 4: FULL REFERENCE & PRESENTATION MODE -->
+    <section id="view-reference" class="view-panel">
+      <div class="ref-toolbar">
+        <input id="ref-search" class="search-input" type="search" placeholder="श्लोक, अर्थ वा अध्याय खोज्नुहोस् (जस्तै: २.४७, स्थितप्रज्ञ)..." />
+        <select id="ref-theme-select" class="select-control" style="max-width:210px;">
+          <option value="all">सबै विषयहरू</option>
+        </select>
+        <button id="btn-open-pres" class="present-launch-btn" type="button">प्रवचन मोड</button>
+      </div>
+      <div id="ref-list"></div>
+    </section>
+  </main>
+
+  <!-- FULLSCREEN PRESENTATION MODAL -->
+  <div id="pres-overlay" class="presentation-overlay" role="dialog" aria-modal="true" aria-label="प्रवचन मोड">
+    <div class="pres-top">
+      <span id="pres-counter" class="badge-ref">1 / 31</span>
+      <button id="btn-close-pres" class="nav-btn" type="button">बन्द गर्नुहोस् ✕</button>
+    </div>
+    <div class="pres-body">
+      <div id="pres-theme" class="badge-theme" style="text-align:center;"></div>
+      <div id="pres-sanskrit" class="pres-sanskrit"></div>
+      <div id="pres-meaning" class="pres-meaning"></div>
+    </div>
+    <div class="pres-bottom">
+      <button id="pres-prev" class="nav-btn" type="button">← अघिल्लो श्लोक</button>
+      <button id="pres-next" class="present-launch-btn" type="button">अर्को श्लोक →</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="मुख्य नेभिगेसन"><button class="tab-btn" data-tab="memory" type="button"><span class="tab-icon">🧠</span><span>कण्ठस्थ</span></button>
+    <button class="tab-btn active" data-tab="practice" type="button">
+      <span class="tab-icon">📿</span>
+      <span>अभ्यास</span>
+    </button>
+    <button class="tab-btn" data-tab="chant" type="button">
+      <span class="tab-icon">🎙️</span>
+      <span>स्वर पाठ</span>
+    </button>
+    <button class="tab-btn" data-tab="schedule" type="button">
+      <span class="tab-icon">📅</span>
+      <span>१४-दिने तालिका</span>
+    </button>
+    <button class="tab-btn" data-tab="reference" type="button">
+      <span class="tab-icon">📖</span>
+      <span>संग्रह</span>
+    </button>
+  </nav>
+
+  <script src="./shlokas-data.js"></script>
+  <script src="./studio.js"></script>
+  <script src="./app.js"></script>
+<script src="./memory.js"></script>
+</body>
+</html>
