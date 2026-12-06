@@ -31,10 +31,17 @@ try {
   assert((await page.goto(app.href)).ok());
   assert.equal(await page.evaluate(() => isSecureContext), true);
   const corpus = await page.evaluate(() => window.GITA_DATA.shlokas);
-  assert.equal(corpus.length, 31);
-  assert.equal(new Set(corpus.map(verse => verse.id)).size, 31);
-  assert.equal(new Set(corpus.map(verse => [verse.chapter, verse.verse].join('.'))).size, 31);
+  assert.equal(corpus.length, 50);
+  assert.equal(new Set(corpus.map(verse => verse.id)).size, 50);
+  assert.equal(new Set(corpus.map(verse => [verse.chapter, verse.verse].join('.'))).size, 50);
   assert(corpus.every(verse => /[\u0900-\u097F]/.test(verse.sanskrit) && verse.meaning.length > 0));
+  assert.deepEqual([...new Set(corpus.map(verse => verse.chapter))].sort((a,b) => a-b),
+    Array.from({length: 17}, (_, index) => index + 2));
+  assert.equal(corpus.find(verse => verse.id === 31).ref, '७.१४');
+  const schedule = await page.evaluate(() => window.GITA_DATA.schedule);
+  assert.equal(schedule.length, 22);
+  assert.deepEqual(schedule.at(-1).ids, corpus.map(verse => verse.id));
+  for (const verse of corpus.slice(31)) assert(schedule.find(day => day.day === verse.day).ids.includes(verse.id));
   const click = selector => page.locator(selector).click();
   const tab = name => click(`[data-tab="${name}"]`);
   const text = selector => page.locator(selector).textContent();
@@ -43,16 +50,19 @@ try {
   assert.equal(await text('#card-sanskrit'), corpus[0].sanskrit);
   assert.equal(await text('#card-meaning'), corpus[0].meaning);
   await click('#btn-mastered');
-  assert.match(await text('#progress-count'), /1 \/ 31/);
+  assert.match(await text('#progress-count'), /1 \/ 50/);
   await click('#btn-next');
   await click('#btn-prev');
   assert.match(await text('#btn-mastered'), /✓/);
   await tab('schedule');
   assert(await page.locator('#view-schedule').isVisible());
   await tab('reference');
-  assert.equal(await page.locator('.ref-card').count(), 31);
-  await page.locator('#ref-search').fill(corpus[0].ref);
-  assert(await page.locator('.ref-card').count() >= 1);
+  assert.equal(await page.locator('.ref-card').count(), 50);
+  for (const query of ['13.2', '१३.२']) {
+    await page.locator('#ref-search').fill(query);
+    assert.equal(await page.locator('.ref-card').count(), 1);
+    assert.match(await text('.ref-card .sanskrit-verse'), /इदं शरीरं/);
+  }
   await click('#btn-open-pres');
   assert(await page.locator('#pres-sanskrit').isVisible());
   await click('#pres-next');
@@ -153,9 +163,9 @@ ${errors.join('\n')}`, { cause: error });
   }
   if (!useWebKit) await context.setOffline(true);
   assert((await page.goto(app.href)).ok());
-  assert.match(await text('#progress-count'), /1 \/ 31/);
+  assert.match(await text('#progress-count'), /1 \/ 50/);
   await tab('memory');
-  assert.match(await text('#mem-stats'), /1\/31/);
+  assert.match(await text('#mem-stats'), /1\/50/);
   for (const width of [320, 360, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}px`);

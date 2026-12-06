@@ -40,10 +40,10 @@
     progressCountEl.textContent = `${masteredIds.size} / ${DATA.shlokas.length}`;
   }
 
-  // Populate Scope Filter (All, Days 1-14, Themes 1-7)
+  // Populate scope filters from the practice schedule and themes.
   function initFilters() {
     const dayGroup = document.createElement('optgroup');
-    dayGroup.label = '१४-दिने तालिका अनुसार';
+    dayGroup.label = 'अभ्यास दिन अनुसार';
     DATA.schedule.forEach((d) => {
       const opt = document.createElement('option');
       opt.value = `day-${d.day}`;
@@ -167,7 +167,7 @@
     });
   }
 
-  // Render 14-Day Schedule & Transition Bridges
+  // Render the practice schedule and transition bridges.
   function renderSchedule() {
     const listEl = document.getElementById('schedule-list');
     listEl.innerHTML = '';
@@ -230,6 +230,7 @@
   // Render Full Reference Library
   function renderReference() {
     const query = document.getElementById('ref-search').value.trim().toLowerCase();
+    const referenceQuery = query.replace(/[०-९]/g, digit => '०१२३४५६७८९'.indexOf(digit));
     const themeFilter = document.getElementById('ref-theme-select').value;
     const container = document.getElementById('ref-list');
     container.innerHTML = '';
@@ -240,8 +241,8 @@
         !query ||
         s.sanskrit.toLowerCase().includes(query) ||
         s.meaning.toLowerCase().includes(query) ||
-        s.ref.includes(query) ||
-        String(s.id) === query;
+        `${s.chapter}.${s.verse}`.includes(referenceQuery) ||
+        String(s.id) === referenceQuery;
       return matchesTheme && matchesQuery;
     });
 
