@@ -163,10 +163,14 @@ ${errors.join('\n')}`, { cause: error });
   const offOrigin = resources.filter(url => new URL(url).origin !== app.origin);
   assert.deepEqual(offOrigin, []);
   assert.deepEqual(errors, []);
-  if (!useWebKit) await context.setOffline(false);
-  assert((await page.goto(new URL('teaching-learning.html', site).href)).ok());
-  await page.getByRole('link', { name: 'Open Application: Bhagavad Gītā Ślokas' }).click();
-  assert.equal(page.url(), app.href);
+  const parentContext = await browser.newContext({ ignoreHTTPSErrors: process.env.LOCAL_HTTPS === '1' });
+  await parentContext.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
+  const parentPage = await parentContext.newPage();
+  assert((await parentPage.goto(new URL('teaching-learning.html', site).href, {waitUntil: 'domcontentloaded'})).ok());
+  const entry = parentPage.getByRole('link', { name: 'Open Application: Bhagavad Gītā Ślokas' });
+  await Promise.all([parentPage.waitForURL(app.href, {waitUntil: 'domcontentloaded'}), entry.click()]);
+  assert(await parentPage.locator('#flashcard').isVisible());
+  await parentContext.close();
   console.log(`PASS corpus, practice, schedule, reference, recall, review, backup, install metadata, ${useWebKit ? 'cache and reload persistence' : 'offline persistence'}, and Teaching & Learning on ${browser.version()}`);
 } finally {
   await browser.close();
