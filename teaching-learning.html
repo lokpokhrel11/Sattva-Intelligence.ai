@@ -121,23 +121,51 @@
 
 <!-- Tufts OLLI -->
 <section class="tl-section" id="tufts-olli" aria-labelledby="tufts-olli-title"><div class="container">
-<p class="eyebrow">Upcoming course · Online</p>
-<h2 class="tl-h2" id="tufts-olli-title">The Art of Living Well</h2>
-<div class="tl-course tl-reveal">
-<div>
-<h3 class="tl-h3">Wisdom from Classical Indian Philosophy</h3>
-<p><strong>Tufts University · Osher Lifelong Learning Institute (OLLI)</strong></p>
+<p class="eyebrow">Upcoming online course · Tufts University</p>
+<h2 class="tl-h2" id="tufts-olli-title">The Art of Living Well: Wisdom from Classical Indian Philosophy</h2>
+
+<div class="tl-feature">
+<div class="tl-facts tl-reveal">
+<dl>
+<dt>Where</dt><dd>Osher Lifelong Learning Institute (OLLI), Tufts University</dd>
+<dt>Format</dt><dd>Online on Zoom · six sessions</dd>
+<dt>When</dt><dd>Mondays, 1:30–3:30 p.m. Eastern</dd>
+<dt>Dates</dt><dd><time datetime="2027-03-22">March 22</time> and 29; April 5, 12, and 26; May 3, 2027 <span class="tl-note">(proposed)</span></dd>
+<dt>Texts</dt><dd><em>Bhagavad Gītā</em>, <em>Yoga Sūtra</em>, <em>Bhāgavata Purāṇa</em></dd>
+<dt>For</dt><dd>Everyone. No background needed, and no reading outside class.</dd>
+</dl>
+<div class="actions">
+<span class="button" aria-disabled="true" style="opacity:.75;cursor:default">Course link coming in January</span>
+<a class="button" href="#tufts-explore">What we’ll explore</a>
+</div>
+<span class="tl-countdown" data-start="2027-03-22" aria-live="polite"></span>
+</div>
+
+<figure class="tl-figure tl-reveal">
+<img src="images/images/suka-parikshit-1200.jpg" alt="Painting of the sage Śuka seated on a low throne, teaching King Parīkṣit among a gathering of listeners, with hills and a river behind them" width="1200" height="900" loading="lazy">
+<figcaption>Śuka recites the <em>Bhāgavata Purāṇa</em> to King Parīkṣit before an assembly of listeners.</figcaption>
+</figure>
+</div>
+
+<blockquote class="tl-quote tl-reveal">
+<p>Knowing what matters doesn’t always tell us what to do first.</p>
+</blockquote>
+
 <div class="tl-story">
 <p class="eyebrow">Why I teach this course</p>
 <p>Think of a time when two people needed you at once. You could see what each one asked of you, but knowing what mattered didn’t tell you what to do first. I like to begin with situations like this because the questions in these texts are often closer to our daily lives than they first appear.</p>
-<p>Over six meetings, we’ll read short passages from the <em>Bhagavad Gītā</em>, the <em>Yoga Sūtra</em>, and the <em>Bhāgavata Purāṇa</em>. We’ll consider why Arjuna hesitates, what Patañjali says about a mind that won’t settle, and what the <em>Bhāgavata</em> finds worth learning from ordinary life. We’ll spend much of our time in discussion. No background in philosophy or Sanskrit is needed, and there is no required reading outside class.</p>
+<p>Over six meetings, we’ll read short passages from the <em>Bhagavad Gītā</em>, the <em>Yoga Sūtra</em>, and the <em>Bhāgavata Purāṇa</em>. We’ll spend much of our time in discussion.</p>
 </div>
-<p><strong>Instructor:</strong> Lok Pokhrel</p>
-<p><strong>Proposed schedule:</strong> Six Mondays on Zoom, 1:30–3:30 p.m. Eastern. March 22 and 29; April 5, 12, and 26; May 3, 2027.</p>
-<ul class="tl-tags"><li>Bhagavad Gītā</li><li>Yoga Sūtra</li><li>Bhāgavata Purāṇa</li><li>6 sessions</li></ul>
+
+<h3 class="tl-h3" id="tufts-explore" style="margin-top:56px;scroll-margin-top:130px">What we’ll explore</h3>
+<div class="tl-audience tl-three">
+<div class="tl-aud tl-reveal"><span class="tl-icon" aria-hidden="true">⚖</span><h4>Why Arjuna hesitates</h4><p>The <em>Bhagavad Gītā</em> on knowing your duty and still being unable to act.</p></div>
+<div class="tl-aud tl-reveal"><span class="tl-icon" aria-hidden="true">◎</span><h4>A mind that won’t settle</h4><p>What Patañjali’s <em>Yoga Sūtra</em> says about restlessness and steady attention.</p></div>
+<div class="tl-aud tl-reveal"><span class="tl-icon" aria-hidden="true">❁</span><h4>Learning from ordinary life</h4><p>What the <em>Bhāgavata Purāṇa</em> finds worth learning from the world around us.</p></div>
 </div>
-<p class="tl-status"><b>Spring 2027</b>Approved by Tufts OLLI. The catalog is expected in January, and registration is planned for February 1–March 14, 2027. The official course link will be added when available.</p>
-</div>
+
+<p class="tl-note"><strong>Spring 2027 · Approved by Tufts OLLI.</strong> The catalog is expected in January, and registration is planned for February 1 to March 14, 2027. The official course link will be added here when available.</p>
+<p class="tl-disclaimer">This is an instructor announcement. Sattva Intelligence is an independent project and is not an official Tufts University website.</p>
 </div></section>
 
 <!-- OCHS -->
@@ -208,15 +236,14 @@
 <script>
 (function(){
   // Countdown to course start
-  var c=document.querySelector('.tl-countdown');
-  if(c){
+  document.querySelectorAll('.tl-countdown').forEach(function(c){
     var start=new Date(c.dataset.start+'T00:00:00'),now=new Date();
     var days=Math.ceil((start-now)/864e5);
     if(days>1)c.textContent=days+' days until the first class';
     else if(days===1)c.textContent='First class is tomorrow';
     else if(days===0)c.textContent='First class is today';
     else c.textContent='This course is now under way';
-  }
+  });
   // Reveal on scroll
   var els=document.querySelectorAll('.tl-reveal');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});}

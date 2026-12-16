@@ -116,3 +116,7 @@
   .tl-facts dd{margin-bottom:10px}
   .tl-instructor{flex-direction:column;align-items:flex-start}
 }
+
+/* Three-card variant (Tufts "What we'll explore") */
+.tl-audience.tl-three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:980px){.tl-audience.tl-three{grid-template-columns:1fr}}
