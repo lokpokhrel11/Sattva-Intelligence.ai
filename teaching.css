@@ -120,3 +120,9 @@
 /* Three-card variant (Tufts "What we'll explore") */
 .tl-audience.tl-three{grid-template-columns:repeat(3,1fr)}
 @media (max-width:980px){.tl-audience.tl-three{grid-template-columns:1fr}}
+
+/* Institution name: bold sans in bright cream, set against the serif course titles */
+.tl-inst{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 14px;padding:6px 0 6px 16px;border-left:4px solid var(--accent);
+  font:800 clamp(24px,3vw,32px)/1.15 var(--sans);letter-spacing:.01em;text-transform:uppercase;color:#fff4d6;max-width:none}
+.tl-inst span{font-weight:600;font-size:clamp(14px,1.6vw,17px);letter-spacing:.12em;color:var(--accent)}
+.tl-inst + .eyebrow{color:var(--muted)}
