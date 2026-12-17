@@ -44,6 +44,10 @@ The audit checks local targets, fragment anchors, and sitemap coverage. It does 
 
 Add each correction to `content/corrections.json`, then run `python3 scripts/build_content.py`. The Corrections Log table and the correction count on the episode page update together.
 
+## Indic Minds
+
+Episode titles, sources and status live in `content/indic-minds.json`. When an episode is published, set its status to `published` and add its video ID; `python3 scripts/build_content.py` moves it from the Planned list to the Published table and updates the status sentence.
+
 ## Teaching updates
 
-Course facts live in `content/courses.json` (status: registration-open, confirmed, accepted-dates-pending, completed, archived). After editing, run `python3 scripts/build_content.py`; the homepage "Upcoming teaching" list is rebuilt from it. The course descriptions on `teaching-learning.html` and the paragraph on `about.html` are still edited by hand.
+Course facts live in `content/courses.json` (status: registration-open, confirmed, accepted-dates-pending, completed, archived). After editing, run `python3 scripts/build_content.py`; the homepage "Upcoming teaching" list, the jump links at the top of `teaching-learning.html` and the status label on each course section are rebuilt from it. The course descriptions on `teaching-learning.html` and the paragraph on `about.html` are still edited by hand.

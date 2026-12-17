@@ -195,6 +195,57 @@ def latest_scholarship(eps, count=3):
     return '<ul class="latest-list">\n' + "\n".join(items) + "\n</ul>"
 
 
+STATUS_LABEL = {"registration-open": "Registration open", "confirmed": "Confirmed",
+                "accepted-dates-pending": "Accepted · dates to come", "completed": "Completed", "archived": "Archived"}
+
+
+def course_jump(courses):
+    links = [f'<a href="#{c["section"]}">{e(c["short"])}</a>' for c in courses]
+    links.append('<a href="#study-pathways">Study pathways</a>')
+    return "\n".join(links)
+
+
+def course_status(c):
+    return f'<p class="status-label status-{c["status"]}">{STATUS_LABEL[c["status"]]}</p>'
+
+
+def indic_minds_status(im):
+    pub = [x["number"] for x in im["episodes"] if x["status"] == "published"]
+    plan = [x["number"] for x in im["episodes"] if x["status"] == "planned"]
+    def words(nums, one, many):
+        r = ranges(nums)
+        return (one if len(nums) == 1 else many) + " " + join_words(r)
+    parts = []
+    if pub:
+        parts.append(f'{words(pub, "Episode", "Episodes")} {"is" if len(pub) == 1 else "are"} published.')
+    if plan:
+        parts.append(f'{words(plan, "Episode", "Episodes")} {"is" if len(plan) == 1 else "are"} planned and will be added as '
+                     f'{"it is" if len(plan) == 1 else "they are"} scripted, verified against source translations, and recorded.')
+    return "<p>" + " ".join(parts) + "</p>"
+
+
+def indic_minds_episodes(im):
+    def title(x):
+        return e(x["title"]) + (f' <span class="subtitle">({e(x["subtitle"])})</span>' if x["subtitle"] else "")
+    pub = [x for x in im["episodes"] if x["status"] == "published"]
+    plan = [x for x in im["episodes"] if x["status"] == "planned"]
+    out = [f'<div class="episode-index">\n<h2>{e(im["season"])}</h2>']
+    if pub:
+        rows = []
+        for x in pub:
+            watch = (f'<a href="https://youtu.be/{x["video"]}">Watch</a>' if x.get("video")
+                     else '<a href="https://www.youtube.com/@Sattva-Intelligence">On the YouTube channel</a>')
+            rows.append(f'<tr><td>{x["number"]}</td><td><strong>{title(x)}</strong></td><td>{e(x["sources"])}</td><td>{watch}</td></tr>')
+        out.append('<h3 class="im-group">Published</h3>\n<div class="table-scroll" tabindex="0" role="region" aria-label="Published Indic Minds episodes"><table>\n'
+                   '<caption class="skip-link">Published Indic Minds episodes</caption>\n<thead><tr><th scope="col">Episode</th><th scope="col">Title</th>'
+                   '<th scope="col">Primary source(s)</th><th scope="col">Video</th></tr></thead>\n<tbody>\n' + "\n".join(rows) + '\n</tbody></table></div>')
+    if plan:
+        items = "\n".join(f'<li><span class="im-num">{x["number"]}</span><span>{title(x)}<span class="im-src">Sources: {e(x["sources"].lower() if x["sources"] == "To be confirmed" else x["sources"])}</span></span></li>' for x in plan)
+        out.append(f'<h3 class="im-group">Planned</h3>\n<p class="im-note">Not yet recorded.</p>\n<ol class="im-planned">\n{items}\n</ol>')
+    out.append('</div>')
+    return "\n".join(out)
+
+
 # ---------------------------------------------------------------- regions
 def fill(text, name, content, page):
     pat = re.compile(rf'(<!-- BUILD:{name} -->)(.*?)(<!-- /BUILD -->)', re.S)
@@ -268,6 +319,7 @@ def main():
     eps = load("episodes.json")["episodes"]
     courses = load("courses.json")["courses"]
     corrections = load("corrections.json")["corrections"]
+    im = load("indic-minds.json")
     today = dt.date.today()
     targets = {
         "episodes.html": [("episode-count", episode_count(eps)), ("canto-cards", canto_cards(eps)),
@@ -275,6 +327,8 @@ def main():
         "index.html": [("latest-episode", latest_episode(eps)), ("latest-scholarship", latest_scholarship(eps)),
                        ("upcoming-teaching", upcoming_teaching(courses, today))],
         "corrections.html": [("corrections-rows", corrections_rows(corrections))],
+        "indic-minds.html": [("indic-minds-status", indic_minds_status(im)), ("indic-minds-episodes", indic_minds_episodes(im))],
+        "teaching-learning.html": [("course-jump", course_jump(courses))] + [(f"course-status-{c['id']}", course_status(c)) for c in courses],
     }
     for ep in eps:
         targets[ep["page"]] = [("episode-facts", episode_facts(ep, eps, corrections)), ("episode-nav", episode_nav(ep, eps))]

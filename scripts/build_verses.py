@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import update_nav  # noqa: E402
 
 SITE = "https://lokpokhrel11.github.io/Sattva-Intelligence.ai/"
-VER = "20261217-si-ux4"
+VER = "20261217-si-ux5"
 
 
 def e(s):

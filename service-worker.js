@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "sattva-intelligence-";
-const CACHE_NAME = CACHE_PREFIX + "v7-si-ux4";
+const CACHE_NAME = CACHE_PREFIX + "v8-si-ux5";
 const GITA_APP_URL = new URL("bhagavad-gita-slokas/", self.registration.scope);
 
 const CORE_FILES = [

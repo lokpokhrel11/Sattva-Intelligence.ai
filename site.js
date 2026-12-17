@@ -5,8 +5,21 @@ document.addEventListener("DOMContentLoaded",()=>{
  const query=(params.get("archive_find")||"").trim();
  if(query.length<2)return;
  const main=document.querySelector("main");if(!main)return;
- const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
- const needle=normalize(query);
+ // Folding for search: case, diacritics, and common Sanskrit romanizations 
+// (sh = ś/ṣ, ri = ṛ) so "ashraya" finds "āśraya" and "krishna" finds "kṛṣṇa". 
+function foldWithOffsets(text){ 
+ const chars=Array.from(String(text||""));let out=[],off=[]; 
+ chars.forEach((c,j)=>{for(const ch of c.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()){out.push(/\s/.test(ch)?" ":ch);off.push(j);}}); 
+ let f=[],o=[]; 
+ for(let i=0;i<out.length;i++){ 
+  if(out[i]===" "&&f[f.length-1]===" ")continue; 
+  if((out[i]==="s"&&out[i+1]==="h")||(out[i]==="r"&&out[i+1]==="i")){f.push(out[i]);o.push(off[i]);i++;continue;} 
+  f.push(out[i]);o.push(off[i]); 
+ } 
+ return {folded:f.join(""),offsets:o}; 
+} 
+ const normalize=s=>foldWithOffsets(s).folded;
+ const needle=normalize(query).trim();
  if(!needle)return;
  const requested=Math.max(0,parseInt(params.get("archive_occurrence")||"0",10)||0);
  const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{
@@ -19,8 +32,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const marks=[];
  for(const node of nodes){
   const chars=Array.from(node.nodeValue);
-  let folded="",offsets=[];
-  chars.forEach((c,i)=>{for(const ch of normalize(c)){folded+=ch;offsets.push(i);}});
+  const {folded,offsets}=foldWithOffsets(node.nodeValue);
   const ranges=[];let from=0;
   while(from<folded.length){
    const i=folded.indexOf(needle,from);if(i<0)break;
