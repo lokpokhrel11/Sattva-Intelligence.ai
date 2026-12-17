@@ -1,0 +1,10 @@
+{
+ "_about": "Research records. Empty until the author approves them; while empty, research.html keeps its 'Under Development' notice. Each record: id, type (publication | working-paper | manuscript | presentation | invited-lecture | project), title, status (published | under-review | working-paper | in-progress | presented | planned), date (YYYY or YYYY-MM or YYYY-MM-DD, optional), venue (optional), summary (one or two sentences), citation (optional, published items only), link (optional), area (one of the four areas below). Nothing unpublished is shown as published.",
+ "areas": [
+  "Classical Indic philosophy and moral psychology",
+  "Communication theory and media ethics",
+  "Human judgment and responsible AI delegation",
+  "Comparative philosophical inquiry"
+ ],
+ "records": []
+}

@@ -16,6 +16,7 @@ Most of each page is written by hand. A small number of facts appear on several 
 | Courses and their status | `content/courses.json` | You |
 | Corrections | `content/corrections.json` | You |
 | Indic Minds episodes and status | `content/indic-minds.json` | You |
+| Research records (empty until approved) | `content/research.json` | You |
 | Chapters per canto | `content/texts.json` | You, when the series reaches a new canto |
 | Episode pages, essays, method, about, teaching descriptions | the `.html` files | You |
 | Sanskrit notes for each verse | `content/verses/bp-*.html`, one file per verse (Sanskrit, IAST, grammar table, notes) | You |
@@ -56,7 +57,7 @@ python3 scripts/audit_site.py      # checks every internal link, anchor and site
 
 **A new menu item or page.** Edit `MENU` or `PAGES` at the top of `scripts/update_nav.py` and run it. Every page gets the same menu. New ordinary pages also go in `sitemap.xml`; the audit will say if one is missing.
 
-**Research records.** The Research page and its menu item are held back until its records are approved. The homepage section is kept in an HTML comment marked `RESEARCH-HIDDEN` in `index.html`, ready to restore.
+**Research records.** Add approved items to `content/research.json` (type, title, status, optional date, venue, summary, citation and link; the file lists the allowed types and statuses). While the list is empty, `research.html` keeps its "Under Development" notice. Once it has records, `build_content.py` replaces the notice with the four research areas and the records grouped by type, each with its status; a citation is shown only for items marked published. To bring Research back into the menu, add it to `MENU` in `scripts/update_nav.py`; the homepage section is kept in an HTML comment marked `RESEARCH-HIDDEN` in `index.html`, ready to restore.
 
 ## Look and images
 

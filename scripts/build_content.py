@@ -246,6 +246,38 @@ def indic_minds_episodes(im):
     return "\n".join(out)
 
 
+RESEARCH_TYPES = [("publication", "Publications"), ("working-paper", "Working papers"), ("manuscript", "Manuscripts in preparation"),
+                  ("presentation", "Conference presentations"), ("invited-lecture", "Invited lectures"), ("project", "Long-term projects")]
+RESEARCH_STATUS = {"published": "Published", "under-review": "Under review", "working-paper": "Working paper",
+                   "in-progress": "In progress", "presented": "Presented", "planned": "Planned"}
+
+
+def research_records(rs, current):
+    """research.html: the approved records by type, or the existing notice while there are none."""
+    recs = rs["records"]
+    if not recs:
+        return current.strip()
+    out = ['<section class="section" aria-labelledby="research-areas"><div class="container">',
+           '<h2 class="section-title" id="research-areas">Research areas</h2>', '<div class="area-grid">']
+    out += [f'<article class="area-card"><h3>{e(a)}</h3></article>' for a in rs["areas"]]
+    out.append('</div></div></section>')
+    for key, label in RESEARCH_TYPES:
+        group = sorted([r for r in recs if r["type"] == key], key=lambda r: r.get("date", ""), reverse=True)
+        if not group:
+            continue
+        out.append(f'<section class="section"><div class="container"><h2 class="section-title">{label}</h2><ul class="latest-list research-list">')
+        for r in group:
+            title = f'<a href="{r["link"]}">{e(r["title"])}</a>' if r.get("link") else f'<span class="rtitle">{e(r["title"])}</span>'
+            meta = " · ".join(x for x in [e(r.get("venue", "")), e(r.get("date", ""))] if x)
+            cite = f'<span class="what">{e(r["citation"])}</span>' if r.get("citation") and r["status"] == "published" else ""
+            out.append(f'<li><span class="when">{RESEARCH_STATUS[r["status"]]}</span>{title}'
+                       f'<span class="what">{meta}{" · " if meta and r.get("summary") else ""}{e(r.get("summary", ""))}</span>{cite}</li>')
+        out.append('</ul></div></section>')
+    out.append('<section class="section"><div class="container reading"><p class="verse-note">Status is shown for every item. '
+               'This website is a companion to scholarly publication, not a substitute for peer review.</p></div></section>')
+    return "\n".join(out)
+
+
 # ---------------------------------------------------------------- regions
 def fill(text, name, content, page):
     pat = re.compile(rf'(<!-- BUILD:{name} -->)(.*?)(<!-- /BUILD -->)', re.S)
@@ -307,6 +339,11 @@ def checks(eps, courses):
             ep = next((x for x in eps if x["number"] == int(m.group(1))), None)
             if ep and d.group(1) < ep["published"][:len(d.group(1))]:
                 issues.append(f"Corrections Log: an entry dated {d.group(1)} corrects Episode {ep['number']}, published {ep['published']}.")
+    for r in load("research.json")["records"]:
+        if r.get("status") not in RESEARCH_STATUS or r.get("type") not in dict(RESEARCH_TYPES):
+            issues.append(f"Research {r.get('id')}: unknown type or status.")
+        if r.get("status") != "published" and r.get("citation"):
+            issues.append(f"Research {r.get('id')}: has a citation but is not marked published.")
     for c in courses:
         if c["status"] not in ("registration-open", "confirmed", "accepted-dates-pending", "completed", "archived"):
             issues.append(f"Course {c['id']}: unknown status “{c['status']}”.")
@@ -320,6 +357,8 @@ def main():
     courses = load("courses.json")["courses"]
     corrections = load("corrections.json")["corrections"]
     im = load("indic-minds.json")
+    rs = load("research.json")
+    cur = re.search(r"<!-- BUILD:research-records -->(.*?)<!-- /BUILD -->", (ROOT / "research.html").read_text(encoding="utf-8"), re.S).group(1)
     today = dt.date.today()
     targets = {
         "episodes.html": [("episode-count", episode_count(eps)), ("canto-cards", canto_cards(eps)),
@@ -327,6 +366,7 @@ def main():
         "index.html": [("latest-episode", latest_episode(eps)), ("latest-scholarship", latest_scholarship(eps)),
                        ("upcoming-teaching", upcoming_teaching(courses, today))],
         "corrections.html": [("corrections-rows", corrections_rows(corrections))],
+        "research.html": [("research-records", research_records(rs, cur))],
         "indic-minds.html": [("indic-minds-status", indic_minds_status(im)), ("indic-minds-episodes", indic_minds_episodes(im))],
         "teaching-learning.html": [("course-jump", course_jump(courses))] + [(f"course-status-{c['id']}", course_status(c)) for c in courses],
     }
