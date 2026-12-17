@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Builds the parts of pages that repeat facts kept in content/*.json.
+
+Facts are typed once, in content/episodes.json and content/courses.json. This
+script writes them into the marked regions of the pages:
+
+  episodes.html  <!-- BUILD:episode-count -->, <!-- BUILD:canto-cards -->,
+                 <!-- BUILD:canto-list -->, <!-- BUILD:episode-rows -->
+  index.html     <!-- BUILD:latest-episode -->, <!-- BUILD:upcoming-teaching -->
+
+Each region ends with <!-- /BUILD -->. Text outside the regions is never touched.
+It also checks the records against the pages and writes any disagreement to
+docs/content-conflicts.md, for the author to resolve. Nothing is corrected
+automatically.
+
+  python3 scripts/build_content.py          build and report
+  python3 scripts/build_content.py --check  fail if a page is out of date (CI)
+"""
+from pathlib import Path
+from html import escape, unescape
+import datetime as dt
+import json
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+NUM = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
+       "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"]
+
+
+def load(name):
+    return json.loads((ROOT / "content" / name).read_text(encoding="utf-8"))
+
+
+def e(s):
+    return escape(s, quote=False)
+
+
+def nice_date(iso):
+    d = dt.date.fromisoformat(iso)
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
+def ranges(nums):
+    nums = sorted(set(nums))
+    out, start = [], None
+    for i, n in enumerate(nums):
+        if start is None:
+            start = n
+        if i + 1 == len(nums) or nums[i + 1] != n + 1:
+            out.append(f"{start}" if start == n else f"{start}–{n}")
+            start = None
+    return out
+
+
+def join_words(parts):
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def span(ep):
+    a, b = ep["chapters"]
+    return f"{ep['canto']}.{a}" if a == b else f"{ep['canto']}.{a}–{b}"
+
+
+# ---------------------------------------------------------------- generators
+def episode_rows(eps):
+    rows = []
+    for ep in sorted(eps, key=lambda x: x["number"]):
+        rows.append(
+            f'<tr>\n<td>{ep["number"]}</td>\n<td><a href="{ep["page"]}"><strong>{e(ep["title"])}</strong></a></td>\n'
+            f'<td>{e(ep["coverage"])}</td>\n<td>{e(ep["sources"])}</td>\n'
+            f'<td><time datetime="{ep["published"]}">{nice_date(ep["published"])}</time></td>\n'
+            f'<td><a href="https://youtu.be/{ep["video"]}">Watch</a></td>\n</tr>')
+    return "\n".join(rows)
+
+
+def episode_count(eps):
+    n = len(eps)
+    word = NUM[n] if n < len(NUM) else str(n)
+    return f'<p>{word} episodes listed, with confirmed video links and publication dates.</p>'
+
+
+def cantos(eps):
+    by = {}
+    for ep in eps:
+        by.setdefault(ep["canto"], []).append(ep)
+    return dict(sorted(by.items()))
+
+
+def canto_cards(eps):
+    cards = []
+    for canto, group in cantos(eps).items():
+        chapters = [c for ep in group for c in range(ep["chapters"][0], ep["chapters"][1] + 1)]
+        ch = ranges(chapters)
+        epis = ranges([ep["number"] for ep in group])
+        noun = "Chapter" if len(ch) == 1 and "–" not in ch[0] else "Chapters"
+        label = "Episode" if len(epis) == 1 and "–" not in epis[0] else "Episodes"
+        cards.append(f'<div class="card"><h3>Canto {canto}</h3><p>{noun} {join_words(ch)} '
+                     f'{"is" if noun == "Chapter" else "are"} covered in {label} {join_words(epis)}.</p>'
+                     f'<p><a href="#canto-{canto}-episodes">View Canto {canto} episodes</a></p></div>')
+    return "\n".join(cards)
+
+
+def canto_list(eps):
+    out = []
+    for canto, group in cantos(eps).items():
+        group = sorted(group, key=lambda x: (x["chapters"][0], x["chapters"][1], x["number"]))
+        links = " · ".join(f'<a href="{ep["page"]}">Episode {ep["number"]} ({span(ep)})</a>' for ep in group)
+        out.append(f'<h3 id="canto-{canto}-episodes">Canto {canto}</h3>\n<p>{links}.</p>')
+    return "\n".join(out)
+
+
+def latest_episode(eps):
+    ep = max(eps, key=lambda x: (x["published"], x["number"]))
+    return (f'<p><strong>Latest episode:</strong> <a href="{ep["page"]}">Episode {ep["number"]} — {e(ep["title"])}</a> '
+            f'(<a href="https://youtu.be/{ep["video"]}">watch on YouTube</a>).</p>')
+
+
+def upcoming_teaching(courses, today):
+    items = []
+    for c in sorted(courses, key=lambda x: x["starts"]):
+        if c["status"] in ("completed", "archived"):
+            continue
+        items.append(f'<li><strong>{e(c["institution"])}, {e(c["unit"])}</strong>: <em>{e(c["title"])}</em>. '
+                     f'{e(c["when"])}. <a href="{c["detail"]}">Course details</a></li>')
+    return '<ul class="teaching-list">\n' + "\n".join(items) + "\n</ul>"
+
+
+# ---------------------------------------------------------------- regions
+def fill(text, name, content, page):
+    pat = re.compile(rf'(<!-- BUILD:{name} -->)(.*?)(<!-- /BUILD -->)', re.S)
+    if not pat.search(text):
+        raise SystemExit(f"{page}: region BUILD:{name} not found")
+    return pat.sub(lambda m: m.group(1) + "\n" + content + "\n" + m.group(3), text, count=1)
+
+
+# ---------------------------------------------------------------- checks
+def page_text(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def strip(h):
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", h))).strip()
+
+
+def same(a, b):
+    """Compare titles, ignoring curly versus straight quotes."""
+    t = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"'})
+    return a.translate(t) == b.translate(t)
+
+
+def checks(eps, courses):
+    issues = []
+    seen = set()
+    for ep in eps:
+        n = ep["number"]
+        if n in seen:
+            issues.append(f"Episode {n}: two records share this number.")
+        seen.add(n)
+        p = ROOT / ep["page"]
+        if not p.exists():
+            issues.append(f"Episode {n}: page {ep['page']} is missing.")
+            continue
+        s = page_text(ep["page"])
+        h1 = strip(re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1))
+        title = strip(re.search(r"<title>(.*?)</title>", s, re.S).group(1))
+        if not same(h1, ep["title"]):
+            issues.append(f"Episode {n}: the Episode Index title “{ep['title']}” differs from the page heading “{h1}”.")
+        if not any(same(x, y) for x in (ep["title"], h1) for y in [title] + [title[i:i + len(x)] for i in range(len(title))]):
+            issues.append(f"Episode {n}: the browser title “{title}” matches neither the record title nor the page heading.")
+        if ep["video"] not in s:
+            issues.append(f"Episode {n}: the page does not link the recorded video ({ep['video']}).")
+    # other pages that name an episode title
+    for page in ("concept-index.html", "verse-index.html", "sanskrit-terms.html", "sanskrit-grammar.html"):
+        s = page_text(page)
+        for m in re.finditer(r'href="(episode-\d\d\.html)"[^>]*>([^<]{12,})<', s):
+            ep = next((x for x in eps if x["page"] == m.group(1)), None)
+            label = strip(m.group(2))
+            if ep and "companion" not in label.lower() and not label.startswith("Episode") and label not in (ep["title"],):
+                issues.append(f"{page}: links {m.group(1)} as “{label}”, not the record title “{ep['title']}”.")
+    # Corrections Log dates before the corrected episode's video date
+    s = page_text("corrections.html")
+    for tr in re.findall(r"<tr>.*?</tr>", s, re.S):
+        d = re.search(r'data-sort="(\d{4}-\d\d-\d\d)"', tr)
+        m = re.search(r">Episode (\d+)<", tr)
+        if d and m:
+            ep = next((x for x in eps if x["number"] == int(m.group(1))), None)
+            if ep and d.group(1) < ep["published"]:
+                issues.append(f"Corrections Log: an entry dated {d.group(1)} corrects Episode {ep['number']}, published {ep['published']}.")
+    for c in courses:
+        if c["status"] not in ("registration-open", "confirmed", "accepted-dates-pending", "completed", "archived"):
+            issues.append(f"Course {c['id']}: unknown status “{c['status']}”.")
+    # de-duplicate, keep order
+    return list(dict.fromkeys(issues))
+
+
+def main():
+    check_only = "--check" in sys.argv
+    eps = load("episodes.json")["episodes"]
+    courses = load("courses.json")["courses"]
+    today = dt.date.today()
+    targets = {
+        "episodes.html": [("episode-count", episode_count(eps)), ("canto-cards", canto_cards(eps)),
+                          ("canto-list", canto_list(eps)), ("episode-rows", episode_rows(eps))],
+        "index.html": [("latest-episode", latest_episode(eps)), ("upcoming-teaching", upcoming_teaching(courses, today))],
+    }
+    stale = []
+    for page, regions in targets.items():
+        path = ROOT / page
+        old = path.read_text(encoding="utf-8")
+        new = old
+        for name, content in regions:
+            new = fill(new, name, content, page)
+        if new != old:
+            stale.append(page)
+            if not check_only:
+                path.write_text(new, encoding="utf-8")
+    issues = checks(eps, courses)
+    report = ["# Content conflicts", "",
+              "Generated by `scripts/build_content.py`. Each line is a place where the records and the pages disagree. "
+              "Nothing here is corrected automatically; the author decides which version is right, then the record or the page is edited.", ""]
+    report += [f"- {i}" for i in issues] or ["- None found."]
+    if not check_only:
+        (ROOT / "docs").mkdir(exist_ok=True)
+        (ROOT / "docs" / "content-conflicts.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    print(("out of date: " + ", ".join(stale)) if stale and check_only else (f"built: {', '.join(stale) or 'no changes'}"))
+    print(f"{len(issues)} conflict(s) for review" + (" (see docs/content-conflicts.md)" if issues and not check_only else ""))
+    for i in issues:
+        print("  -", i)
+    if check_only and stale:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

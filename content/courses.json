@@ -1,0 +1,49 @@
+{
+ "_about": "Teaching engagements. status is one of: registration-open, confirmed, accepted-dates-pending, completed, archived. 'starts' orders the list; for URI it is a placeholder for spring 2027 and is not shown. Run python3 scripts/build_content.py after editing.",
+ "courses": [
+  {
+   "id": "uvic-2027",
+   "institution": "University of Victoria",
+   "unit": "Continuing Studies",
+   "title": "Attention, Action, and the Good Life: Classical Indic Thought",
+   "status": "registration-open",
+   "starts": "2027-03-04",
+   "when": "Online, beginning Thursday, March 4, 2027",
+   "detail": "teaching-learning.html#uvic-course",
+   "official": "https://continuingstudies.uvic.ca/humanities-social-sciences-and-law/courses/attention-action-and-the-good-life-classical-indic-thought"
+  },
+  {
+   "id": "tufts-2027",
+   "institution": "Tufts University",
+   "unit": "Osher Lifelong Learning Institute",
+   "title": "The Art of Living Well: Wisdom from Classical Indian Philosophy",
+   "status": "confirmed",
+   "starts": "2027-03-22",
+   "when": "Online on Zoom, Mondays from March 22, 2027",
+   "detail": "teaching-learning.html#tufts-olli",
+   "official": null
+  },
+  {
+   "id": "uri-2027",
+   "institution": "University of Rhode Island",
+   "unit": "Osher Lifelong Learning Institute",
+   "title": "The Art of Living Well: Wisdom from Classical Indian Philosophy",
+   "status": "accepted-dates-pending",
+   "starts": "2027-03-01",
+   "when": "Online, spring 2027; dates will be posted when confirmed by URI OLLI",
+   "detail": "teaching-learning.html#uri-olli",
+   "official": null
+  },
+  {
+   "id": "ochs-2026",
+   "institution": "Oxford Centre for Hindu Studies",
+   "unit": "Online teaching demonstration",
+   "title": "Human Discernment in the Age of AI",
+   "status": "completed",
+   "starts": "2026-11-15",
+   "when": "15 November 2026",
+   "detail": "teaching-learning.html#selected-teaching-engagements",
+   "official": null
+  }
+ ]
+}
