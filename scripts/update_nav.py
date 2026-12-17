@@ -71,6 +71,29 @@ PAGES = {
 for n in range(1, 14):
     PAGES[f"episode-{n:02d}.html"] = ("texts", [HOME, BP, (f"Episode {n}", None)])
 
+SITE = "https://lokpokhrel11.github.io/Sattva-Intelligence.ai/"
+OG_IMAGE = SITE + "images/app-icon-512.png"
+
+
+def social_tags(page, s):
+    """Link-preview tags for pages that lack them; existing tags are left alone."""
+    if 'property="og:title"' in s and 'property="og:image"' in s:
+        return s
+    t = re.search(r"<title>(.*?)</title>", s, re.S)
+    d = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', s, re.S)
+    title = re.sub(r"\s+", " ", t.group(1)).strip() if t else "Sattva Intelligence"
+    desc = re.sub(r"\s+", " ", d.group(1)).strip() if d else ""
+    url = SITE + ("" if page == "index.html" else page)
+    tags = []
+    if 'property="og:title"' not in s:
+        tags += ['<meta property="og:type" content="website">', f'<meta property="og:site_name" content="Sattva Intelligence">',
+                 f'<meta property="og:title" content="{title}">', f'<meta property="og:description" content="{desc}">',
+                 f'<meta property="og:url" content="{url}">', '<meta name="twitter:card" content="summary">']
+    if 'property="og:image"' not in s:
+        tags.append(f'<meta property="og:image" content="{OG_IMAGE}">')
+    return s.replace("</head>", "\n".join(tags) + "\n</head>", 1)
+
+
 ICONS = ('<link rel="icon" type="image/svg+xml" href="images/app-icon.svg">\n'
          '<link rel="apple-touch-icon" href="images/app-icon-180.png">')
 
@@ -136,8 +159,11 @@ def run():
                 eb = m.end() + c.end() if c else m.end()
             s = s[:eb] + crumbs_html(trail) + "\n" + s[eb:]
         # 3. favicon and touch icon on every page
-        s = re.sub(r'\n?<link rel="(?:icon|apple-touch-icon)"[^>]*>', "", s)
-        s = s.replace("</head>", ICONS + "\n</head>", 1)
+        if s.count(ICONS) != 1 or len(re.findall(r'<link rel="(?:icon|apple-touch-icon)"', s)) != 2:
+            s = re.sub(r'\n?<link rel="(?:icon|apple-touch-icon)"[^>]*>', "", s)
+            s = s.replace("</head>", ICONS + "\n</head>", 1)
+        # 4. link-preview tags where missing
+        s = social_tags(page, s)
         if s != before:
             path.write_text(s, encoding="utf-8")
             changed.append(page)
