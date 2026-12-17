@@ -59,7 +59,7 @@ python3 scripts/audit_site.py      # checks every internal link, anchor and site
 
 ## Look and images
 
-Dark is the default; the moon/sun button switches to light, and the choice is remembered on that device. All colours are set as variables near the top of `styles.css`, with the light theme's values in the block marked "Light theme". Change a colour there, not in individual rules.
+Dark is the default; the moon/sun button switches to light, and the choice is remembered on that device. All colours are set as variables near the top of `styles.css`, with the light theme's values in the block marked "Light theme". Change a colour there, not in individual rules. The header band, framed manuscripts, buttons and footer are set in the block marked "SI-UX-1 visual system" at the end of `styles.css`; a new page header with a manuscript needs its image added to the list of framed headers there.
 
 Fonts are served from the site itself (`fonts/`, SIL Open Font License), so there is no request to Google.
 

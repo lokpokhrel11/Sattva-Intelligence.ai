@@ -147,14 +147,14 @@
   background:
     linear-gradient(
       90deg,
-      rgba(17,17,15,1) 0%,
-      rgba(17,17,15,.98) 20%,
-      rgba(17,17,15,.90) 35%,
-      rgba(17,17,15,.70) 50%,
-      rgba(17,17,15,.45) 65%,
-      rgba(17,17,15,.22) 80%,
-      rgba(17,17,15,.08) 92%,
-      rgba(17,17,15,0) 100%
+      rgba(15,21,36,1) 0%,
+      rgba(15,21,36,.98) 20%,
+      rgba(15,21,36,.90) 35%,
+      rgba(15,21,36,.70) 50%,
+      rgba(15,21,36,.45) 65%,
+      rgba(15,21,36,.22) 80%,
+      rgba(15,21,36,.08) 92%,
+      rgba(15,21,36,0) 100%
     ),
     url("images/headers/siddhantamanjari-1600.jpg") center center / cover no-repeat;
   opacity: 1;
@@ -167,14 +167,14 @@
   z-index: 1;
 }
 .image-credit-wrap {
-  background: #11110f;
+  background: #0F1524;
   padding-top: 28px;
 }
 
 .image-credit {
   max-width: 980px;
   margin: 0 0 32px;
-  color: #aaa79d;
+  color: #BDB7A9;
   font-size: 0.85rem;
   line-height: 1.6;
   opacity: 0.75;
@@ -183,16 +183,16 @@
 /* Light theme (optional; dark is the default): only colour declarations that differ, under :root[data-theme="light"]. */
 :root[data-theme="light"] .page-head-nyaya::before{background:linear-gradient(
       90deg,
-      rgba(251,247,239,1) 0%,
-      rgba(251,247,239,0.98) 20%,
-      rgba(251,247,239,0.9) 35%,
-      rgba(251,247,239,0.7) 50%,
-      rgba(251,247,239,0.45) 65%,
-      rgba(251,247,239,0.22) 80%,
-      rgba(251,247,239,0.08) 92%,
-      rgba(251,247,239,0) 100%
+      rgba(250,246,236,1) 0%,
+      rgba(250,246,236,0.98) 20%,
+      rgba(250,246,236,0.9) 35%,
+      rgba(250,246,236,0.7) 50%,
+      rgba(250,246,236,0.45) 65%,
+      rgba(250,246,236,0.22) 80%,
+      rgba(250,246,236,0.08) 92%,
+      rgba(250,246,236,0) 100%
     ),
     url("images/headers/siddhantamanjari-1600.jpg") center center / cover no-repeat}
-:root[data-theme="light"] .image-credit-wrap{background:#FBF7EF}
-:root[data-theme="light"] .image-credit{color:#4E453A}
+:root[data-theme="light"] .image-credit-wrap{background:#FAF6EC}
+:root[data-theme="light"] .image-credit{color:#4B4A47}
 
