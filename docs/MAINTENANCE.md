@@ -18,13 +18,14 @@ Most of each page is written by hand. A small number of facts appear on several 
 | Indic Minds episodes and status | `content/indic-minds.json` | You |
 | Chapters per canto | `content/texts.json` | You, when the series reaches a new canto |
 | Episode pages, essays, method, about, teaching descriptions | the `.html` files | You |
-| Sanskrit notes for each verse | `sanskrit-grammar.html`, one `<h2 id="bp-...">` entry per verse | You |
+| Sanskrit notes for each verse | `content/verses/bp-*.html`, one file per verse (Sanskrit, IAST, grammar table, notes) | You |
+| Introduction and episode-by-episode notes on the Grammar page | `sanskrit-grammar.html` | You |
 | Menu, breadcrumbs, tab icons, link-preview tags | `scripts/update_nav.py` writes them | Script |
 | Episode Index table, canto cards, homepage lists, episode facts strip and navigation, Corrections Log table, course status labels, Indic Minds lists | marked regions in the pages, written by `scripts/build_content.py` | Script |
 | Verse records (`verses/`) and canto pages (`canto-1.html` and so on) | written by `scripts/build_verses.py` | Script |
 | Search index (`search-index.json`) | written by GitHub after every change to `main` | GitHub |
 
-Never edit by hand anything between `<!-- BUILD:... -->` and `<!-- /BUILD -->`, any file in `verses/`, the `canto-*.html` pages, or `search-index.json`. Your change would be overwritten the next time the scripts run. Change the record or the source entry instead.
+Never edit by hand anything between `<!-- BUILD:... -->` and `<!-- /BUILD -->`, any file in `verses/` (edit `content/verses/` instead), the `canto-*.html` pages, or `search-index.json`. Your change would be overwritten the next time the scripts run. Change the record or the source entry instead.
 
 ## The four commands
 
@@ -43,7 +44,7 @@ python3 scripts/audit_site.py      # checks every internal link, anchor and site
 
 **A new episode.** Add its record to `content/episodes.json`, write `episode-NN.html` from an existing episode page, add the page to `PAGES` in `scripts/update_nav.py`, then run the four commands. The Episode Index, canto cards, canto page, homepage "Latest episode" and "Latest episodes", and the previous and next links on the neighbouring episodes all update by themselves. Full list: `PUBLISHING_CHECKLIST.md`.
 
-**Sanskrit notes for a verse.** Add an entry to `sanskrit-grammar.html` with a heading of the form `<h2 id="bp-3-5-2">Bhāgavata Purāṇa 3.5.2</h2>`, followed by the Sanskrit, IAST, grammar table and notes, as in the existing entries. Add a row for it in `verse-index.html` with a link to `sanskrit-grammar.html#bp-3-5-2`. Run `build_verses.py`: the verse record appears in `verses/`, linked from the Grammar page, the Verse Index and the canto page, showing the episodes that discuss it.
+**Sanskrit notes for a verse.** Copy an existing file in `content/verses/` to a new one named after the verse, such as `bp-3-5-2.html` (canto, chapter, verse; a range adds the last verse, as in `bp-1-9-27-28.html`), and replace its Sanskrit, IAST, grammar table and notes. On `sanskrit-grammar.html`, under the right episode heading, add one line: `<!-- BUILD:verse-stub bp-3-5-2 --><!-- /BUILD -->`. Add a row for the verse in `verse-index.html` with a link to `verses/bp-3-5-2.html`. Run `build_verses.py`: the verse page appears in `verses/`, listed on the Grammar page with its topic from the Verse Index, and linked from the Verse Index and the canto page, showing the episodes that discuss it. Old links to `sanskrit-grammar.html#bp-...` keep working; they open the verse page.
 
 **A correction.** Add a record to `content/corrections.json` (date, episode, what was stated, the correction, status) and run `build_content.py`. The Corrections Log and the correction count on that episode's page update together. A date can be a full date or just the month (`2026-08`).
 

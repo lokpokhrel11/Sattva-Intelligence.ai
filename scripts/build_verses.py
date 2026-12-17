@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """Builds the verse records (verses/bp-*.html) and canto pages (canto-N.html).
 
-Source of truth, for now: each verse record is generated from its entry on
-sanskrit-grammar.html (an <h2 id="bp-..."> and everything up to the next <h2>
-or <hr>), so the Sanskrit, IAST, grammar tables and notes are kept word for
-word and are still edited in one place. The records add what the long page
-cannot: a page per verse, the episodes that discuss it (from the Verse Index),
-the episode whose coverage contains it (from content/episodes.json), and
-previous/next verse in the order of the text.
+Source of truth: content/verses/bp-*.html, one fragment per verse with its
+Sanskrit, IAST, grammar table and notes. Each becomes verses/bp-*.html with
+the episodes that discuss it (from the Verse Index), the episode whose
+coverage contains it (from content/episodes.json), and previous/next verse in
+the order of the text. sanskrit-grammar.html keeps its introduction and the
+episode-by-episode notes, and lists the verses through
+<!-- BUILD:verse-stub bp-... --> markers that this script fills in.
 
 Canto pages are generated from content/episodes.json, content/texts.json and
 the verse records.
 
-The script also links each Grammar entry and Verse Index row to its record,
-and keeps the generated pages listed in sitemap.xml.
+Links that pointed at old Grammar-page anchors (#bp-...) are pointed at the
+verse records, and old anchor links that arrive from outside are forwarded by
+a small script on the Grammar page. Generated pages are kept in sitemap.xml.
 
   python3 scripts/build_verses.py          build
   python3 scripts/build_verses.py --check  fail if anything is out of date
@@ -63,18 +64,13 @@ def ref_label(rid):
 
 # ---------------------------------------------------------------- read sources
 def grammar_entries():
-    s = (ROOT / "sanskrit-grammar.html").read_text(encoding="utf-8")
+    """Verse sources: content/verses/bp-*.html, one fragment per verse (Sanskrit, IAST, grammar, notes)."""
     out = []
-    heads = list(re.finditer(r'<h2 id="(bp-[0-9-]+)">(.*?)</h2>', s))
-    for m in heads:
-        rest = s[m.end():]
-        stop = re.search(r"<h2[\s>]|<hr\b|<!-- ===", rest)
-        body = rest[:stop.start()] if stop else rest
-        body = re.sub(r'<p class="verse-record-link">.*?</p>\s*', "", body, flags=re.S)
-        # group heading above it, such as "Episode 2: Reality, Dharma, and the Opening"
-        prior = [g for g in re.finditer(r"<h2>(Episode \d+[^<]*)</h2>", s[:m.start()])]
-        group = strip(prior[-1].group(1)) if prior else ""
-        out.append(dict(id=m.group(1), heading=strip(m.group(2)), body=body.strip(), group=group))
+    for p in sorted((ROOT / "content" / "verses").glob("bp-*.html")):
+        body = re.sub(r"^<!--.*?-->\s*", "", p.read_text(encoding="utf-8"), count=1, flags=re.S).strip()
+        out.append(dict(id=p.stem, heading="", body=body, group=""))
+    if not out:
+        raise SystemExit("no verse sources found in content/verses; nothing written")
     return out
 
 
@@ -85,7 +81,7 @@ def verse_index_rows():
         cells = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
         if len(cells) < 3:
             continue
-        g = re.search(r'sanskrit-grammar\.html#(bp-[0-9-]+)', tr)
+        g = re.search(r'(?:sanskrit-grammar\.html#|verses/)(bp-[0-9-]+)', tr)
         ep = re.search(r'href="(episode-\d\d\.html)"', tr)
         rows.append(dict(ref=strip(cells[0]), topic=strip(cells[1]), episode=strip(cells[2]), grammar=g.group(1) if g else None,
                          page=ep.group(1) if ep else None))
@@ -171,7 +167,7 @@ def build():
         if cover:
             facts.append('<div><dt>Chapter also covered in</dt><dd>' + ", ".join(
                 f'{ep_link(x)} ({e(x["coverage"])})' for x in cover) + '</dd></div>')
-        facts.append(f'<div><dt>Source entry</dt><dd><a href="../sanskrit-grammar.html#{en["id"]}">Sanskrit Text &amp; Grammar</a></dd></div>')
+        facts.append('<div><dt>All verse notes</dt><dd><a href="../sanskrit-grammar.html">Sanskrit Text &amp; Grammar</a></dd></div>')
         head = (f'<p class="eyebrow">Sanskrit study · Verse record</p>\n<h1>Bhāgavata Purāṇa {label}</h1>\n'
                 + (f'<p>{e(topic)}</p>\n' if topic else "")
                 + '<dl class="ep-facts">\n' + "\n".join(facts) + '\n</dl>')
@@ -188,10 +184,9 @@ def build():
                '<p class="ep-nav-label">In the order of the text</p><div class="ep-nav-row">'
                + vlink(prev_, "prev", "Previous record") + vlink(next_, "next", "Next record") +
                f'</div><p class="ep-nav-all"><a href="../verse-index.html">Verse Index</a> · <a href="../canto-{canto}.html">Canto {canto}</a> · '
-               f'<a href="../sanskrit-grammar.html#{en["id"]}">This entry on the Grammar page</a></p></nav></div></section>')
+               '<a href="../sanskrit-grammar.html">Sanskrit Text &amp; Grammar</a></p></nav></div></section>')
         main = (f'<section class="section"><div class="container reading verse-record">\n{body}\n'
-                '<p class="verse-note">This record reproduces the entry on the Sanskrit Text &amp; Grammar page. '
-                'It is a selective grammatical note, not a critical edition or a complete parsing.</p>\n</div></section>\n' + nav)
+                '<p class="verse-note">A selective grammatical note, not a critical edition or a complete parsing.</p>\n</div></section>\n' + nav)
         trail = [("Home", "index.html"), ("Bhāgavata Purāṇa", "episodes.html"), (f"Canto {canto}", f"canto-{canto}.html"), (label, None)]
         desc = f"Bhāgavata Purāṇa {label}: Sanskrit text, IAST transliteration and selected grammatical notes" + (f" ({topic})" if topic else "") + "."
         out[f"verses/{en['id']}.html"] = chrome(f"verses/{en['id']}.html", f"Bhāgavata Purāṇa {label}", desc[:300], "texts", trail, (head, main), "../")
@@ -231,25 +226,31 @@ def build():
 
 
 def link_sources(entries):
-    """Grammar entries and Verse Index rows link to their records. Returns {path: text}."""
+    """Grammar page stubs, and links elsewhere that pointed at Grammar-page anchors. Returns {path: text}."""
     changed = {}
+    rows = verse_index_rows()
+    topic = {r["grammar"]: r["topic"] for r in rows if r["grammar"]}
+    ids = {en["id"] for en in entries}
     g = (ROOT / "sanskrit-grammar.html").read_text(encoding="utf-8")
-    g2 = re.sub(r'\n?<p class="verse-record-link">.*?</p>', "", g, flags=re.S)
-    for en in entries:
-        g2 = g2.replace(f'<h2 id="{en["id"]}">', f'<h2 id="{en["id"]}">', 1)
-        g2 = re.sub(rf'(<h2 id="{en["id"]}">.*?</h2>)',
-                    rf'\1\n<p class="verse-record-link"><a href="verses/{en["id"]}.html">Open as a verse record</a></p>', g2, count=1, flags=re.S)
+    def stub(m):
+        rid = m.group(1)
+        t = topic.get(rid, "")
+        return (f'<!-- BUILD:verse-stub {rid} -->\n<div class="vr-stub" id="{rid}"><h3><a href="verses/{rid}.html">Bhāgavata Purāṇa {ref_label(rid)}</a></h3>'
+                + (f'<p>{e(t)}</p>' if t else '') + '</div>\n<!-- /BUILD -->')
+    g2 = re.sub(r'<!-- BUILD:verse-stub (bp-[0-9-]+) -->.*?<!-- /BUILD -->', stub, g, flags=re.S)
+    missing = sorted(ids - set(re.findall(r'<!-- BUILD:verse-stub (bp-[0-9-]+) -->', g2)))
+    if missing:
+        print("note: no place on sanskrit-grammar.html for " + ", ".join(missing) + " (add <!-- BUILD:verse-stub ID --><!-- /BUILD --> under its episode)")
     if g2 != g:
         changed["sanskrit-grammar.html"] = g2
-    v = (ROOT / "verse-index.html").read_text(encoding="utf-8")
-    v2 = re.sub(r' · <a class="verse-record" href="verses/[^"]*">Verse record</a>', "", v)
-    ids = {en["id"] for en in entries}
-    def add(m):
-        rid = m.group(2)
-        return m.group(0) + (f' · <a class="verse-record" href="verses/{rid}.html">Verse record</a>' if rid in ids else "")
-    v2 = re.sub(r'(<a href="sanskrit-grammar\.html#(bp-[0-9-]+)"[^>]*>[^<]*</a>)', add, v2)
-    if v2 != v:
-        changed["verse-index.html"] = v2
+    for page in ["verse-index.html", "concept-index.html", "sanskrit-terms.html"] + sorted(p.name for p in ROOT.glob("episode-*.html")):
+        t = (ROOT / page).read_text(encoding="utf-8")
+        t2 = re.sub(r' · <a class="verse-record" href="verses/[^"]*">Verse record</a>', "", t)
+        t2 = re.sub(r'href="sanskrit-grammar\.html#(bp-[0-9-]+)"', lambda m: f'href="verses/{m.group(1)}.html"' if m.group(1) in ids else m.group(0), t2)
+        if page == "verse-index.html":
+            t2 = re.sub(r'(<a href="verses/bp-[0-9-]+\.html"[^>]*>)Sanskrit Grammar(</a>)', r"\1Sanskrit notes\2", t2)
+        if t2 != t:
+            changed[page] = t2
     return changed
 
 
