@@ -1111,3 +1111,10 @@ tbody tr:hover td{
 
 /* Temporarily withhold incomplete Research & Publications page from site navigation. */
 .site-nav a[href="research.html"]{display:none!important}
+
+/* Indic Wisdom: the manuscript image as a darkened header background, like the other section pages. */
+.page-head-wisdom{position:relative;overflow:hidden}
+.page-head-wisdom::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(17,17,15,.99) 0%,rgba(17,17,15,.94) 28%,rgba(17,17,15,.69) 58%,rgba(17,17,15,.20) 100%),url("images/indic-wisdom.png") center 40%/cover no-repeat}
+.page-head-wisdom .container{position:relative;z-index:1}
+.page-head-wisdom h1,.page-head-wisdom p{text-shadow:0 2px 12px rgba(0,0,0,.65)}
+@media(max-width:760px){.page-head-wisdom::before{background:linear-gradient(90deg,rgba(17,17,15,.97),rgba(17,17,15,.72)),url("images/indic-wisdom.png") center/cover no-repeat}}
