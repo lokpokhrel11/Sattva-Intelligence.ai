@@ -16,7 +16,7 @@
 >
 
 <script>try{if(localStorage.getItem("si-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261217-si-ux2">
 <style>
 /* Grammar tables: use the available page width without clipping the last column. */
 .sanskrit-grammar-page .section .prose { max-width: 100%; }
@@ -28,7 +28,9 @@
 .sanskrit-grammar-page .table-wrap th,
 .sanskrit-grammar-page .table-wrap td { overflow-wrap: anywhere; word-break: normal; }
 </style>
-<script src="site.js" defer></script>
+<script src="site.js?v=20261217-si-ux2" defer></script>
+<link rel="icon" type="image/svg+xml" href="images/app-icon.svg">
+<link rel="apple-touch-icon" href="images/app-icon-180.png">
 </head>
 
 <body class="sanskrit-grammar-page">
@@ -51,15 +53,32 @@ Menu
 
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
 <a href="index.html">Home</a>
-<a href="episodes.html">Bhagavata Purana</a>
-<a href="research.html">Research &amp; Publications</a>
+<div class="nav-group is-current"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-texts">Textual Studies</button><div class="nav-menu" id="nav-texts">
+<p class="nav-label">Bhāgavata Purāṇa</p>
+<a href="episodes.html">Series and Episode Index</a>
+<a href="verse-index.html">Verse Index</a>
+<a href="concept-index.html">Concept Index</a>
+<a href="sanskrit-terms.html">Sanskrit Terms</a>
+<a href="sanskrit-grammar.html" aria-current="page">Sanskrit Text &amp; Grammar</a>
+<hr>
+<a href="method.html">Method and Sources</a>
+<a href="corrections.html">Corrections Log</a>
+</div></div>
+<div class="nav-group"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-teaching">Teaching &amp; Learning</button><div class="nav-menu" id="nav-teaching">
+<a href="teaching-learning.html">Courses and teaching</a>
+<a href="teaching-learning.html#study-pathways">Study pathways</a>
+<a href="bhagavad-gita-slokas/">Bhagavad Gītā Ślokas app</a>
+</div></div>
+<div class="nav-group"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-public">Public Scholarship</button><div class="nav-menu" id="nav-public">
 <a href="indic-minds.html">Indic Minds</a>
 <a href="indic-wisdom.html">Indic Wisdom</a>
-<a href="teaching-learning.html">Teaching &amp; Learning</a>
-<a href="method.html">Method</a>
-<a href="corrections.html">Corrections</a>
+<a href="https://www.youtube.com/@Sattva-Intelligence">YouTube channel</a>
+<hr>
+<p class="nav-label">Other initiatives</p>
+<a href="indic-wisdom.html#jyotisa">Jyotiṣa projects</a>
+</div></div>
 <a href="about.html">About</a>
-<a href="search.html">Search</a>
+<a href="search.html" class="nav-search">Search</a>
 </nav>
 
 </div>
@@ -71,6 +90,7 @@ Menu
 <header class="page-head page-head-suka">
 <div class="container">
 
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <a href="episodes.html">Bhāgavata Purāṇa</a> <span aria-hidden="true">›</span> <span aria-current="page">Sanskrit Text &amp; Grammar</span></nav>
 <p class="eyebrow">Research Guide</p>
 
 <h1>Sanskrit Text &amp; Grammar</h1>
@@ -190,7 +210,7 @@ vinirgacchan dhanuṣ-koṭyā nidhāya puram āgataḥ || 30 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -383,7 +403,7 @@ daṅkṣyati sma kulāṅgāraṁ codito me tata-druham || 37 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -599,7 +619,7 @@ alpīyasi droha urur damo dhṛtaḥ || 41 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -843,7 +863,7 @@ dhāmnā svena sadā nirasta-kuhakaṁ satyaṁ paraṁ dhīmahi || 1 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -1044,7 +1064,7 @@ sadyo hṛdy avarudhyate 'tra kṛtibhiḥ śuśrūṣubhis tat-kṣaṇāt || 2
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -1233,7 +1253,7 @@ muhur aho rasikā bhuvi bhāvukāḥ || 3 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -1444,7 +1464,7 @@ gṛheṣu gṛha-medhinām || 2 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -1626,7 +1646,7 @@ ante nārāyaṇa-smṛtiḥ || 6 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -1804,7 +1824,7 @@ tad vijānīhi yaj jñānam<br>
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -1992,7 +2012,7 @@ tapas tapīyāṁs tapatāṁ samāhitaḥ || 8 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -2139,7 +2159,7 @@ sva-dṛṣṭavadbhir puruṣair abhiṣṭutam || 9 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -2306,7 +2326,7 @@ yat syāt sarvatra sarvadā || 36 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -2530,7 +2550,7 @@ manvantareśānukathā nirodho muktir āśrayaḥ || 1 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -2673,7 +2693,7 @@ varṇayanti mahātmānaḥ śrutenārthena cāñjasā || 2 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -2811,7 +2831,7 @@ sa āśrayaḥ paraṁ brahma paramātmeti śabdyate || 7 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -2984,7 +3004,7 @@ niḥśreyasāya lokasya dhanyaṁ svasty-ayanaṁ mahat || 40 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -3151,7 +3171,7 @@ prāyopaviṣṭaṁ gaṅgāyāṁ parītaṁ paramarṣibhiḥ || 42 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -3322,7 +3342,7 @@ so 'haṁ vaḥ śrāvayiṣyāmi yathādhītaṁ yathā-mati || 44 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -3548,7 +3568,7 @@ nāmāny anantasya yaśo-'ṅkitāni yat<br>
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -3813,7 +3833,7 @@ ajānann api saṁhāraṁ prāṇa-kṛcchra upasthite || 20 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -3981,7 +4001,7 @@ bhavato darśanaṁ yat syād apunar-bhava-darśanam || 25 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -4129,7 +4149,7 @@ iti me na tu bodhāya kalpate śāsanaṁ vacaḥ || 50 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -4291,7 +4311,7 @@ pūjayām āsa dharma-jño deśa-kāla-vibhāga-vit
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -4381,7 +4401,7 @@ hṛdi-sthaṁ pūjayām āsa māyayopātta-vigraham ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -4490,7 +4510,7 @@ tasyānuvihito ’nāthā nātha pāhi prajāḥ prabho ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -4603,7 +4623,7 @@ vairāgya-rāgopādhibhyām āmnātobhaya-lakṣaṇān ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -4717,7 +4737,7 @@ dharma · artha · kāma · mokṣa
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -4827,7 +4847,7 @@ yo yoginaś chanda-mṛtyor vāñchitas tūttarāyaṇaḥ
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -4884,7 +4904,7 @@ upasaṁhṛtya giraḥ ... manaḥ ... kṛṣṇe ... vyadhārayat
 </em>
 </p>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -4980,7 +5000,7 @@ prakṛtim upeyuṣi yad-bhava-pravāhaḥ ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -5104,7 +5124,7 @@ nimīlitātman niśi supta-śaktiṣu || 21 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -5232,7 +5252,7 @@ vidhitsamāno ’nusasāra śāstra-kṛt || 22 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -5359,7 +5379,7 @@ pūrvaṁ dṛṣṭam anudhyāyan parīkṣeta nareṣv iha || 30 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 <thead>
 <tr>
@@ -5505,7 +5525,7 @@ bhasman hutaṁ kuhaka-rāddham ivoptam ūṣyām || 21 ||
 
 <h3>Selected Grammar</h3>
 
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table">
 <table>
 
 <thead>
@@ -5724,7 +5744,7 @@ remain interpretive extensions rather than the literal meaning of
 <h3>Word Separation and Sandhi</h3>
 <p><em>śarat-śaśi-karaiḥ mṛṣṭam; mānayan rajanī-mukham; gāyan kala-padam; reme strīṇām maṇḍala-maṇḍanaḥ.</em> In continuous recitation, <em>śarat</em> before <em>śaśi</em> appears as <em>śarac-chaśi</em>, and final <em>-aiḥ</em> before <em>mṛṣṭam</em> surfaces as <em>-air</em>.</p>
 <h3>Selected Grammar</h3>
-<div class="table-wrap"><table><thead><tr><th scope="col">Form</th><th scope="col">Grammatical analysis</th><th scope="col">Sense in context</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grammatical analysis table"><table><thead><tr><th scope="col">Form</th><th scope="col">Grammatical analysis</th><th scope="col">Sense in context</th></tr></thead><tbody>
 <tr><td><em>śarac-chaśi-karaiḥ</em></td><td>Instrumental plural masculine compound, with <em>karaiḥ</em> as head</td><td>by rays of the autumn moon</td></tr>
 <tr><td><em>mṛṣṭam</em></td><td>Past passive participle, accusative singular neuter</td><td>brightened or made clear</td></tr>
 <tr><td><em>mānayan</em></td><td>Present active participle, nominative singular masculine, from causative of √man</td><td>regarding, honoring, or appreciating</td></tr>

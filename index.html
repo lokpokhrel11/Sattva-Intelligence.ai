@@ -19,12 +19,11 @@ content="A scholarly reference companion to a long-term reading of the Bhagavata
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sattva Intelligence">
-<link rel="icon" type="image/svg+xml" href="images/app-icon.svg">
 
 <!-- Site files -->
 <script>try{if(localStorage.getItem("si-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261107-home-manuscript">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261217-si-ux2">
+<script src="site.js?v=20261217-si-ux2" defer></script>
 
 <script type="application/ld+json">
 {
@@ -49,6 +48,8 @@ content="A scholarly reference companion to a long-term reading of the Bhagavata
   background-image: linear-gradient(90deg,rgba(251,247,239,.97) 0%,rgba(251,247,239,.86) 22%,rgba(251,247,239,.42) 50%,rgba(251,247,239,.10) 100%), var(--home-manuscript-image) !important;
 }
 </style>
+<link rel="icon" type="image/svg+xml" href="images/app-icon.svg">
+<link rel="apple-touch-icon" href="images/app-icon-180.png">
 </head>
 
 
@@ -61,7 +62,7 @@ content="A scholarly reference companion to a long-term reading of the Bhagavata
 
 <div class="nav-wrap">
 
-<a class="brand" href="index.html" aria-label="Sattva Intelligence home">
+<a class="brand" href="index.html">
 <span class="brand-mark" aria-hidden="true">SI</span>
 <span>Sattva Intelligence</span>
 </a>
@@ -76,15 +77,32 @@ Menu
 
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
 <a href="index.html" aria-current="page">Home</a>
-<a href="episodes.html">Bhagavata Purana</a>
-<a href="research.html">Research &amp; Publications</a>
+<div class="nav-group"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-texts">Textual Studies</button><div class="nav-menu" id="nav-texts">
+<p class="nav-label">Bhāgavata Purāṇa</p>
+<a href="episodes.html">Series and Episode Index</a>
+<a href="verse-index.html">Verse Index</a>
+<a href="concept-index.html">Concept Index</a>
+<a href="sanskrit-terms.html">Sanskrit Terms</a>
+<a href="sanskrit-grammar.html">Sanskrit Text &amp; Grammar</a>
+<hr>
+<a href="method.html">Method and Sources</a>
+<a href="corrections.html">Corrections Log</a>
+</div></div>
+<div class="nav-group"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-teaching">Teaching &amp; Learning</button><div class="nav-menu" id="nav-teaching">
+<a href="teaching-learning.html">Courses and teaching</a>
+<a href="teaching-learning.html#study-pathways">Study pathways</a>
+<a href="bhagavad-gita-slokas/">Bhagavad Gītā Ślokas app</a>
+</div></div>
+<div class="nav-group"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-public">Public Scholarship</button><div class="nav-menu" id="nav-public">
 <a href="indic-minds.html">Indic Minds</a>
 <a href="indic-wisdom.html">Indic Wisdom</a>
-<a href="teaching-learning.html">Teaching &amp; Learning</a>
-<a href="method.html">Method</a>
-<a href="corrections.html">Corrections</a>
+<a href="https://www.youtube.com/@Sattva-Intelligence">YouTube channel</a>
+<hr>
+<p class="nav-label">Other initiatives</p>
+<a href="indic-wisdom.html#jyotisa">Jyotiṣa projects</a>
+</div></div>
 <a href="about.html">About</a>
-<a href="search.html">Search</a>
+<a href="search.html" class="nav-search">Search</a>
 </nav>
 
 </div>
@@ -120,10 +138,6 @@ href="https://www.youtube.com/@Sattva-Intelligence">
 View the YouTube channel
 </a>
 
-<a class="button" href="research.html">
-Explore research &amp; publications
-</a>
-
 <a class="button" href="episodes.html">
 Browse the episode index
 </a>
@@ -135,7 +149,8 @@ Browse the episode index
 </section>
 <div class="container"><p class="method-image-credit home-image-credit">Header image: illustrated <em>Bhāgavata Purāṇa</em> manuscript folio in Devanāgarī, probably late 18th century, depicting Atri, Anasūyā, and the Trimūrti (Canto 4, Chapter 1). Source: Bhaktivedanta Research Centre, Kolkata; creator unknown. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Bhagavata_Purana_manuscript,_18_century.jpg">Wikimedia Commons image and rights information</a>. Image darkened and cropped for the header.</p></div>
 
-<!-- RESEARCH AND PUBLICATIONS -->
+<!-- RESEARCH-HIDDEN: shown again once the research records are approved.
+
 <section class="section" id="research-publications">
 <div class="container">
 <p class="eyebrow">Research and publications</p>
@@ -144,12 +159,17 @@ Browse the episode index
 <p><a class="button" href="research.html">Explore research &amp; publications</a></p>
 </div>
 </section>
-<!-- UPCOMING COURSE -->
-<section class="section" id="uvic-course"><div class="container">
-<p class="eyebrow">Upcoming teaching · March 2027</p>
-<h2 class="section-title">Attention, Action, and the Good Life</h2>
-<p class="section-intro">Beginning in March 2027, Lok Pokhrel will teach <em>Attention, Action, and the Good Life</em> through Continuing Studies at the University of Victoria. The course brings classical Indic philosophy into conversation with questions of attention, judgment, action, and living well.</p>
-<p><a class="button" href="teaching-learning.html#uvic-course">Explore the upcoming course</a></p>
+-->
+<!-- UPCOMING TEACHING (keep in step with teaching-learning.html) -->
+<section class="section" id="upcoming-teaching"><div class="container">
+<p class="eyebrow">Upcoming teaching · Spring 2027</p>
+<h2 class="section-title">Courses on classical Indic thought</h2>
+<ul class="teaching-list">
+<li><strong>University of Victoria, Continuing Studies</strong>: <em>Attention, Action, and the Good Life: Classical Indic Thought</em>. Online, beginning Thursday, March 4, 2027. <a href="teaching-learning.html#uvic-course">Course details</a></li>
+<li><strong>Tufts University, Osher Lifelong Learning Institute</strong>: <em>The Art of Living Well: Wisdom from Classical Indian Philosophy</em>. Online on Zoom, Mondays from March 22, 2027. <a href="teaching-learning.html#tufts-olli">Course details</a></li>
+<li><strong>University of Rhode Island, Osher Lifelong Learning Institute</strong>: <em>The Art of Living Well: Wisdom from Classical Indian Philosophy</em>. Online, spring 2027; dates will be posted when confirmed by URI OLLI. <a href="teaching-learning.html#uri-olli">Course details</a></li>
+</ul>
+<p><a class="button" href="teaching-learning.html">All teaching and study pathways</a></p>
 </div></section>
 <!-- ACADEMIC AND EDUCATIONAL USE -->
 <section class="section" id="academic-use">
