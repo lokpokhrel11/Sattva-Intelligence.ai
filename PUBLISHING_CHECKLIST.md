@@ -5,9 +5,9 @@ Use this checklist for each new Bhāgavata Purāṇa companion page. Keep the ep
 ## Before publishing
 
 - [ ] Add one record to `content/episodes.json`: number, title, page, canto, chapters, coverage, sources, video publication date (verified in YouTube Studio) and video ID. The title typed here is the one the Episode Index and homepage will show.
-- [ ] Create `episode-NN.html` using the established companion-page structure, with the same title in its `<h1>` and `<title>`.
+- [ ] Create `episode-NN.html` using the established companion-page structure, with the same title in its `<h1>` and `<title>`. Put `data-toc` on its `<main>` (the "On this page" list is built from its section headings), an empty `<!-- BUILD:episode-facts --><!-- /BUILD -->` region at the end of the page head, and `<!-- BUILD:episode-nav --><!-- /BUILD -->` just before `</main>`. No hand-made previous/next links are needed.
 - [ ] Add the page to `PAGES` in `scripts/update_nav.py`, then run `python3 scripts/update_nav.py` (menu, breadcrumb and icons).
-- [ ] Run `python3 scripts/build_content.py`. It rewrites the Episode Index table, canto cards, episodes-by-canto list, episode count and the homepage "Latest episode" line, and lists any disagreement between records and pages in `docs/content-conflicts.md`. Resolve each one by editing the record or the page; nothing is changed automatically.
+- [ ] Run `python3 scripts/build_content.py`. It rewrites the Episode Index table, canto cards, episodes-by-canto list, episode count and the homepage "Latest episode" line, writes the facts strip and the "Continue the series" navigation on every episode page (publication order and text order), rebuilds the Corrections Log table from `content/corrections.json`, and lists any disagreement between records and pages in `docs/content-conflicts.md`. Resolve each one by editing the record or the page; nothing is changed automatically.
 - [ ] Verify the episode title, canto/chapter coverage, and exact YouTube link and timestamps.
 - [ ] Review Sanskrit IAST, Devanāgarī, translation attribution, verse numbering, and source notes.
 - [ ] Do not edit the marked `<!-- BUILD:... -->` regions of `episodes.html` or `index.html` by hand; they are rewritten from the records.
@@ -37,6 +37,10 @@ python3 scripts/build_search_index.py
 ```
 
 The audit checks local targets, fragment anchors, and sitemap coverage. It does **not** verify external links, YouTube availability, scholarly accuracy, or rendering across devices.
+
+## Corrections
+
+Add each correction to `content/corrections.json`, then run `python3 scripts/build_content.py`. The Corrections Log table and the correction count on the episode page update together.
 
 ## Teaching updates
 

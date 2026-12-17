@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Builds the parts of pages that repeat facts kept in content/*.json.
 
-Facts are typed once, in content/episodes.json and content/courses.json. This
+Facts are typed once, in content/episodes.json, content/courses.json and
+content/corrections.json. This
 script writes them into the marked regions of the pages:
 
   episodes.html  <!-- BUILD:episode-count -->, <!-- BUILD:canto-cards -->,
                  <!-- BUILD:canto-list -->, <!-- BUILD:episode-rows -->
-  index.html     <!-- BUILD:latest-episode -->, <!-- BUILD:upcoming-teaching -->
+  index.html     <!-- BUILD:latest-episode -->, <!-- BUILD:latest-scholarship -->,
+                 <!-- BUILD:upcoming-teaching -->
+  episode-NN.html  <!-- BUILD:episode-facts -->, <!-- BUILD:episode-nav -->
+  corrections.html <!-- BUILD:corrections-rows -->
 
 Each region ends with <!-- /BUILD -->. Text outside the regions is never touched.
 It also checks the records against the pages and writes any disagreement to
@@ -118,12 +122,70 @@ def latest_episode(eps):
 
 def upcoming_teaching(courses, today):
     items = []
-    for c in sorted(courses, key=lambda x: x["starts"]):
+    for c in sorted(courses, key=lambda x: (x["status"] == "accepted-dates-pending", x["starts"])):
         if c["status"] in ("completed", "archived"):
             continue
         items.append(f'<li><strong>{e(c["institution"])}, {e(c["unit"])}</strong>: <em>{e(c["title"])}</em>. '
                      f'{e(c["when"])}. <a href="{c["detail"]}">Course details</a></li>')
     return '<ul class="teaching-list">\n' + "\n".join(items) + "\n</ul>"
+
+
+def text_order(eps):
+    return sorted(eps, key=lambda x: (x["canto"], x["chapters"][0], x["chapters"][1], x["number"]))
+
+
+def episode_facts(ep, eps, corrections):
+    n_corr = sum(1 for c in corrections if c.get("episode") == ep["number"])
+    corr = (f'<a href="corrections.html">{n_corr} recorded</a>' if n_corr else
+            'None recorded in the <a href="corrections.html">Corrections Log</a>')
+    return ('<dl class="ep-facts">\n'
+            f'<div><dt>Episode</dt><dd>{ep["number"]} of {len(eps)}</dd></div>\n'
+            f'<div><dt>Text covered</dt><dd>{e(ep["coverage"])}</dd></div>\n'
+            f'<div><dt>Video published</dt><dd><time datetime="{ep["published"]}">{nice_date(ep["published"])}</time> · '
+            f'<a href="https://youtu.be/{ep["video"]}">Watch</a></dd></div>\n'
+            f'<div><dt>Primary sources</dt><dd>{e(ep["sources"])}</dd></div>\n'
+            f'<div><dt>Corrections</dt><dd>{corr}</dd></div>\n'
+            '</dl>')
+
+
+def nav_link(ep, direction, label):
+    arrow_l, arrow_r = ("← ", "") if direction == "prev" else ("", " →")
+    return (f'<a class="ep-nav-{direction}" href="{ep["page"]}"><small>{arrow_l}{label}{arrow_r}</small>'
+            f'Episode {ep["number"]}: {e(ep["title"])} <span>({span(ep)})</span></a>')
+
+
+def episode_nav(ep, eps):
+    pub = sorted(eps, key=lambda x: x["number"])
+    txt = text_order(eps)
+    def pair(order, prev_label, next_label, empty_prev, empty_next):
+        i = order.index(ep)
+        prev = nav_link(order[i - 1], "prev", prev_label) if i > 0 else f'<span class="ep-nav-empty">{empty_prev}</span>'
+        nxt = nav_link(order[i + 1], "next", next_label) if i + 1 < len(order) else f'<span class="ep-nav-empty">{empty_next}</span>'
+        return prev + "\n" + nxt
+    return ('<section class="section ep-nav-section"><div class="container">\n'
+            '<nav class="episode-nav" aria-label="Episode navigation">\n'
+            '<h2 class="ep-nav-title">Continue the series</h2>\n'
+            '<p class="ep-nav-label">In publication order</p>\n<div class="ep-nav-row">\n'
+            + pair(pub, "Previous episode", "Next episode", "First episode of the series", "Latest episode so far") +
+            '\n</div>\n<p class="ep-nav-label">In the order of the text</p>\n<div class="ep-nav-row">\n'
+            + pair(txt, "Earlier passage", "Later passage", "Earliest passage covered so far", "Latest passage covered so far") +
+            f'\n</div>\n<p class="ep-nav-all"><a href="episodes.html">All episodes</a> · <a href="episodes.html#canto-{ep["canto"]}-episodes">Canto {ep["canto"]} episodes</a></p>\n'
+            '</nav>\n</div></section>')
+
+
+def corrections_rows(corrections):
+    return "\n".join(
+        f'<tr><td data-sort="{e(c["date"])}">{e(c["date"])}</td><td>{e(c["episode_label"])}</td><td>{e(c["stated"])}</td>'
+        f'<td>{e(c["correction"])}</td><td>{e(c["status"])}</td></tr>' for c in corrections)
+
+
+def latest_scholarship(eps, count=3):
+    items = []
+    for ep in sorted(eps, key=lambda x: (x["published"], x["number"]), reverse=True)[:count]:
+        items.append(f'<li><span class="when"><time datetime="{ep["published"]}">{nice_date(ep["published"])}</time></span>'
+                     f'<a href="{ep["page"]}">Episode {ep["number"]}: {e(ep["title"])}</a>'
+                     f'<span class="what">Bhāgavata Purāṇa, {e(ep["coverage"])}</span></li>')
+    return '<ul class="latest-list">\n' + "\n".join(items) + "\n</ul>"
 
 
 # ---------------------------------------------------------------- regions
@@ -198,12 +260,17 @@ def main():
     check_only = "--check" in sys.argv
     eps = load("episodes.json")["episodes"]
     courses = load("courses.json")["courses"]
+    corrections = load("corrections.json")["corrections"]
     today = dt.date.today()
     targets = {
         "episodes.html": [("episode-count", episode_count(eps)), ("canto-cards", canto_cards(eps)),
                           ("canto-list", canto_list(eps)), ("episode-rows", episode_rows(eps))],
-        "index.html": [("latest-episode", latest_episode(eps)), ("upcoming-teaching", upcoming_teaching(courses, today))],
+        "index.html": [("latest-episode", latest_episode(eps)), ("latest-scholarship", latest_scholarship(eps)),
+                       ("upcoming-teaching", upcoming_teaching(courses, today))],
+        "corrections.html": [("corrections-rows", corrections_rows(corrections))],
     }
+    for ep in eps:
+        targets[ep["page"]] = [("episode-facts", episode_facts(ep, eps, corrections)), ("episode-nav", episode_nav(ep, eps))]
     stale = []
     for page, regions in targets.items():
         path = ROOT / page
