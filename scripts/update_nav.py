@@ -71,6 +71,29 @@ PAGES = {
 for n in range(1, 14):
     PAGES[f"episode-{n:02d}.html"] = ("texts", [HOME, BP, (f"Episode {n}", None)])
 
+SITE = "https://lokpokhrel11.github.io/Sattva-Intelligence.ai/"
+OG_IMAGE = SITE + "images/app-icon-512.png"
+
+
+def social_tags(page, s):
+    """Link-preview tags for pages that lack them; existing tags are left alone."""
+    if 'property="og:title"' in s and 'property="og:image"' in s:
+        return s
+    t = re.search(r"<title>(.*?)</title>", s, re.S)
+    d = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', s, re.S)
+    title = re.sub(r"\s+", " ", t.group(1)).strip() if t else "Sattva Intelligence"
+    desc = re.sub(r"\s+", " ", d.group(1)).strip() if d else ""
+    url = SITE + ("" if page == "index.html" else page)
+    tags = []
+    if 'property="og:title"' not in s:
+        tags += ['<meta property="og:type" content="website">', f'<meta property="og:site_name" content="Sattva Intelligence">',
+                 f'<meta property="og:title" content="{title}">', f'<meta property="og:description" content="{desc}">',
+                 f'<meta property="og:url" content="{url}">', '<meta name="twitter:card" content="summary">']
+    if 'property="og:image"' not in s:
+        tags.append(f'<meta property="og:image" content="{OG_IMAGE}">')
+    return s.replace("</head>", "\n".join(tags) + "\n</head>", 1)
+
+
 ICONS = ('<link rel="icon" type="image/svg+xml" href="images/app-icon.svg">\n'
          '<link rel="apple-touch-icon" href="images/app-icon-180.png">')
 
@@ -79,13 +102,15 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
-def menu_html(page, section):
+def menu_html(page, section, prefix=""):
+    def u(h):
+        return h if h.startswith(("http:", "https:")) else prefix + h
     out = ['<nav class="site-nav" id="site-nav" aria-label="Main navigation">']
     for key, label, target in MENU:
         if isinstance(target, str):
             cur = ' aria-current="page"' if target == page else ""
             cls = ' class="nav-search"' if key == "search" else ""
-            out.append(f'<a href="{target}"{cls}{cur}>{esc(label)}</a>')
+            out.append(f'<a href="{u(target)}"{cls}{cur}>{esc(label)}</a>')
             continue
         mid = f"nav-{key}"
         out.append(f'<div class="nav-group{" is-current" if key == section else ""}">'
@@ -98,16 +123,16 @@ def menu_html(page, section):
                 out.append('<hr>')
             else:
                 cur = ' aria-current="page"' if b == page else ""
-                out.append(f'<a href="{b}"{cur}>{esc(a)}</a>')
+                out.append(f'<a href="{u(b)}"{cur}>{esc(a)}</a>')
         out.append('</div></div>')
     out.append('</nav>')
     return "\n".join(out)
 
 
-def crumbs_html(trail):
+def crumbs_html(trail, prefix=""):
     parts = []
     for label, href in trail:
-        parts.append(f'<a href="{href}">{esc(label)}</a>' if href else f'<span aria-current="page">{esc(label)}</span>')
+        parts.append(f'<a href="{prefix + href if href else href}">{esc(label)}</a>' if href else f'<span aria-current="page">{esc(label)}</span>')
     return '<nav class="breadcrumb" aria-label="Breadcrumb">' + ' <span aria-hidden="true">›</span> '.join(parts) + '</nav>'
 
 
@@ -134,12 +159,15 @@ def run():
                 eb = m.end() + c.end() if c else m.end()
             s = s[:eb] + crumbs_html(trail) + "\n" + s[eb:]
         # 3. favicon and touch icon on every page
-        s = re.sub(r'\n?<link rel="(?:icon|apple-touch-icon)"[^>]*>', "", s)
-        s = s.replace("</head>", ICONS + "\n</head>", 1)
+        if s.count(ICONS) != 1 or len(re.findall(r'<link rel="(?:icon|apple-touch-icon)"', s)) != 2:
+            s = re.sub(r'\n?<link rel="(?:icon|apple-touch-icon)"[^>]*>', "", s)
+            s = s.replace("</head>", ICONS + "\n</head>", 1)
+        # 4. link-preview tags where missing
+        s = social_tags(page, s)
         if s != before:
             path.write_text(s, encoding="utf-8")
             changed.append(page)
-    missing = sorted(p.name for p in ROOT.glob("*.html") if p.name not in PAGES and not p.name.startswith("google"))
+    missing = sorted(p.name for p in ROOT.glob("*.html") if p.name not in PAGES and not p.name.startswith(("google", "canto-")))
     if missing:
         raise SystemExit("pages not in PAGES: " + ", ".join(missing))
     print(f"updated {len(changed)} pages")

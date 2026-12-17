@@ -1,0 +1,11 @@
+{
+ "_about": "Chapters per canto of the Bhāgavata Purāṇa, used for the canto pages' coverage grid. Add cantos as the series reaches them.",
+ "bhagavata": {
+  "title": "Bhāgavata Purāṇa",
+  "cantos": {
+   "1": 19,
+   "2": 10,
+   "3": 33
+  }
+ }
+}

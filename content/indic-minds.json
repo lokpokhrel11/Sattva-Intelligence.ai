@@ -1,0 +1,87 @@
+{
+ "_about": "Indic Minds episodes. status: published or planned. 'video' is the YouTube video ID once known; until then published episodes link to the channel. Run python3 scripts/build_content.py after editing.",
+ "series": "Indic Minds",
+ "season": "Season One: Nyaya",
+ "episodes": [
+  {
+   "number": 1,
+   "title": "The Lost Art of Argument: Nyaya Sutra Explained",
+   "subtitle": "",
+   "sources": "To be confirmed",
+   "status": "published",
+   "video": null
+  },
+  {
+   "number": 2,
+   "title": "When an Argument Looks Right but Isn't",
+   "subtitle": "Hetvabhasa",
+   "sources": "To be confirmed",
+   "status": "planned",
+   "video": null
+  },
+  {
+   "number": 3,
+   "title": "How to Build an Argument That Can Be Tested",
+   "subtitle": "the five-member inference",
+   "sources": "To be confirmed",
+   "status": "planned",
+   "video": null
+  },
+  {
+   "number": 4,
+   "title": "The Anatomy of Bad-Faith Argument",
+   "subtitle": "chala, jati, and nigrahasthana",
+   "sources": "To be confirmed",
+   "status": "planned",
+   "video": null
+  },
+  {
+   "number": 5,
+   "title": "Can You Trust What Someone Tells You?",
+   "subtitle": "sabda and apta",
+   "sources": "To be confirmed",
+   "status": "planned",
+   "video": null
+  },
+  {
+   "number": 6,
+   "title": "How Do You Know What You Saw?",
+   "subtitle": "perception, inference, and epistemic responsibility",
+   "sources": "To be confirmed",
+   "status": "planned",
+   "video": null
+  },
+  {
+   "number": 7,
+   "title": "Algorithmic Outrage: What Nyaya Can Tell Us About Bad Reasoning Online",
+   "subtitle": "",
+   "sources": "To be confirmed",
+   "status": "planned",
+   "video": null
+  },
+  {
+   "number": 8,
+   "title": "The Debate Everyone Remembers: Shankara, Mandana Mishra, and Ubhaya Bharati",
+   "subtitle": "a cross-tradition case study, not Nyaya doctrine",
+   "sources": "To be confirmed",
+   "status": "planned",
+   "video": null
+  },
+  {
+   "number": 9,
+   "title": "Can AI Reason? A Nyaya Test of Knowledge, Testimony, and Error",
+   "subtitle": "",
+   "sources": "To be confirmed",
+   "status": "planned",
+   "video": null
+  },
+  {
+   "number": 10,
+   "title": "The Discipline of Being Wrong",
+   "subtitle": "series synthesis",
+   "sources": "To be confirmed",
+   "status": "planned",
+   "video": null
+  }
+ ]
+}

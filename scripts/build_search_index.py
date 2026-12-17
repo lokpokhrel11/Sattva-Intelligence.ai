@@ -43,14 +43,33 @@ class Extract(HTMLParser):
         if self.in_main and not self.skip:
             self.parts.append(data)
 
+def kind(url):
+    """Result category shown on the search page."""
+    if url.startswith("verses/"):
+        return "Verse record"
+    if re.fullmatch(r"episode-\d\d\.html", url):
+        return "Episode"
+    if url == "episode-13-research.html" or url.endswith("-research.html"):
+        return "Research companion"
+    if url.startswith("canto-"):
+        return "Canto"
+    if url in ("episodes.html", "verse-index.html", "concept-index.html", "sanskrit-terms.html", "sanskrit-grammar.html"):
+        return "Index and Sanskrit study"
+    if url.startswith(("indic-minds", "indic-wisdom")):
+        return "Series and essays"
+    if url.startswith("teaching"):
+        return "Teaching"
+    return "About the project"
+
+
 def build():
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     urls = re.findall(r"<loc>\s*(.*?)\s*</loc>", sitemap)
     docs = []
     for absolute in urls:
         parsed = urlparse(html.unescape(absolute))
-        filename = unquote(parsed.path.rsplit("/", 1)[-1])
-        if not filename.endswith(".html") or filename == "search.html" or "/" in filename or filename.startswith("."):
+        filename = unquote(parsed.path.split("/Sattva-Intelligence.ai/", 1)[-1]) or "index.html"
+        if not filename.endswith(".html") or filename == "search.html" or filename.startswith(".") or ".." in filename or filename.count("/") > 1:
             continue
         file = ROOT / filename
         if not file.is_file():
@@ -62,7 +81,7 @@ def build():
         title = " ".join("".join(parser.title).split())
         title = re.sub(r"\s*[—|]\s*Sattva Intelligence.*$", "", title)
         body = " ".join(" ".join(parser.parts).split())
-        docs.append({"url": filename, "title": title, "text": body})
+        docs.append({"url": filename, "title": title, "type": kind(filename), "text": body})
     output = ROOT / "search-index.json"
     output.write_text(json.dumps({"version": 1, "documents": docs}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Indexed {len(docs)} pages in {output.name} ({output.stat().st_size} bytes)")

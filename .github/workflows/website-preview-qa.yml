@@ -16,6 +16,7 @@ on:
       - 'scripts/audit_site.py'
       - 'content/**'
       - 'scripts/build_content.py'
+      - 'scripts/build_verses.py'
   workflow_dispatch:
 
 permissions:
@@ -29,7 +30,9 @@ jobs:
       - name: Audit internal links, anchors, and sitemap
         run: python3 scripts/audit_site.py
       - name: Check pages match content records
-        run: python3 scripts/build_content.py --check
+        run: |
+          python3 scripts/build_content.py --check
+          python3 scripts/build_verses.py --check
   browser-qa:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

@@ -6,9 +6,20 @@ const input=document.getElementById("archive-query");
 const status=document.getElementById("search-status");
 const results=document.getElementById("search-results");
 let pending=null;
-function normalize(s){
- return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+// Folding for search: case, diacritics, and common Sanskrit romanizations
+// (sh = ś/ṣ, ri = ṛ) so "ashraya" finds "āśraya" and "krishna" finds "kṛṣṇa".
+function foldWithOffsets(text){
+ const chars=Array.from(String(text||""));let out=[],off=[];
+ chars.forEach((c,j)=>{for(const ch of c.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()){out.push(/\s/.test(ch)?" ":ch);off.push(j);}});
+ let f=[],o=[];
+ for(let i=0;i<out.length;i++){
+  if(out[i]===" "&&f[f.length-1]===" ")continue;
+  if((out[i]==="s"&&out[i+1]==="h")||(out[i]==="r"&&out[i+1]==="i")){f.push(out[i]);o.push(off[i]);i++;continue;}
+  f.push(out[i]);o.push(off[i]);
+ }
+ return {folded:f.join(""),offsets:o};
 }
+function normalize(s){return foldWithOffsets(s).folded.trim();}
 async function fallbackLoad(){
  const response=await fetch("sitemap.xml",{cache:"no-cache"});
  if(!response.ok)throw Error("Sitemap unavailable");
@@ -30,7 +41,7 @@ async function fallbackLoad(){
     const title=(page.querySelector("title")?.textContent||url).replace(/\s*[—|]\s*Sattva Intelligence.*$/,"").trim();
     for(const el of page.querySelectorAll("script,style,nav,footer,header.site-header"))el.remove();
     const text=(page.querySelector("main")?.textContent||"").replace(/\s+/g," ").trim();
-    docs[i]={url,title,text,norm:normalize(text),titleNorm:normalize(title)};
+    docs[i]={url,title,type:"",text,norm:normalize(text),titleNorm:normalize(title)};
    }catch(e){}
   }
  }
@@ -49,8 +60,7 @@ function load(){
 }
 function matches(text,q,limit=6){
  const chars=Array.from(text||"");
- let folded="",offsets=[];
- chars.forEach((c,j)=>{const v=normalize(c);for(const ch of v){folded+=ch;offsets.push(j);}});
+ const {folded,offsets}=foldWithOffsets(text);
  const found=[];let from=0,index=0;
  while(from<folded.length){
   const i=folded.indexOf(q,from);if(i<0)break;
@@ -75,10 +85,20 @@ form.addEventListener("submit",async e=>{
  try{
   const docs=await load();
   const hits=docs.filter(d=>d.norm.includes(q)||d.titleNorm.includes(q));
-  hits.sort((a,b)=>Number(b.titleNorm.includes(q))-Number(a.titleNorm.includes(q)));
+  const isRef=/^\d+\.\d+(\.\d+)?/.test(q);
+  const order=["Verse record","Episode","Research companion","Canto","Index and Sanskrit study","Series and essays","Teaching","About the project",""];
+  const rank=d=>(d.titleNorm.includes(q)?0:10)+(isRef&&d.type==="Verse record"?-20:0)+order.indexOf(d.type||"")/10;
+  hits.sort((a,b)=>rank(a)-rank(b));
   status.textContent=hits.length+" matching page"+(hits.length===1?"":"s")+" found across "+docs.length+" indexed pages.";
+  const types=[...new Set(hits.map(h=>h.type).filter(Boolean))].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  if(types.length>1){
+   const bar=document.createElement("div");bar.className="search-filters";bar.setAttribute("role","group");bar.setAttribute("aria-label","Filter results by type");
+   const mk=(label,val)=>{const b=document.createElement("button");b.type="button";b.textContent=label+" ("+(val?hits.filter(h=>h.type===val).length:hits.length)+")";b.setAttribute("aria-pressed",val?"false":"true");b.addEventListener("click",()=>{bar.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");results.querySelectorAll(".search-result").forEach(r=>{r.hidden=!!val&&r.dataset.type!==val});});return b;};
+   bar.append(mk("All",""),...types.map(t=>mk(t,t)));results.append(bar);
+  }
   for(const hit of hits){
-   const article=document.createElement("article");article.className="search-result";
+   const article=document.createElement("article");article.className="search-result";article.dataset.type=hit.type||"";
+   if(hit.type){const k=document.createElement("p");k.className="search-kind";k.textContent=hit.type;article.append(k);}
    const passages=matches(hit.text,q);
    const heading=document.createElement("h2"),link=document.createElement("a");
    link.href=passages.length?passageLink(hit.url,q,passages[0].occurrence):hit.url;

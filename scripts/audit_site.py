@@ -25,12 +25,12 @@ class Links(HTMLParser):
                 self.refs.append((tag, attr, a[attr]))
 
 def audit():
-    pages = sorted(ROOT.glob("*.html"))
+    pages = sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("verses/*.html"))
     parsed = {}
     for page in pages:
         p = Links()
         p.feed(page.read_text(encoding="utf-8"))
-        parsed[page.name] = p
+        parsed[page.relative_to(ROOT).as_posix()] = p
     errors = []
     checked = 0
     for name, page in parsed.items():
@@ -50,16 +50,19 @@ def audit():
             elif path.startswith("/"):
                 errors.append(f"{name}: site-root URL outside project: {ref}")
                 continue
+            here = (ROOT / name).parent
             if not path:
                 target = ROOT / (name if not u.path and (u.fragment or u.query) else "index.html")
+            elif u.path.startswith(BASE):
+                target = ROOT / path
             else:
-                target = (ROOT / path)
+                target = (here / path).resolve()
                 if path.endswith("/"):
                     target = target / "index.html"
             checked += 1
             if not target.is_file():
                 errors.append(f"{name}: missing target {ref}")
-            elif u.fragment and target.suffix == ".html" and target.name in parsed and u.fragment not in parsed[target.name].ids:
+            elif u.fragment and target.suffix == ".html" and target.relative_to(ROOT).as_posix() in parsed and u.fragment not in parsed[target.relative_to(ROOT).as_posix()].ids:
                 errors.append(f"{name}: missing anchor {ref}")
     tree = ET.parse(ROOT / "sitemap.xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}

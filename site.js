@@ -5,8 +5,21 @@ document.addEventListener("DOMContentLoaded",()=>{
  const query=(params.get("archive_find")||"").trim();
  if(query.length<2)return;
  const main=document.querySelector("main");if(!main)return;
- const normalize=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
- const needle=normalize(query);
+ // Folding for search: case, diacritics, and common Sanskrit romanizations 
+// (sh = ś/ṣ, ri = ṛ) so "ashraya" finds "āśraya" and "krishna" finds "kṛṣṇa". 
+function foldWithOffsets(text){ 
+ const chars=Array.from(String(text||""));let out=[],off=[]; 
+ chars.forEach((c,j)=>{for(const ch of c.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()){out.push(/\s/.test(ch)?" ":ch);off.push(j);}}); 
+ let f=[],o=[]; 
+ for(let i=0;i<out.length;i++){ 
+  if(out[i]===" "&&f[f.length-1]===" ")continue; 
+  if((out[i]==="s"&&out[i+1]==="h")||(out[i]==="r"&&out[i+1]==="i")){f.push(out[i]);o.push(off[i]);i++;continue;} 
+  f.push(out[i]);o.push(off[i]); 
+ } 
+ return {folded:f.join(""),offsets:o}; 
+} 
+ const normalize=s=>foldWithOffsets(s).folded;
+ const needle=normalize(query).trim();
  if(!needle)return;
  const requested=Math.max(0,parseInt(params.get("archive_occurrence")||"0",10)||0);
  const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{
@@ -19,8 +32,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const marks=[];
  for(const node of nodes){
   const chars=Array.from(node.nodeValue);
-  let folded="",offsets=[];
-  chars.forEach((c,i)=>{for(const ch of normalize(c)){folded+=ch;offsets.push(i);}});
+  const {folded,offsets}=foldWithOffsets(node.nodeValue);
   const ranges=[];let from=0;
   while(from<folded.length){
    const i=folded.indexOf(needle,from);if(i<0)break;
@@ -75,3 +87,6 @@ document.addEventListener('DOMContentLoaded',()=>{const wrap=document.querySelec
 
 // Sub-menus: one open at a time; Escape closes and returns focus; a click outside closes.
 document.addEventListener('DOMContentLoaded',()=>{const tops=[...document.querySelectorAll('.site-nav .nav-top')];if(!tops.length)return;const close=except=>tops.forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls'))?.classList.remove('open')}});tops.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';close(b);b.setAttribute('aria-expanded',String(!open));document.getElementById(b.getAttribute('aria-controls'))?.classList.toggle('open',!open)}));document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))close()});document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=tops.find(b=>b.getAttribute('aria-expanded')==='true');if(o){close();o.focus()}})});
+
+// "On this page": built from the section headings of pages marked data-toc.
+document.addEventListener('DOMContentLoaded',()=>{const main=document.querySelector('main[data-toc]');if(!main||main.querySelector('.page-toc'))return;const hs=[...main.querySelectorAll('h2')].filter(h=>!h.closest('.page-head,.episode-nav,.card,nav')&&h.textContent.trim());if(hs.length<4)return;const slug=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const used=new Set([...document.querySelectorAll('[id]')].map(e=>e.id));const d=document.createElement('details');d.className='page-toc';d.open=matchMedia('(min-width: 900px)').matches;const s=document.createElement('summary');s.textContent='On this page';const ol=document.createElement('ol');hs.forEach(h=>{if(!h.id){let id=slug(h.textContent)||'section',k=id,i=2;while(used.has(k))k=id+'-'+i++;h.id=k;used.add(k)}const li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent.trim();li.appendChild(a);ol.appendChild(li)});d.append(s,ol);const head=main.querySelector('.page-head');const wrap=document.createElement('div');wrap.className='container';wrap.style.marginTop='28px';wrap.appendChild(d);(head?head.after(wrap):main.prepend(wrap))});
