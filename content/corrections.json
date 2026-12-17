@@ -1,9 +1,9 @@
 {
- "_about": "Public corrections. One record per correction, newest last. 'date' is as published in the Corrections Log. Run python3 scripts/build_content.py after editing; it rebuilds the log table and the correction count on each episode page.",
+ "_about": "Public corrections. One record per correction, newest last. 'date' is YYYY-MM-DD, or YYYY-MM when only the month is known (shown as the month name). Run python3 scripts/build_content.py after editing; it rebuilds the log table and the correction count on each episode page.",
  "corrections": [
   {
    "id": "corr-001",
-   "date": "2026-01-15",
+   "date": "2026-08",
    "episode": 1,
    "episode_label": "Episode 1",
    "stated": "Episodes 1 and 2 were labeled as covering Canto 1, Chapters 1-9.",
@@ -12,7 +12,7 @@
   },
   {
    "id": "corr-002",
-   "date": "2026-01-15",
+   "date": "2026-08",
    "episode": 1,
    "episode_label": "Episode 1",
    "stated": "An early draft conflated the sage Samika with his son Sringi as one person.",
@@ -21,7 +21,7 @@
   },
   {
    "id": "corr-003",
-   "date": "2026-01-15",
+   "date": "2026-08",
    "episode": 1,
    "episode_label": "Episode 1",
    "stated": "Vairagya was stated to derive from rasa (taste).",
@@ -30,7 +30,7 @@
   },
   {
    "id": "corr-004",
-   "date": "2026-01-15",
+   "date": "2026-08",
    "episode": 1,
    "episode_label": "Episode 1",
    "stated": "Shaunaka was placed at Parikshit's riverbank gathering.",
@@ -39,7 +39,7 @@
   },
   {
    "id": "corr-005",
-   "date": "2026-01-15",
+   "date": "2026-08",
    "episode": 1,
    "episode_label": "Episode 1",
    "stated": "Original Episode 1 skipped Chapters 16 and 17 entirely.",

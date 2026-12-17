@@ -49,8 +49,8 @@ def build():
     docs = []
     for absolute in urls:
         parsed = urlparse(html.unescape(absolute))
-        filename = unquote(parsed.path.rsplit("/", 1)[-1])
-        if not filename.endswith(".html") or filename == "search.html" or "/" in filename or filename.startswith("."):
+        filename = unquote(parsed.path.split("/Sattva-Intelligence.ai/", 1)[-1]) or "index.html"
+        if not filename.endswith(".html") or filename == "search.html" or filename.startswith(".") or ".." in filename or filename.count("/") > 1:
             continue
         file = ROOT / filename
         if not file.is_file():

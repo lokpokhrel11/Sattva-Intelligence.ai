@@ -12,6 +12,7 @@ Use this checklist for each new Bhāgavata Purāṇa companion page. Keep the ep
 - [ ] Review Sanskrit IAST, Devanāgarī, translation attribution, verse numbering, and source notes.
 - [ ] Do not edit the marked `<!-- BUILD:... -->` regions of `episodes.html` or `index.html` by hand; they are rewritten from the records.
 - [ ] Update `verse-index.html`, `concept-index.html`, `sanskrit-terms.html`, and `sanskrit-grammar.html` where relevant. Do not add unsupported entries merely for completeness.
+- [ ] Run `python3 scripts/build_verses.py`. Every Grammar entry with an `<h2 id="bp-...">` heading becomes a verse record in `verses/`, with the episodes that discuss it (from the Verse Index) and the episode whose chapters contain it. Canto pages (`canto-N.html`) and their sitemap entries are rebuilt too. Edit the entry on the Grammar page, never the generated file. When the series reaches a new canto, add its chapter count to `content/texts.json`.
 - [ ] Add the new companion page URL to `sitemap.xml`; use the current `https://lokpokhrel11.github.io/Sattva-Intelligence.ai/` base.
 - [ ] Check the canonical URL, navigation, mobile layout, and citation block. Distinguish the YouTube video's publication date from the webpage's own publication/update date.
 - [ ] Check all internal links, fragment anchors, media embeds, and citations.
@@ -32,6 +33,7 @@ Run from the repository root:
 ```sh
 python3 scripts/update_nav.py
 python3 scripts/build_content.py
+python3 scripts/build_verses.py
 python3 scripts/audit_site.py
 python3 scripts/build_search_index.py
 ```

@@ -79,13 +79,15 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
-def menu_html(page, section):
+def menu_html(page, section, prefix=""):
+    def u(h):
+        return h if h.startswith(("http:", "https:")) else prefix + h
     out = ['<nav class="site-nav" id="site-nav" aria-label="Main navigation">']
     for key, label, target in MENU:
         if isinstance(target, str):
             cur = ' aria-current="page"' if target == page else ""
             cls = ' class="nav-search"' if key == "search" else ""
-            out.append(f'<a href="{target}"{cls}{cur}>{esc(label)}</a>')
+            out.append(f'<a href="{u(target)}"{cls}{cur}>{esc(label)}</a>')
             continue
         mid = f"nav-{key}"
         out.append(f'<div class="nav-group{" is-current" if key == section else ""}">'
@@ -98,16 +100,16 @@ def menu_html(page, section):
                 out.append('<hr>')
             else:
                 cur = ' aria-current="page"' if b == page else ""
-                out.append(f'<a href="{b}"{cur}>{esc(a)}</a>')
+                out.append(f'<a href="{u(b)}"{cur}>{esc(a)}</a>')
         out.append('</div></div>')
     out.append('</nav>')
     return "\n".join(out)
 
 
-def crumbs_html(trail):
+def crumbs_html(trail, prefix=""):
     parts = []
     for label, href in trail:
-        parts.append(f'<a href="{href}">{esc(label)}</a>' if href else f'<span aria-current="page">{esc(label)}</span>')
+        parts.append(f'<a href="{prefix + href if href else href}">{esc(label)}</a>' if href else f'<span aria-current="page">{esc(label)}</span>')
     return '<nav class="breadcrumb" aria-label="Breadcrumb">' + ' <span aria-hidden="true">›</span> '.join(parts) + '</nav>'
 
 
@@ -139,7 +141,7 @@ def run():
         if s != before:
             path.write_text(s, encoding="utf-8")
             changed.append(page)
-    missing = sorted(p.name for p in ROOT.glob("*.html") if p.name not in PAGES and not p.name.startswith("google"))
+    missing = sorted(p.name for p in ROOT.glob("*.html") if p.name not in PAGES and not p.name.startswith(("google", "canto-")))
     if missing:
         raise SystemExit("pages not in PAGES: " + ", ".join(missing))
     print(f"updated {len(changed)} pages")

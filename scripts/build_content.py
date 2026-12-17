@@ -101,7 +101,7 @@ def canto_cards(eps):
         label = "Episode" if len(epis) == 1 and "–" not in epis[0] else "Episodes"
         cards.append(f'<div class="card"><h3>Canto {canto}</h3><p>{noun} {join_words(ch)} '
                      f'{"is" if noun == "Chapter" else "are"} covered in {label} {join_words(epis)}.</p>'
-                     f'<p><a href="#canto-{canto}-episodes">View Canto {canto} episodes</a></p></div>')
+                     f'<p><a href="canto-{canto}.html">Canto {canto} page</a> · <a href="#canto-{canto}-episodes">Episodes below</a></p></div>')
     return "\n".join(cards)
 
 
@@ -173,9 +173,16 @@ def episode_nav(ep, eps):
             '</nav>\n</div></section>')
 
 
+def show_date(d):
+    """2026-08 -> August 2026; full dates stay as written."""
+    if re.fullmatch(r"\d{4}-\d\d", d):
+        return dt.date(int(d[:4]), int(d[5:]), 1).strftime("%B %Y")
+    return d
+
+
 def corrections_rows(corrections):
     return "\n".join(
-        f'<tr><td data-sort="{e(c["date"])}">{e(c["date"])}</td><td>{e(c["episode_label"])}</td><td>{e(c["stated"])}</td>'
+        f'<tr><td data-sort="{e(c["date"])}">{e(show_date(c["date"]))}</td><td>{e(c["episode_label"])}</td><td>{e(c["stated"])}</td>'
         f'<td>{e(c["correction"])}</td><td>{e(c["status"])}</td></tr>' for c in corrections)
 
 
@@ -243,11 +250,11 @@ def checks(eps, courses):
     # Corrections Log dates before the corrected episode's video date
     s = page_text("corrections.html")
     for tr in re.findall(r"<tr>.*?</tr>", s, re.S):
-        d = re.search(r'data-sort="(\d{4}-\d\d-\d\d)"', tr)
+        d = re.search(r'data-sort="(\d{4}-\d\d(?:-\d\d)?)"', tr)
         m = re.search(r">Episode (\d+)<", tr)
         if d and m:
             ep = next((x for x in eps if x["number"] == int(m.group(1))), None)
-            if ep and d.group(1) < ep["published"]:
+            if ep and d.group(1) < ep["published"][:len(d.group(1))]:
                 issues.append(f"Corrections Log: an entry dated {d.group(1)} corrects Episode {ep['number']}, published {ep['published']}.")
     for c in courses:
         if c["status"] not in ("registration-open", "confirmed", "accepted-dates-pending", "completed", "archived"):
