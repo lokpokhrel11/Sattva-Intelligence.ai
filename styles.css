@@ -1120,108 +1120,108 @@ tbody tr:hover td{
 @media(max-width:760px){.page-head-wisdom::before{background:linear-gradient(90deg,rgba(17,17,15,.97),rgba(17,17,15,.72)),url("images/indic-wisdom.png") center/cover no-repeat}}
 
 /* Light theme (optional; dark is the default): only colour declarations that differ, under :root[data-theme="light"]. */
-:root[data-theme="light"]{--bg:#F7F2E8;--surface:#FFFCF6;--surface-2:#F1E9DA;--text:#1F2430;--muted:#5A5246;--accent:#7E5612;--accent-soft:#B89A6A;--line:#E2D8C6}
-:root[data-theme="light"] a:hover{color:#7E5612}
+:root[data-theme="light"]{--bg:#FBF7EF;--surface:#FFFFFF;--surface-2:#F4EBDA;--text:#1A1712;--muted:#4E453A;--accent:#9A4E0C;--accent-soft:#C9A36A;--line:#DCCDB2}
+:root[data-theme="light"] a:hover{color:#9A4E0C}
 :root[data-theme="light"] a:focus-visible,
-:root[data-theme="light"] button:focus-visible{outline:3px solid #7E5612}
-:root[data-theme="light"] .site-header{background:rgba(247,242,232,0.98)}
-:root[data-theme="light"] .hero{background:linear-gradient(180deg,#F3EDE1 0%,var(--bg) 100%)}
+:root[data-theme="light"] button:focus-visible{outline:3px solid #9A4E0C}
+:root[data-theme="light"] .site-header{background:rgba(251,247,239,0.96)}
+:root[data-theme="light"] .hero{background:linear-gradient(180deg,#F6EFE2 0%,var(--bg) 100%)}
 :root[data-theme="light"] .hero::before{background:linear-gradient(
       90deg,
-      rgba(247,242,232,0.98) 0%,
-      rgba(247,242,232,0.82) 20%,
-      rgba(247,242,232,0.57) 48%,
-      rgba(247,242,232,0.45) 100%
+      rgba(251,247,239,0.96) 0%,
+      rgba(251,247,239,0.7) 20%,
+      rgba(251,247,239,0.28) 48%,
+      rgba(251,247,239,0.08) 100%
     ),
     url("https://upload.wikimedia.org/wikipedia/commons/f/fc/Bhagavata_Purana_manuscript%2C_18_century.jpg") center right / cover no-repeat}
-:root[data-theme="light"] .dek{color:#3E3A33}
-:root[data-theme="light"] .button.primary{color:#EFE6D4}
-:root[data-theme="light"] .button:hover{background:#E8DEC9}
-:root[data-theme="light"] .button.primary:hover{background:#6A470E;color:#EFE6D4}
-:root[data-theme="light"] .bio-strip p{color:#3E3A33}
-:root[data-theme="light"] .prose p{color:#3E3A33}
-:root[data-theme="light"] .prose li{color:#3E3A33}
-:root[data-theme="light"] .note{color:#3E3A33}
-:root[data-theme="light"] .sanskrit-roman{color:#3E3A33}
-:root[data-theme="light"] .citation{color:#3E3A33}
-:root[data-theme="light"] th{background:#F1E9DA}
-:root[data-theme="light"] td{color:#4A4438}
-:root[data-theme="light"] tbody tr:hover td{background:#F1E9DA}
-:root[data-theme="light"] .purpose-entry{background:#F1E9DA}
-:root[data-theme="light"] .purpose-entry p{color:#3E3A33}
+:root[data-theme="light"] .dek{color:#2E2A24}
+:root[data-theme="light"] .button.primary{color:#F1E6D0}
+:root[data-theme="light"] .button:hover{background:#EADDC4}
+:root[data-theme="light"] .button.primary:hover{background:#7E3F08;color:#F1E6D0}
+:root[data-theme="light"] .bio-strip p{color:#2E2A24}
+:root[data-theme="light"] .prose p{color:#2E2A24}
+:root[data-theme="light"] .prose li{color:#2E2A24}
+:root[data-theme="light"] .note{color:#2E2A24}
+:root[data-theme="light"] .sanskrit-roman{color:#2E2A24}
+:root[data-theme="light"] .citation{color:#2E2A24}
+:root[data-theme="light"] th{background:#F4EBDA}
+:root[data-theme="light"] td{color:#3A342C}
+:root[data-theme="light"] tbody tr:hover td{background:#F4EBDA}
+:root[data-theme="light"] .purpose-entry{background:#F4EBDA}
+:root[data-theme="light"] .purpose-entry p{color:#2E2A24}
 @media(max-width:1100px){
-  :root[data-theme="light"] .site-nav{background:#F3EDE1}
+  :root[data-theme="light"] .site-nav{background:#F6EFE2}
 }
-:root[data-theme="light"] .page-head-suka::before{background:linear-gradient(90deg, rgba(247,242,232,0.99) 0%, rgba(247,242,232,0.98) 28%, rgba(247,242,232,0.9) 48%, rgba(247,242,232,0.67) 72%, rgba(247,242,232,0.47) 100%),
+:root[data-theme="light"] .page-head-suka::before{background:linear-gradient(90deg, rgba(251,247,239,0.99) 0%, rgba(251,247,239,0.96) 28%, rgba(251,247,239,0.83) 48%, rgba(251,247,239,0.45) 72%, rgba(251,247,239,0.12) 100%),
     url("https://images.metmuseum.org/CRDImages/as/original/DP156159.jpg") center 45% / cover no-repeat}
 :root[data-theme="light"] .page-head-suka h1,
 :root[data-theme="light"] .page-head-suka .eyebrow{text-shadow:none}
 :root[data-theme="light"] .page-head-method::before{background:linear-gradient(
       90deg,
-      rgba(247,242,232,1) 0%,
-      rgba(247,242,232,0.99) 20%,
-      rgba(247,242,232,0.94) 35%,
-      rgba(247,242,232,0.82) 50%,
-      rgba(247,242,232,0.67) 65%,
-      rgba(247,242,232,0.53) 80%,
-      rgba(247,242,232,0.45) 92%,
-      rgba(247,242,232,0.4) 100%
+      rgba(251,247,239,1) 0%,
+      rgba(251,247,239,0.98) 20%,
+      rgba(251,247,239,0.9) 35%,
+      rgba(251,247,239,0.7) 50%,
+      rgba(251,247,239,0.45) 65%,
+      rgba(251,247,239,0.22) 80%,
+      rgba(251,247,239,0.08) 92%,
+      rgba(251,247,239,0) 100%
     ),
     url("images/images/method-bhagavata-manuscript.jpg") center 40% / cover no-repeat}
 :root[data-theme="light"] .page-head-method h1,
 :root[data-theme="light"] .page-head-method .eyebrow{text-shadow:none}
-:root[data-theme="light"] .method-intro-text{color:#3E3A33}
+:root[data-theme="light"] .method-intro-text{color:#2E2A24}
 :root[data-theme="light"] .page-head-suka h1,
 :root[data-theme="light"] .page-head-suka p,
-:root[data-theme="light"] .page-head-suka .eyebrow{color:#1F2430}
-:root[data-theme="light"] .page-head-suka .button{color:#1F2430;border-color:#7E5612;background:rgba(247, 242, 232, 0.85)}
+:root[data-theme="light"] .page-head-suka .eyebrow{color:#1A1712}
+:root[data-theme="light"] .page-head-suka .button{color:#1A1712;border-color:#9A4E0C;background:rgba(251, 247, 239, 0.88)}
 :root[data-theme="light"] .page-head-suka .button:hover,
-:root[data-theme="light"] .page-head-suka .button:focus{color:#1F2430;background:rgba(239, 230, 212, 0.95);border-color:#1F2430}
-:root[data-theme="light"] .page-head-research::before{background:linear-gradient(90deg, rgba(247,242,232,0.99) 0%, rgba(247,242,232,0.98) 28%, rgba(247,242,232,0.86) 52%, rgba(247,242,232,0.59) 80%, rgba(247,242,232,0.47) 100%),
+:root[data-theme="light"] .page-head-suka .button:focus{color:#1A1712;background:rgba(239, 230, 212, 0.95);border-color:#1A1712}
+:root[data-theme="light"] .page-head-research::before{background:linear-gradient(90deg, rgba(251,247,239,0.99) 0%, rgba(251,247,239,0.96) 28%, rgba(251,247,239,0.76) 52%, rgba(251,247,239,0.32) 80%, rgba(251,247,239,0.12) 100%),
     url("https://commons.wikimedia.org/wiki/Special:FilePath/Aitareya_Upanishad%2C_Sanskrit%2C_Rigveda%2C_Devanagari_script%2C_1865_CE_manuscript.jpg") center 40% / cover no-repeat}
 :root[data-theme="light"] .page-head-research h1,
 :root[data-theme="light"] .page-head-research .eyebrow,
 :root[data-theme="light"] .page-head-research p{text-shadow:none}
 @media (max-width: 760px) {
-  :root[data-theme="light"] .page-head-research::before{background:linear-gradient(90deg, rgba(247,242,232,0.98) 0%, rgba(247,242,232,0.93) 55%, rgba(247,242,232,0.75) 100%),
+  :root[data-theme="light"] .page-head-research::before{background:linear-gradient(90deg, rgba(251,247,239,0.97) 0%, rgba(251,247,239,0.88) 55%, rgba(251,247,239,0.58) 100%),
       url("https://commons.wikimedia.org/wiki/Special:FilePath/Aitareya_Upanishad%2C_Sanskrit%2C_Rigveda%2C_Devanagari_script%2C_1865_CE_manuscript.jpg") center / cover no-repeat}
 }
-:root[data-theme="light"] .page-head-teaching::before{background:linear-gradient(90deg,rgba(247,242,232,0.99) 0%,rgba(247,242,232,0.96) 28%,rgba(247,242,232,0.79) 60%,rgba(247,242,232,0.52) 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Excavated_ruins_of_the_monasteries_of_Nalanda_01.jpg") center 45%/cover no-repeat}
-:root[data-theme="light"] .page-head-about::before{background:linear-gradient(90deg,rgba(247,242,232,1) 0%,rgba(247,242,232,0.98) 32%,rgba(247,242,232,0.82) 62%,rgba(247,242,232,0.61) 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/P%C4%81rame%C5%9Bvaratantra%20%28Camb.%20Univ.%20Lib.%20MS%20Add.1049.1%29.jpg") right 28%/auto 170% no-repeat}
+:root[data-theme="light"] .page-head-teaching::before{background:linear-gradient(90deg,rgba(251,247,239,0.99) 0%,rgba(251,247,239,0.94) 28%,rgba(251,247,239,0.65) 60%,rgba(251,247,239,0.2) 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Excavated_ruins_of_the_monasteries_of_Nalanda_01.jpg") center 45%/cover no-repeat}
+:root[data-theme="light"] .page-head-about::before{background:linear-gradient(90deg,rgba(251,247,239,1) 0%,rgba(251,247,239,0.96) 32%,rgba(251,247,239,0.7) 62%,rgba(251,247,239,0.35) 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/P%C4%81rame%C5%9Bvaratantra%20%28Camb.%20Univ.%20Lib.%20MS%20Add.1049.1%29.jpg") right 28%/auto 170% no-repeat}
 :root[data-theme="light"] .page-head-teaching h1,
 :root[data-theme="light"] .page-head-about h1,
 :root[data-theme="light"] .page-head-teaching p,
 :root[data-theme="light"] .page-head-about p{text-shadow:none}
 @media(max-width:760px){
-  :root[data-theme="light"] .page-head-teaching::before{background:linear-gradient(90deg,rgba(247,242,232,0.98),rgba(247,242,232,0.81)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Excavated_ruins_of_the_monasteries_of_Nalanda_01.jpg") center/cover no-repeat}
-  :root[data-theme="light"] .page-head-about::before{background:linear-gradient(90deg,rgba(247,242,232,0.98),rgba(247,242,232,0.84)),url("https://commons.wikimedia.org/wiki/Special:FilePath/P%C4%81rame%C5%9Bvaratantra%20%28Camb.%20Univ.%20Lib.%20MS%20Add.1049.1%29.jpg") right center/auto 100% no-repeat}
+  :root[data-theme="light"] .page-head-teaching::before{background:linear-gradient(90deg,rgba(251,247,239,0.97),rgba(251,247,239,0.68)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Excavated_ruins_of_the_monasteries_of_Nalanda_01.jpg") center/cover no-repeat}
+  :root[data-theme="light"] .page-head-about::before{background:linear-gradient(90deg,rgba(251,247,239,0.97),rgba(251,247,239,0.74)),url("https://commons.wikimedia.org/wiki/Special:FilePath/P%C4%81rame%C5%9Bvaratantra%20%28Camb.%20Univ.%20Lib.%20MS%20Add.1049.1%29.jpg") right center/auto 100% no-repeat}
 }
 :root[data-theme="light"] .page-head-research + .container .method-image-credit,
 :root[data-theme="light"] .page-head-teaching + .container .method-image-credit,
-:root[data-theme="light"] .page-head-about + .container .method-image-credit{color:#6B6255}
-:root[data-theme="light"] .page-head-corrections::before{background:linear-gradient(90deg,rgba(247,242,232,0.99) 0%,rgba(247,242,232,0.96) 28%,rgba(247,242,232,0.81) 58%,rgba(247,242,232,0.52) 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/17th-century_manuscript_copy_of_Kalidasa%27s_Raghuvamsa%2C_Kavya%2C_Sanskrit%2C_Nepali_script.jpg") center 42%/cover no-repeat}
+:root[data-theme="light"] .page-head-about + .container .method-image-credit{color:#5C5246}
+:root[data-theme="light"] .page-head-corrections::before{background:linear-gradient(90deg,rgba(251,247,239,0.99) 0%,rgba(251,247,239,0.94) 28%,rgba(251,247,239,0.69) 58%,rgba(251,247,239,0.2) 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/17th-century_manuscript_copy_of_Kalidasa%27s_Raghuvamsa%2C_Kavya%2C_Sanskrit%2C_Nepali_script.jpg") center 42%/cover no-repeat}
 :root[data-theme="light"] .page-head-corrections h1,
 :root[data-theme="light"] .page-head-corrections p{text-shadow:none}
-:root[data-theme="light"] .page-head-corrections + .container .method-image-credit{color:#6B6255}
+:root[data-theme="light"] .page-head-corrections + .container .method-image-credit{color:#5C5246}
 @media(max-width:760px){
-  :root[data-theme="light"] .page-head-corrections::before{background:linear-gradient(90deg,rgba(247,242,232,0.98),rgba(247,242,232,0.83)),url("https://commons.wikimedia.org/wiki/Special:FilePath/17th-century_manuscript_copy_of_Kalidasa%27s_Raghuvamsa%2C_Kavya%2C_Sanskrit%2C_Nepali_script.jpg") center/cover no-repeat}
+  :root[data-theme="light"] .page-head-corrections::before{background:linear-gradient(90deg,rgba(251,247,239,0.97),rgba(251,247,239,0.72)),url("https://commons.wikimedia.org/wiki/Special:FilePath/17th-century_manuscript_copy_of_Kalidasa%27s_Raghuvamsa%2C_Kavya%2C_Sanskrit%2C_Nepali_script.jpg") center/cover no-repeat}
 }
-:root[data-theme="light"] .page-head-nyaya + .container .method-image-credit{color:#6B6255}
-:root[data-theme="light"] .hero + .container .home-image-credit{color:#6B6255}
-:root[data-theme="light"] .page-head-suka + .container .method-image-credit{color:#6B6255}
+:root[data-theme="light"] .page-head-nyaya + .container .method-image-credit{color:#5C5246}
+:root[data-theme="light"] .hero + .container .home-image-credit{color:#5C5246}
+:root[data-theme="light"] .page-head-suka + .container .method-image-credit{color:#5C5246}
 @media(max-width:760px){
-  :root[data-theme="light"] .page-head-suka::before{background-image:linear-gradient(90deg,rgba(247,242,232,0.99) 0%,rgba(247,242,232,0.95) 60%,rgba(247,242,232,0.8) 100%),url("https://images.metmuseum.org/CRDImages/as/original/DP156159.jpg")}
+  :root[data-theme="light"] .page-head-suka::before{background-image:linear-gradient(90deg,rgba(251,247,239,0.98) 0%,rgba(251,247,239,0.91) 60%,rgba(251,247,239,0.66) 100%),url("https://images.metmuseum.org/CRDImages/as/original/DP156159.jpg")}
 }
-:root[data-theme="light"] .page-head-wisdom::before{background:linear-gradient(90deg,rgba(247,242,232,0.99) 0%,rgba(247,242,232,0.96) 28%,rgba(247,242,232,0.81) 58%,rgba(247,242,232,0.52) 100%),url("images/indic-wisdom.png") center 40%/cover no-repeat}
+:root[data-theme="light"] .page-head-wisdom::before{background:linear-gradient(90deg,rgba(251,247,239,0.99) 0%,rgba(251,247,239,0.94) 28%,rgba(251,247,239,0.69) 58%,rgba(251,247,239,0.2) 100%),url("images/indic-wisdom.png") center 40%/cover no-repeat}
 :root[data-theme="light"] .page-head-wisdom h1,
 :root[data-theme="light"] .page-head-wisdom p{text-shadow:none}
 @media(max-width:760px){
-  :root[data-theme="light"] .page-head-wisdom::before{background:linear-gradient(90deg,rgba(247,242,232,0.98),rgba(247,242,232,0.83)),url("images/indic-wisdom.png") center/cover no-repeat}
+  :root[data-theme="light"] .page-head-wisdom::before{background:linear-gradient(90deg,rgba(251,247,239,0.97),rgba(251,247,239,0.72)),url("images/indic-wisdom.png") center/cover no-repeat}
 }
 
 :root[data-theme="light"]{color-scheme:light}
 /* Light theme: content pictures sit on the ivory page with a thin frame. */
-:root[data-theme="light"] main img:not([src$=".svg"]){border:1px solid var(--line);box-shadow:0 6px 20px rgba(60,40,10,.12)}
+:root[data-theme="light"] main img:not([src$=".svg"]){border:1px solid var(--line);box-shadow:0 8px 24px rgba(70,40,5,.16)}
 
 /* Theme switch in the header */
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);cursor:pointer;flex:none}
@@ -1233,3 +1233,7 @@ tbody tr:hover td{
 .brand,.site-nav a{white-space:nowrap}
 @media(min-width:1101px){.nav-wrap{gap:14px}.site-nav a{padding:10px 7px}.theme-toggle{width:36px;height:36px;margin-left:4px}}
 @media(max-width:420px){.nav-wrap{gap:8px}.brand{gap:8px;font-size:15px;min-width:0}.menu-button{padding-left:10px;padding-right:10px}.theme-toggle{width:34px;height:34px;flex:0 0 34px}}
+/* Light theme: header pictures keep their colour; a touch of saturation so the manuscripts read warm, not washed. */
+:root[data-theme="light"] .hero::before,:root[data-theme="light"] [class*="page-head-"]::before{filter:saturate(1.25) contrast(1.06)}
+:root[data-theme="light"] main img:not([src$=".svg"]){filter:saturate(1.08)}
+:root[data-theme="light"] h1,:root[data-theme="light"] h2{color:#16130E}
