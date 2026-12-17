@@ -17,14 +17,14 @@ content="About Lok Pokhrel, his research in communication ethics, classical Indi
 <meta name="theme-color" content="#7a5a20">
 
 <!-- iPhone / iPad web app settings -->
-<link rel="apple-touch-icon" sizes="180x180"
-href="images/app-icon-180.png">
 
 <!-- Site files -->
 <script>try{if(localStorage.getItem("si-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="styles.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261217-si-ux2">
+<script src="site.js?v=20261217-si-ux2" defer></script>
 
+<link rel="icon" type="image/svg+xml" href="images/app-icon.svg">
+<link rel="apple-touch-icon" href="images/app-icon-180.png">
 </head>
 
 <body>
@@ -48,18 +48,34 @@ aria-controls="site-nav">
 Menu
 </button>
 
-<nav class="site-nav" id="site-nav"
-aria-label="Main navigation">
+<nav class="site-nav" id="site-nav" aria-label="Main navigation">
 <a href="index.html">Home</a>
-<a href="episodes.html">Bhagavata Purana</a>
-<a href="research.html">Research &amp; Publications</a>
+<div class="nav-group"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-texts">Textual Studies</button><div class="nav-menu" id="nav-texts">
+<p class="nav-label">Bhāgavata Purāṇa</p>
+<a href="episodes.html">Series and Episode Index</a>
+<a href="verse-index.html">Verse Index</a>
+<a href="concept-index.html">Concept Index</a>
+<a href="sanskrit-terms.html">Sanskrit Terms</a>
+<a href="sanskrit-grammar.html">Sanskrit Text &amp; Grammar</a>
+<hr>
+<a href="method.html">Method and Sources</a>
+<a href="corrections.html">Corrections Log</a>
+</div></div>
+<div class="nav-group"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-teaching">Teaching &amp; Learning</button><div class="nav-menu" id="nav-teaching">
+<a href="teaching-learning.html">Courses and teaching</a>
+<a href="teaching-learning.html#study-pathways">Study pathways</a>
+<a href="bhagavad-gita-slokas/">Bhagavad Gītā Ślokas app</a>
+</div></div>
+<div class="nav-group"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-public">Public Scholarship</button><div class="nav-menu" id="nav-public">
 <a href="indic-minds.html">Indic Minds</a>
 <a href="indic-wisdom.html">Indic Wisdom</a>
-<a href="teaching-learning.html">Teaching &amp; Learning</a>
-<a href="method.html">Method</a>
-<a href="corrections.html">Corrections</a>
+<a href="https://www.youtube.com/@Sattva-Intelligence">YouTube channel</a>
+<hr>
+<p class="nav-label">Other initiatives</p>
+<a href="indic-wisdom.html#jyotisa">Jyotiṣa projects</a>
+</div></div>
 <a href="about.html" aria-current="page">About</a>
-<a href="search.html">Search</a>
+<a href="search.html" class="nav-search">Search</a>
 </nav>
 
 </div>
@@ -71,6 +87,7 @@ aria-label="Main navigation">
 <header class="page-head page-head-about">
 <div class="container">
 
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">About</span></nav>
 <p class="eyebrow">About</p>
 <h1>Lok Pokhrel</h1>
 
@@ -135,8 +152,8 @@ at universities in Canada and the United States.
 <div class="prose" style="margin-top:40px">
 
 <!-- UPCOMING TEACHING -->
-<h2>Upcoming Teaching: University of Victoria</h2>
-<p>Beginning March 2027, I will teach <em>Attention, Action, and the Good Life</em> through Continuing Studies at the University of Victoria. The course explores questions of attention, action, judgment, and living well through classical Indic philosophical traditions and contemporary reflection. <a href="teaching-learning.html#uvic-course">Read about the course</a>.</p>
+<h2>Upcoming Teaching</h2>
+<p>In spring 2027 I will teach three online courses on classical Indic thought: <em>Attention, Action, and the Good Life</em> through Continuing Studies at the University of Victoria (from March 4), and <em>The Art of Living Well: Wisdom from Classical Indian Philosophy</em> through the Osher Lifelong Learning Institutes at Tufts University (from March 22) and the University of Rhode Island (dates to be confirmed). <a href="teaching-learning.html">See all teaching</a>.</p>
 <!-- RESEARCH ORIENTATION -->
 
 <h2>Research Orientation</h2>

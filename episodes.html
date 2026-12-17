@@ -10,8 +10,10 @@
 <meta name="description" content="Episode coverage, primary sources, scholarly companion pages, and video links for the Sattva Intelligence Bhagavata Purana series.">
 
 <script>try{if(localStorage.getItem("si-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=20261107-episode-contrast">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261217-si-ux2">
+<script src="site.js?v=20261217-si-ux2" defer></script>
+<link rel="icon" type="image/svg+xml" href="images/app-icon.svg">
+<link rel="apple-touch-icon" href="images/app-icon-180.png">
 </head>
 
 <body>
@@ -32,15 +34,32 @@ Menu
 
 <nav class="site-nav" id="site-nav" aria-label="Main navigation">
 <a href="index.html">Home</a>
-<a href="episodes.html" aria-current="page">Bhagavata Purana</a>
-<a href="research.html">Research &amp; Publications</a>
+<div class="nav-group is-current"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-texts">Textual Studies</button><div class="nav-menu" id="nav-texts">
+<p class="nav-label">Bhāgavata Purāṇa</p>
+<a href="episodes.html" aria-current="page">Series and Episode Index</a>
+<a href="verse-index.html">Verse Index</a>
+<a href="concept-index.html">Concept Index</a>
+<a href="sanskrit-terms.html">Sanskrit Terms</a>
+<a href="sanskrit-grammar.html">Sanskrit Text &amp; Grammar</a>
+<hr>
+<a href="method.html">Method and Sources</a>
+<a href="corrections.html">Corrections Log</a>
+</div></div>
+<div class="nav-group"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-teaching">Teaching &amp; Learning</button><div class="nav-menu" id="nav-teaching">
+<a href="teaching-learning.html">Courses and teaching</a>
+<a href="teaching-learning.html#study-pathways">Study pathways</a>
+<a href="bhagavad-gita-slokas/">Bhagavad Gītā Ślokas app</a>
+</div></div>
+<div class="nav-group"><button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-public">Public Scholarship</button><div class="nav-menu" id="nav-public">
 <a href="indic-minds.html">Indic Minds</a>
 <a href="indic-wisdom.html">Indic Wisdom</a>
-<a href="teaching-learning.html">Teaching &amp; Learning</a>
-<a href="method.html">Method</a>
-<a href="corrections.html">Corrections</a>
+<a href="https://www.youtube.com/@Sattva-Intelligence">YouTube channel</a>
+<hr>
+<p class="nav-label">Other initiatives</p>
+<a href="indic-wisdom.html#jyotisa">Jyotiṣa projects</a>
+</div></div>
 <a href="about.html">About</a>
-<a href="search.html">Search</a>
+<a href="search.html" class="nav-search">Search</a>
 </nav>
 
 </div>
@@ -52,6 +71,7 @@ Menu
 <header class="page-head page-head-suka">
 <div class="container">
 
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Bhāgavata Purāṇa: Episode Index</span></nav>
 <p class="eyebrow">Bhagavata Purana</p>
 
 <h1>Episode Index</h1>
@@ -78,25 +98,32 @@ covered and the principal sources used in preparing each reading.
 <h2 id="canto-navigation-title">Browse by Canto</h2>
 <p>Find episodes by the Bhāgavata Purāṇa passages they cover. The series was not published in strict textual order, and some chapter coverage overlaps.</p>
 <div class="card-grid">
-<div class="card"><h3>Canto 1</h3><p>Chapters 1–9, 10–15, and 16–19 are covered across Episodes 1–2 and 6–11.</p><p><a href="#canto-1-episodes">View Canto 1 episodes</a></p></div>
+<!-- BUILD:canto-cards -->
+<div class="card"><h3>Canto 1</h3><p>Chapters 1–19 are covered in Episodes 1–2 and 6–11.</p><p><a href="#canto-1-episodes">View Canto 1 episodes</a></p></div>
 <div class="card"><h3>Canto 2</h3><p>Chapters 1–10 are covered in Episodes 3–5.</p><p><a href="#canto-2-episodes">View Canto 2 episodes</a></p></div>
 <div class="card"><h3>Canto 3</h3><p>Chapters 1–7 are covered in Episodes 12–13.</p><p><a href="#canto-3-episodes">View Canto 3 episodes</a></p></div>
+<!-- /BUILD -->
 </div>
 </div></section>
 <section class="section" aria-labelledby="canto-episode-links" style="padding-top:16px;">
 <div class="container"><h2 id="canto-episode-links">Episodes by Canto</h2>
+<!-- BUILD:canto-list -->
 <h3 id="canto-1-episodes">Canto 1</h3>
 <p><a href="episode-06.html">Episode 6 (1.1–3)</a> · <a href="episode-07.html">Episode 7 (1.4–6)</a> · <a href="episode-08.html">Episode 8 (1.7–8)</a> · <a href="episode-09.html">Episode 9 (1.9)</a> · <a href="episode-10.html">Episode 10 (1.10–12)</a> · <a href="episode-11.html">Episode 11 (1.13–15)</a> · <a href="episode-01.html">Episode 1 (1.16–19)</a> · <a href="episode-02.html">Episode 2 (1.18–19)</a>.</p>
 <h3 id="canto-2-episodes">Canto 2</h3>
 <p><a href="episode-03.html">Episode 3 (2.1–5)</a> · <a href="episode-04.html">Episode 4 (2.6–9)</a> · <a href="episode-05.html">Episode 5 (2.10)</a>.</p>
-<h3 id="canto-3-episodes">Canto 3</h3><p><a href="episode-12.html">Episode 12 (3.1–4)</a> · <a href="episode-13.html">Episode 13 (3.5–7)</a>.</p>
+<h3 id="canto-3-episodes">Canto 3</h3>
+<p><a href="episode-12.html">Episode 12 (3.1–4)</a> · <a href="episode-13.html">Episode 13 (3.5–7)</a>.</p>
+<!-- /BUILD -->
 <p>For episode titles, primary sources, and YouTube links, consult the full table below.</p>
 </div></section>
 <section class="section">
 <div class="container">
 
 <div class="table-tools">
+<!-- BUILD:episode-count -->
 <p>Thirteen episodes listed, with confirmed video links and publication dates.</p>
+<!-- /BUILD -->
 </div>
 
 <div class="table-wrap">
@@ -120,214 +147,112 @@ Bhagavata Purana episode index with YouTube video publication dates
 
 
 <tbody>
-
+<!-- BUILD:episode-rows -->
 <tr>
 <td>1</td>
-<td>
-<a href="episode-01.html">
-<strong>Seven Days to Live</strong>
-</a>
-</td>
-<td>Canto 1, Chapters 16&ndash;19</td>
+<td><a href="episode-01.html"><strong>Seven Days to Live</strong></a></td>
+<td>Canto 1, Chapters 16–19</td>
 <td>Bryant (North Point Press, 2017); Tagare</td>
 <td><time datetime="2026-07-29">Jul 29, 2026</time></td>
-<td>
-<a href="https://youtu.be/090fcDTojYU">Watch</a>
-</td>
+<td><a href="https://youtu.be/090fcDTojYU">Watch</a></td>
 </tr>
-
-
 <tr>
 <td>2</td>
-<td>
-<a href="episode-02.html">
-<strong>Which One Is Running You?</strong>
-</a>
-</td>
-<td>Canto 1, Chapters 18&ndash;19</td>
+<td><a href="episode-02.html"><strong>Which One Is Running You?</strong></a></td>
+<td>Canto 1, Chapters 18–19</td>
 <td>Bryant (North Point Press, 2017); Tagare</td>
 <td><time datetime="2026-07-31">Jul 31, 2026</time></td>
-<td>
-<a href="https://youtu.be/p77c5JBMkcA">Watch</a>
-</td>
+<td><a href="https://youtu.be/p77c5JBMkcA">Watch</a></td>
 </tr>
-
-
 <tr>
 <td>3</td>
-<td>
-<a href="episode-03.html">
-<strong>Even the Creator Says &ldquo;I Don&rsquo;t Know&rdquo;</strong>
-</a>
-</td>
-<td>Canto 2, Chapters 1&ndash;5</td>
+<td><a href="episode-03.html"><strong>Even the Creator Says “I Don’t Know”</strong></a></td>
+<td>Canto 2, Chapters 1–5</td>
 <td>Bryant (North Point Press, 2017); Tagare</td>
 <td><time datetime="2026-08-07">Aug 7, 2026</time></td>
-<td>
-<a href="https://youtu.be/i5h_D9MRvbE">Watch</a>
-</td>
+<td><a href="https://youtu.be/i5h_D9MRvbE">Watch</a></td>
 </tr>
-
-
 <tr>
 <td>4</td>
-<td>
-<a href="episode-04.html">
-<strong>The Answer Was Two Syllables</strong>
-</a>
-</td>
-<td>Canto 2, Chapters 6&ndash;9</td>
-<td>
-Tagare (primary, Ch. 7&ndash;8 not in Bryant&rsquo;s anthology);
-Bryant (Ch. 6, 9)
-</td>
+<td><a href="episode-04.html"><strong>The Answer Was Two Syllables</strong></a></td>
+<td>Canto 2, Chapters 6–9</td>
+<td>Tagare (primary, Ch. 7–8 not in Bryant’s anthology); Bryant (Ch. 6, 9)</td>
 <td><time datetime="2026-08-14">Aug 14, 2026</time></td>
-<td>
-<a href="https://youtu.be/ZUzX7D0c0N4">Watch</a>
-</td>
+<td><a href="https://youtu.be/ZUzX7D0c0N4">Watch</a></td>
 </tr>
-
-
 <tr>
 <td>5</td>
-<td>
-<a href="episode-05.html">
-<strong>Nine Chapters Just to Explain One Word</strong>
-</a>
-</td>
+<td><a href="episode-05.html"><strong>Nine Chapters Just to Explain One Word</strong></a></td>
 <td>Canto 2, Chapter 10</td>
-<td>
-Tagare (primary, chapter not in Bryant&rsquo;s anthology);
-Bryant, Appendix I
-</td>
+<td>Tagare (primary, chapter not in Bryant’s anthology); Bryant, Appendix I</td>
 <td><time datetime="2026-08-21">Aug 21, 2026</time></td>
-<td>
-<a href="https://youtu.be/H-Eqn25vr54">Watch</a>
-</td>
+<td><a href="https://youtu.be/H-Eqn25vr54">Watch</a></td>
 </tr>
-
-
 <tr>
 <td>6</td>
-<td>
-<a href="episode-06.html">
-<strong>This Book Calls Itself the Light</strong>
-</a>
-</td>
-<td>Canto 1, Chapters 1&ndash;3</td>
+<td><a href="episode-06.html"><strong>This Book Calls Itself the Light</strong></a></td>
+<td>Canto 1, Chapters 1–3</td>
 <td>Tagare; Bryant (North Point Press, 2017)</td>
 <td><time datetime="2026-08-28">Aug 28, 2026</time></td>
-<td>
-<a href="https://youtu.be/64llQFwqTRw">Watch</a>
-</td>
+<td><a href="https://youtu.be/64llQFwqTRw">Watch</a></td>
 </tr>
-
-
 <tr>
 <td>7</td>
-<td>
-<a href="episode-07.html">
-<strong>Crows, Not Swans</strong>
-</a>
-</td>
-<td>Canto 1, Chapters 4&ndash;6</td>
+<td><a href="episode-07.html"><strong>Crows, Not Swans</strong></a></td>
+<td>Canto 1, Chapters 4–6</td>
 <td>Bryant (North Point Press, 2017); Tagare</td>
 <td><time datetime="2026-09-04">Sep 4, 2026</time></td>
-<td>
-<a href="https://youtu.be/SpNyoL8nHOs">Watch</a>
-</td>
+<td><a href="https://youtu.be/SpNyoL8nHOs">Watch</a></td>
 </tr>
-
-
 <tr>
 <td>8</td>
-<td>
-<a href="episode-08.html">
-<strong>You Won the War. Why Isn't It Over?</strong>
-</a>
-</td>
-<td>Canto 1, Chapters 7&ndash;8</td>
-<td>
-Tagare (primary, not in Bryant&rsquo;s anthology);
-Gita Press cross-check
-</td>
+<td><a href="episode-08.html"><strong>You Won the War. Why Isn't It Over?</strong></a></td>
+<td>Canto 1, Chapters 7–8</td>
+<td>Tagare (primary, not in Bryant’s anthology); Gita Press cross-check</td>
 <td><time datetime="2026-09-12">Sep 12, 2026</time></td>
-<td>
-<a href="https://youtu.be/eYbsmJj_bT4">Watch</a>
-</td>
+<td><a href="https://youtu.be/eYbsmJj_bT4">Watch</a></td>
 </tr>
-
-
 <tr>
 <td>9</td>
-<td>
-<a href="episode-09.html">
-<strong>What Remains When the Past Cannot Be Changed?</strong>
-</a>
-</td>
+<td><a href="episode-09.html"><strong>What Remains When the Past Cannot Be Changed?</strong></a></td>
 <td>Canto 1, Chapter 9</td>
-<td>
-Tagare (primary; Sanskrit consulted where wording affects interpretation)
-</td>
+<td>Tagare (primary; Sanskrit consulted where wording affects interpretation)</td>
 <td><time datetime="2026-09-19">Sep 19, 2026</time></td>
-<td>
-<a href="https://youtu.be/r8v8TsPuGz4">Watch</a>
-</td>
+<td><a href="https://youtu.be/r8v8TsPuGz4">Watch</a></td>
 </tr>
-
-
 <tr>
 <td>10</td>
-<td>
-<a href="episode-10.html">
-<strong>Purusha, Prakriti, and Parikshit's Search for Krishna</strong>
-</a>
-</td>
-<td>Canto 1, Chapters 10&ndash;12</td>
-<td>
-Tagare (primary; chapters not in Bryant&rsquo;s anthology);
-Sanskrit consulted at 1.10.21, 1.10.22, and 1.12.30
-</td>
+<td><a href="episode-10.html"><strong>Purusha, Prakriti, and Parikshit's Search for Krishna</strong></a></td>
+<td>Canto 1, Chapters 10–12</td>
+<td>Tagare (primary; chapters not in Bryant’s anthology); Sanskrit consulted at 1.10.21, 1.10.22, and 1.12.30</td>
 <td><time datetime="2026-09-27">Sep 27, 2026</time></td>
-<td>
-<a href="https://youtu.be/oWXwUAZ-GF0">Watch</a>
-</td>
+<td><a href="https://youtu.be/oWXwUAZ-GF0">Watch</a></td>
 </tr>
 <tr>
 <td>11</td>
-<td>
-<a href="episode-11.html">
-<strong>Arjuna Still Had His Bow. So What Changed?</strong>
-</a>
-</td>
-<td>Canto 1, Chapters 13&ndash;15</td>
-<td>
-Tagare (primary);
-key textual anchors include Vidura&rsquo;s counsel to Dhritarashtra
-and Arjuna&rsquo;s reflection at 1.15.21
-</td>
+<td><a href="episode-11.html"><strong>Arjuna Still Had His Bow. So What Changed?</strong></a></td>
+<td>Canto 1, Chapters 13–15</td>
+<td>Tagare (primary); key textual anchors include Vidura’s counsel to Dhritarashtra and Arjuna’s reflection at 1.15.21</td>
 <td><time datetime="2026-10-02">Oct 2, 2026</time></td>
-<td>
-<a href="https://youtu.be/uGPUH7zcs6I">Watch</a>
-</td>
+<td><a href="https://youtu.be/uGPUH7zcs6I">Watch</a></td>
 </tr>
 <tr>
 <td>12</td>
 <td><a href="episode-12.html"><strong>Vidura’s Journey and Krishna’s Final Days</strong></a></td>
-<td>Canto 3, Chapters 1&ndash;4</td>
+<td>Canto 3, Chapters 1–4</td>
 <td>Tagare (primary); Sanskrit terms contextualized where relevant</td>
 <td><time datetime="2026-10-11">Oct 11, 2026</time></td>
-<td>
-<a href="https://youtu.be/LWJkgbHupxQ">Watch</a></td>
+<td><a href="https://youtu.be/LWJkgbHupxQ">Watch</a></td>
 </tr>
 <tr>
 <td>13</td>
 <td><a href="episode-13.html"><strong>Vidura’s Questions: Creation, Bondage, and Fearlessness</strong></a></td>
-<td>Canto 3, Chapters 5&ndash;7</td>
+<td>Canto 3, Chapters 5–7</td>
 <td>Tagare (primary); Sanskrit passages discussed in context</td>
 <td><time datetime="2026-10-27">Oct 27, 2026</time></td>
 <td><a href="https://youtu.be/-dUTYpG66po">Watch</a></td>
 </tr>
+<!-- /BUILD -->
 </tbody>
 
 </table>

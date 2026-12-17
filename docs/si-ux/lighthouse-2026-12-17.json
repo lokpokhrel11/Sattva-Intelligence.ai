@@ -1,0 +1,112 @@
+{
+ "episode-13": {
+  "performance": 99,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "1.9\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "bytes": 53974
+ },
+ "proto-episode-13": {
+  "performance": 92,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 63,
+  "LCP": "2.7\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "bytes": 278594
+ },
+ "proto-index": {
+  "performance": 90,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP": "3.3\u00a0s",
+  "CLS": "0.014",
+  "TBT": "0\u00a0ms",
+  "bytes": 406182
+ },
+ "about": {
+  "performance": 98,
+  "accessibility": 95,
+  "best-practices": 93,
+  "seo": 100,
+  "LCP": "2.0\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "bytes": 66252
+ },
+ "sanskrit-grammar": {
+  "performance": 95,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "2.4\u00a0s",
+  "CLS": "0.002",
+  "TBT": "0\u00a0ms",
+  "bytes": 179193
+ },
+ "episodes": {
+  "performance": 99,
+  "accessibility": 95,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "1.8\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "bytes": 52545
+ },
+ "proto-verse-1-1-1": {
+  "performance": 95,
+  "accessibility": 97,
+  "best-practices": 96,
+  "seo": 54,
+  "LCP": "2.4\u00a0s",
+  "CLS": "0.039",
+  "TBT": "0\u00a0ms",
+  "bytes": 262713
+ },
+ "indic-wisdom": {
+  "performance": 74,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "14.1\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "bytes": 2602503
+ },
+ "teaching-learning": {
+  "performance": 97,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "2.1\u00a0s",
+  "CLS": "0.002",
+  "TBT": "0\u00a0ms",
+  "bytes": 124778
+ },
+ "index": {
+  "performance": 99,
+  "accessibility": 95,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "1.8\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "bytes": 50823
+ },
+ "search": {
+  "performance": 98,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 100,
+  "LCP": "2.1\u00a0s",
+  "CLS": "0.002",
+  "TBT": "0\u00a0ms",
+  "bytes": 51595
+ }
+}

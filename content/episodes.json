@@ -1,0 +1,200 @@
+{
+ "_about": "One record per Bhāgavata Purāṇa episode. Edit here, then run python3 scripts/build_content.py. 'title' is the title used in the Episode Index and on the homepage; 'published' is the YouTube video date, verified in YouTube Studio.",
+ "episodes": [
+  {
+   "id": "bp-ep-01",
+   "number": 1,
+   "title": "Seven Days to Live",
+   "page": "episode-01.html",
+   "canto": 1,
+   "chapters": [
+    16,
+    19
+   ],
+   "coverage": "Canto 1, Chapters 16–19",
+   "sources": "Bryant (North Point Press, 2017); Tagare",
+   "published": "2026-07-29",
+   "video": "090fcDTojYU"
+  },
+  {
+   "id": "bp-ep-02",
+   "number": 2,
+   "title": "Which One Is Running You?",
+   "page": "episode-02.html",
+   "canto": 1,
+   "chapters": [
+    18,
+    19
+   ],
+   "coverage": "Canto 1, Chapters 18–19",
+   "sources": "Bryant (North Point Press, 2017); Tagare",
+   "published": "2026-07-31",
+   "video": "p77c5JBMkcA"
+  },
+  {
+   "id": "bp-ep-03",
+   "number": 3,
+   "title": "Even the Creator Says “I Don’t Know”",
+   "page": "episode-03.html",
+   "canto": 2,
+   "chapters": [
+    1,
+    5
+   ],
+   "coverage": "Canto 2, Chapters 1–5",
+   "sources": "Bryant (North Point Press, 2017); Tagare",
+   "published": "2026-08-07",
+   "video": "i5h_D9MRvbE"
+  },
+  {
+   "id": "bp-ep-04",
+   "number": 4,
+   "title": "The Answer Was Two Syllables",
+   "page": "episode-04.html",
+   "canto": 2,
+   "chapters": [
+    6,
+    9
+   ],
+   "coverage": "Canto 2, Chapters 6–9",
+   "sources": "Tagare (primary, Ch. 7–8 not in Bryant’s anthology); Bryant (Ch. 6, 9)",
+   "published": "2026-08-14",
+   "video": "ZUzX7D0c0N4"
+  },
+  {
+   "id": "bp-ep-05",
+   "number": 5,
+   "title": "Nine Chapters Just to Explain One Word",
+   "page": "episode-05.html",
+   "canto": 2,
+   "chapters": [
+    10,
+    10
+   ],
+   "coverage": "Canto 2, Chapter 10",
+   "sources": "Tagare (primary, chapter not in Bryant’s anthology); Bryant, Appendix I",
+   "published": "2026-08-21",
+   "video": "H-Eqn25vr54"
+  },
+  {
+   "id": "bp-ep-06",
+   "number": 6,
+   "title": "This Book Calls Itself the Light",
+   "page": "episode-06.html",
+   "canto": 1,
+   "chapters": [
+    1,
+    3
+   ],
+   "coverage": "Canto 1, Chapters 1–3",
+   "sources": "Tagare; Bryant (North Point Press, 2017)",
+   "published": "2026-08-28",
+   "video": "64llQFwqTRw"
+  },
+  {
+   "id": "bp-ep-07",
+   "number": 7,
+   "title": "Crows, Not Swans",
+   "page": "episode-07.html",
+   "canto": 1,
+   "chapters": [
+    4,
+    6
+   ],
+   "coverage": "Canto 1, Chapters 4–6",
+   "sources": "Bryant (North Point Press, 2017); Tagare",
+   "published": "2026-09-04",
+   "video": "SpNyoL8nHOs"
+  },
+  {
+   "id": "bp-ep-08",
+   "number": 8,
+   "title": "You Won the War. Why Isn't It Over?",
+   "page": "episode-08.html",
+   "canto": 1,
+   "chapters": [
+    7,
+    8
+   ],
+   "coverage": "Canto 1, Chapters 7–8",
+   "sources": "Tagare (primary, not in Bryant’s anthology); Gita Press cross-check",
+   "published": "2026-09-12",
+   "video": "eYbsmJj_bT4"
+  },
+  {
+   "id": "bp-ep-09",
+   "number": 9,
+   "title": "What Remains When the Past Cannot Be Changed?",
+   "page": "episode-09.html",
+   "canto": 1,
+   "chapters": [
+    9,
+    9
+   ],
+   "coverage": "Canto 1, Chapter 9",
+   "sources": "Tagare (primary; Sanskrit consulted where wording affects interpretation)",
+   "published": "2026-09-19",
+   "video": "r8v8TsPuGz4"
+  },
+  {
+   "id": "bp-ep-10",
+   "number": 10,
+   "title": "Purusha, Prakriti, and Parikshit's Search for Krishna",
+   "page": "episode-10.html",
+   "canto": 1,
+   "chapters": [
+    10,
+    12
+   ],
+   "coverage": "Canto 1, Chapters 10–12",
+   "sources": "Tagare (primary; chapters not in Bryant’s anthology); Sanskrit consulted at 1.10.21, 1.10.22, and 1.12.30",
+   "published": "2026-09-27",
+   "video": "oWXwUAZ-GF0"
+  },
+  {
+   "id": "bp-ep-11",
+   "number": 11,
+   "title": "Arjuna Still Had His Bow. So What Changed?",
+   "page": "episode-11.html",
+   "canto": 1,
+   "chapters": [
+    13,
+    15
+   ],
+   "coverage": "Canto 1, Chapters 13–15",
+   "sources": "Tagare (primary); key textual anchors include Vidura’s counsel to Dhritarashtra and Arjuna’s reflection at 1.15.21",
+   "published": "2026-10-02",
+   "video": "uGPUH7zcs6I"
+  },
+  {
+   "id": "bp-ep-12",
+   "number": 12,
+   "title": "Vidura’s Journey and Krishna’s Final Days",
+   "page": "episode-12.html",
+   "canto": 3,
+   "chapters": [
+    1,
+    4
+   ],
+   "coverage": "Canto 3, Chapters 1–4",
+   "sources": "Tagare (primary); Sanskrit terms contextualized where relevant",
+   "published": "2026-10-11",
+   "video": "LWJkgbHupxQ"
+  },
+  {
+   "id": "bp-ep-13",
+   "number": 13,
+   "title": "Vidura’s Questions: Creation, Bondage, and Fearlessness",
+   "page": "episode-13.html",
+   "canto": 3,
+   "chapters": [
+    5,
+    7
+   ],
+   "coverage": "Canto 3, Chapters 5–7",
+   "sources": "Tagare (primary); Sanskrit passages discussed in context",
+   "published": "2026-10-27",
+   "video": "-dUTYpG66po"
+  }
+ ]
+}

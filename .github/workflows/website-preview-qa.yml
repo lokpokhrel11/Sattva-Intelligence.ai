@@ -14,6 +14,8 @@ on:
       - 'bhagavad-gita-slokas/**'
       - 'sitemap.xml'
       - 'scripts/audit_site.py'
+      - 'content/**'
+      - 'scripts/build_content.py'
   workflow_dispatch:
 
 permissions:
@@ -26,6 +28,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Audit internal links, anchors, and sitemap
         run: python3 scripts/audit_site.py
+      - name: Check pages match content records
+        run: python3 scripts/build_content.py --check
   browser-qa:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -37,7 +41,7 @@ jobs:
       - name: Install browser
         run: |
           npm install --no-save playwright@1.56.1
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
       - name: Start isolated local website
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/sattva-preview.log 2>&1 &
@@ -45,6 +49,11 @@ jobs:
       - name: Run responsive and PWA browser checks
         run: node tests/website-qa.mjs
       - name: Run Bhagavad Gītā app browser checks
+        run: node tests/gita-qa.mjs
+      - name: Run Bhagavad Gītā app checks in WebKit (Safari's engine)
+        continue-on-error: true
+        env:
+          BROWSER: webkit
         run: node tests/gita-qa.mjs
       - name: Upload screenshots and browser report
         if: always()

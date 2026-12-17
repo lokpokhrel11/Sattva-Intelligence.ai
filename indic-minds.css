@@ -156,7 +156,7 @@
       rgba(17,17,15,.08) 92%,
       rgba(17,17,15,0) 100%
     ),
-    url("images/images/nyaya-manuscript.png") center center / cover no-repeat;
+    url("images/headers/siddhantamanjari-1600.jpg") center center / cover no-repeat;
   opacity: 1;
   filter: none;
   pointer-events: none;
@@ -192,7 +192,7 @@
       rgba(251,247,239,0.08) 92%,
       rgba(251,247,239,0) 100%
     ),
-    url("images/images/nyaya-manuscript.png") center center / cover no-repeat}
+    url("images/headers/siddhantamanjari-1600.jpg") center center / cover no-repeat}
 :root[data-theme="light"] .image-credit-wrap{background:#FBF7EF}
 :root[data-theme="light"] .image-credit{color:#4E453A}
 

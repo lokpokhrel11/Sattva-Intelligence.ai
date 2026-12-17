@@ -4,10 +4,13 @@ Use this checklist for each new Bhāgavata Purāṇa companion page. Keep the ep
 
 ## Before publishing
 
-- [ ] Create `episode-NN.html` using the established companion-page structure.
+- [ ] Add one record to `content/episodes.json`: number, title, page, canto, chapters, coverage, sources, video publication date (verified in YouTube Studio) and video ID. The title typed here is the one the Episode Index and homepage will show.
+- [ ] Create `episode-NN.html` using the established companion-page structure, with the same title in its `<h1>` and `<title>`.
+- [ ] Add the page to `PAGES` in `scripts/update_nav.py`, then run `python3 scripts/update_nav.py` (menu, breadcrumb and icons).
+- [ ] Run `python3 scripts/build_content.py`. It rewrites the Episode Index table, canto cards, episodes-by-canto list, episode count and the homepage "Latest episode" line, and lists any disagreement between records and pages in `docs/content-conflicts.md`. Resolve each one by editing the record or the page; nothing is changed automatically.
 - [ ] Verify the episode title, canto/chapter coverage, and exact YouTube link and timestamps.
 - [ ] Review Sanskrit IAST, Devanāgarī, translation attribution, verse numbering, and source notes.
-- [ ] Update `episodes.html` (chronological table and canto browsing). Add the **video publication date** only after it is verified from YouTube Studio.
+- [ ] Do not edit the marked `<!-- BUILD:... -->` regions of `episodes.html` or `index.html` by hand; they are rewritten from the records.
 - [ ] Update `verse-index.html`, `concept-index.html`, `sanskrit-terms.html`, and `sanskrit-grammar.html` where relevant. Do not add unsupported entries merely for completeness.
 - [ ] Add the new companion page URL to `sitemap.xml`; use the current `https://lokpokhrel11.github.io/Sattva-Intelligence.ai/` base.
 - [ ] Check the canonical URL, navigation, mobile layout, and citation block. Distinguish the YouTube video's publication date from the webpage's own publication/update date.
@@ -27,8 +30,14 @@ Use this checklist for each new Bhāgavata Purāṇa companion page. Keep the ep
 Run from the repository root:
 
 ```sh
+python3 scripts/update_nav.py
+python3 scripts/build_content.py
 python3 scripts/audit_site.py
 python3 scripts/build_search_index.py
 ```
 
 The audit checks local targets, fragment anchors, and sitemap coverage. It does **not** verify external links, YouTube availability, scholarly accuracy, or rendering across devices.
+
+## Teaching updates
+
+Course facts live in `content/courses.json` (status: registration-open, confirmed, accepted-dates-pending, completed, archived). After editing, run `python3 scripts/build_content.py`; the homepage "Upcoming teaching" list is rebuilt from it. The course descriptions on `teaching-learning.html` and the paragraph on `about.html` are still edited by hand.
