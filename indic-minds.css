@@ -183,16 +183,16 @@
 /* Light theme (optional; dark is the default): only colour declarations that differ, under :root[data-theme="light"]. */
 :root[data-theme="light"] .page-head-nyaya::before{background:linear-gradient(
       90deg,
-      rgba(247,242,232,1) 0%,
-      rgba(247,242,232,0.99) 20%,
-      rgba(247,242,232,0.94) 35%,
-      rgba(247,242,232,0.82) 50%,
-      rgba(247,242,232,0.67) 65%,
-      rgba(247,242,232,0.53) 80%,
-      rgba(247,242,232,0.45) 92%,
-      rgba(247,242,232,0.4) 100%
+      rgba(251,247,239,1) 0%,
+      rgba(251,247,239,0.98) 20%,
+      rgba(251,247,239,0.9) 35%,
+      rgba(251,247,239,0.7) 50%,
+      rgba(251,247,239,0.45) 65%,
+      rgba(251,247,239,0.22) 80%,
+      rgba(251,247,239,0.08) 92%,
+      rgba(251,247,239,0) 100%
     ),
     url("images/images/nyaya-manuscript.png") center center / cover no-repeat}
-:root[data-theme="light"] .image-credit-wrap{background:#F7F2E8}
-:root[data-theme="light"] .image-credit{color:#5A5246}
+:root[data-theme="light"] .image-credit-wrap{background:#FBF7EF}
+:root[data-theme="light"] .image-credit{color:#4E453A}
 

@@ -128,10 +128,10 @@
 .tl-inst + .eyebrow{color:var(--muted)}
 
 /* Light theme (optional; dark is the default): only colour declarations that differ, under :root[data-theme="light"]. */
-:root[data-theme="light"] .tl-jump{background:rgba(247,242,232,0.96)}
+:root[data-theme="light"] .tl-jump{background:rgba(251,247,239,0.94)}
 :root[data-theme="light"] .tl-jump a:hover,
-:root[data-theme="light"] .tl-jump a.is-active{background:rgba(126,86,18,.08)}
+:root[data-theme="light"] .tl-jump a.is-active{background:rgba(154,78,12,.08)}
 :root[data-theme="light"] .tl-figure img{box-shadow:0 18px 50px rgba(60,40,10,.15)}
-:root[data-theme="light"] .tl-quote p{color:#6A470E}
-:root[data-theme="light"] .tl-inst{color:#3E2E10}
+:root[data-theme="light"] .tl-quote p{color:#7E3F08}
+:root[data-theme="light"] .tl-inst{color:#3E2408}
 
