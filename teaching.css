@@ -126,3 +126,12 @@
   font:800 clamp(24px,3vw,32px)/1.15 var(--sans);letter-spacing:.01em;text-transform:uppercase;color:#fff4d6;max-width:none}
 .tl-inst span{font-weight:600;font-size:clamp(14px,1.6vw,17px);letter-spacing:.12em;color:var(--accent)}
 .tl-inst + .eyebrow{color:var(--muted)}
+
+/* Light theme (optional; dark is the default): only colour declarations that differ, under :root[data-theme="light"]. */
+:root[data-theme="light"] .tl-jump{background:rgba(247,242,232,0.96)}
+:root[data-theme="light"] .tl-jump a:hover,
+:root[data-theme="light"] .tl-jump a.is-active{background:rgba(126,86,18,.08)}
+:root[data-theme="light"] .tl-figure img{box-shadow:0 18px 50px rgba(60,40,10,.15)}
+:root[data-theme="light"] .tl-quote p{color:#6A470E}
+:root[data-theme="light"] .tl-inst{color:#3E2E10}
+
