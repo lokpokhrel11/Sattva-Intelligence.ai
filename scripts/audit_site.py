@@ -9,6 +9,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "/Sattva-Intelligence.ai/"
+# Lok's other GitHub Pages projects on the same host, linked from indic-wisdom.html.
+SIBLING_PROJECTS = ("/jyotisha-darshan-public/",)
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -43,6 +45,8 @@ def audit():
             path = unquote(u.path)
             if path.startswith(BASE):
                 path = path[len(BASE):]
+            elif path.startswith(SIBLING_PROJECTS):
+                continue  # a separate project on the same host, linked on purpose
             elif path.startswith("/"):
                 errors.append(f"{name}: site-root URL outside project: {ref}")
                 continue
