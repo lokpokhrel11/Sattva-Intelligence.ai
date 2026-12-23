@@ -124,7 +124,7 @@ def chrome(path, title, desc, section, trail, body, prefix):
 </div></header>
 {body[1]}
 </main>
-<footer class="site-footer"><div class="container footer-wrap"><p>&copy; 2026 Sattva Intelligence</p><p><a href="{prefix}method.html">Method and sources</a></p></div></footer>
+<footer class="site-footer"><div class="container footer-wrap"><p>&copy; 2026 Sattva Intelligence</p><p><a href="{prefix}method.html">Method and sources</a></p><p><a href="{prefix}teaching/#newsletter">Newsletter</a></p></div></footer>
 </body>
 </html>
 '''

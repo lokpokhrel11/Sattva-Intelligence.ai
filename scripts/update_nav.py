@@ -29,7 +29,8 @@ MENU = [
         ("Corrections Log", "corrections.html"),
     ]),
     ("teaching", "Teaching & Learning", [
-        ("Courses and teaching", "teaching-learning.html"),
+        ("Teaching", "teaching/"),
+        ("Course descriptions", "teaching-learning.html"),
         ("Study pathways", "teaching-learning.html#study-pathways"),
         ("Bhagavad Gītā Ślokas app", "bhagavad-gita-slokas/"),
     ]),
@@ -117,6 +118,8 @@ def menu_html(page, section, prefix=""):
                    f'<button class="nav-top" type="button" aria-expanded="false" aria-controls="{mid}">{esc(label)}</button>'
                    f'<div class="nav-menu" id="{mid}">')
         for a, b in target:
+            if section == "teaching" and key == "public" and (a in ("hr", "label") or "#jyotisa" in b):
+                continue
             if a == "label":
                 out.append(f'<p class="nav-label">{esc(b)}</p>')
             elif a == "hr":
