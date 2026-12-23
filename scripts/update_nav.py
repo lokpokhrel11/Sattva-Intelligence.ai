@@ -29,8 +29,8 @@ MENU = [
         ("Corrections Log", "corrections.html"),
     ]),
     ("teaching", "Teaching & Learning", [
-        ("Teaching", "teaching/"),
-        ("Course descriptions", "teaching-learning.html"),
+        ("Teaching", "teaching-learning.html"),
+        ("Reading guides", "teaching-learning.html#reading-guides"),
         ("Study pathways", "teaching-learning.html#study-pathways"),
         ("Bhagavad Gītā Ślokas app", "bhagavad-gita-slokas/"),
     ]),

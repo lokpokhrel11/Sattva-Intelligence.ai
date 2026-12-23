@@ -199,8 +199,27 @@ STATUS_LABEL = {"registration-open": "Registration open", "confirmed": "Confirme
                 "accepted-dates-pending": "Accepted · dates to come", "completed": "Completed", "archived": "Archived"}
 
 
+def course_materials(slug):
+    """Reuse the session titles and current resources on each companion page."""
+    url = f"teaching/courses/{slug}-2027.html"
+    source = (ROOT / url).read_text(encoding="utf-8")
+    sessions = re.findall(r'<details class="session"[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>', source, re.S)
+    if not sessions:
+        raise ValueError(f"No sessions in {url}")
+    rows = []
+    for title, body in sessions:
+        resources = re.search(r'<ul class="materials">(.*?)</ul>', body, re.S)[1]
+        links = re.findall(r'<a .*?</a>', resources, re.S)
+        links = [a.replace('href="../', 'href="teaching/') for a in links]
+        rows.append('<li>' + title + (' · ' + ' · '.join(links) if links else '') + '</li>')
+    note = re.search(r'<h2>[^<]+</h2>\s*(<p>.*?</p>)\s*<ol class="sessions">', source, re.S)[1]
+    return "\n".join([note, '<ul>', *rows, '</ul>',
+                      f'<p><a href="{url}">View slides and recording availability →</a></p>'])
+
+
 def course_jump(courses):
     links = [f'<a href="#{c["section"]}">{e(c["short"])}</a>' for c in courses]
+    links.insert(3, '<a href="#reading-guides">Reading guides</a>')
     links.append('<a href="#study-pathways">Study pathways</a>')
     return "\n".join(links)
 
@@ -370,6 +389,8 @@ def main():
         "indic-minds.html": [("indic-minds-status", indic_minds_status(im)), ("indic-minds-episodes", indic_minds_episodes(im))],
         "teaching-learning.html": [("course-jump", course_jump(courses))] + [(f"course-status-{c['id']}", course_status(c)) for c in courses],
     }
+    for slug in ("uvic", "uri-olli", "tufts-olli"):
+        targets["teaching-learning.html"].append((f"materials-{slug}", course_materials(slug)))
     for ep in eps:
         targets[ep["page"]] = [("episode-facts", episode_facts(ep, eps, corrections)), ("episode-nav", episode_nav(ep, eps))]
     stale = []
