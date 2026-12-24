@@ -31,6 +31,7 @@ MENU = [
     ("teaching", "Teaching & Learning", [
         ("Courses and teaching", "teaching-learning.html"),
         ("Study pathways", "teaching-learning.html#study-pathways"),
+        ("Seminars", "seminars/"),
         ("Bhagavad Gītā Ślokas app", "bhagavad-gita-slokas/"),
     ]),
     ("public", "Public Scholarship", [
