@@ -57,6 +57,8 @@ def kind(url):
         return "Index and Sanskrit study"
     if url.startswith(("indic-minds", "indic-wisdom")):
         return "Series and essays"
+    if url.startswith("seminars/"):
+        return "Seminars"
     if url.startswith("teaching"):
         return "Teaching"
     return "About the project"

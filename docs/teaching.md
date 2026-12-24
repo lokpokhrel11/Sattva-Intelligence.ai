@@ -9,3 +9,9 @@
 ## One-time setup
 
 When the publication is ready, replace the signup notice in the hub’s newsletter section with the Substack iframe at `https://HANDLE.substack.com/embed` and a plain publication link. Site footers already point to this section. Use the approved Oxford recording ID in a titled iframe at `https://www.youtube-nocookie.com/embed/ID` on the talk page.
+
+## Independent seminars
+
+Keep the seminar waitlist separate from course communication. Once the address and form are approved, update the waitlist section in `seminars/index.html` with a link to a form collecting only name and email. Confirm dates, Pacific time, CAD fees, reduced rates and the recommended edition before opening registration. Add the approved payment link to the detail page only at launch. Send Zoom access privately after payment.
+
+For a new offering, copy `seminars/gita-chapter-two.html` and revise the title, dates, sessions, materials and registration. Keep the independence disclaimer. Add the page to the sitemap and the Upcoming grid. Move completed offerings into a Past seminars list at the bottom of the hub and remove active registration links.
