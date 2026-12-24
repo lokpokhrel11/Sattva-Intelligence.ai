@@ -69,7 +69,7 @@ def build():
     for absolute in urls:
         parsed = urlparse(html.unescape(absolute))
         filename = unquote(parsed.path.split("/Sattva-Intelligence.ai/", 1)[-1]) or "index.html"
-        if not filename.endswith(".html") or filename == "search.html" or filename.startswith(".") or ".." in filename or filename.count("/") > 1:
+        if not filename.endswith(".html") or filename == "search.html" or filename.startswith(".") or ".." in filename or filename.count("/") > (2 if filename.startswith("teaching/") else 1):
             continue
         file = ROOT / filename
         if not file.is_file():
@@ -79,7 +79,7 @@ def build():
         if not parser.main_found:
             raise SystemExit(f"No main element: {filename}")
         title = " ".join("".join(parser.title).split())
-        title = re.sub(r"\s*[—|]\s*Sattva Intelligence.*$", "", title)
+        title = re.sub(r"\s*[—·|]\s*Sattva Intelligence.*$", "", title)
         body = " ".join(" ".join(parser.parts).split())
         docs.append({"url": filename, "title": title, "type": kind(filename), "text": body})
     output = ROOT / "search-index.json"

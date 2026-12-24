@@ -25,7 +25,7 @@ class Links(HTMLParser):
                 self.refs.append((tag, attr, a[attr]))
 
 def audit():
-    pages = sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("verses/*.html"))
+    pages = sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("verses/*.html")) + sorted(ROOT.glob("teaching/**/*.html"))
     parsed = {}
     for page in pages:
         p = Links()
