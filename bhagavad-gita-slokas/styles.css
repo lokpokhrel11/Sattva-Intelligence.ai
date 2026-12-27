@@ -216,6 +216,8 @@ button { cursor: pointer; }
 .pace-speed { margin-top: 14px; }
 .pace-options { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
 .pace-options label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+#music-status { margin-top: 6px; font-size: .88rem; color: var(--muted); }
+#music-status:empty { display: none; }
 .pace-options input { width: 20px; height: 20px; accent-color: var(--action); }
 .recorder-card { padding: 18px; margin-bottom: 20px; border-radius: 12px; background: var(--surface); }
 .recorder-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }

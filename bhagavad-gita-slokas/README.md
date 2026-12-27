@@ -19,7 +19,7 @@ Serve this directory over HTTPS at the [Bhagavad Gītā Ślokas page](https://lo
 New कण्ठस्थ tab: chapter-filtered sequential sessions, new-verse limits, due reviews, five recall modes, typed comparison, self-rated spaced repetition and JSON progress backup/restore. Review intervals are heuristic, not a validated assessment of mastery. Review records and flashcard progress use separate local-storage keys. Serve via HTTPS or localhost for PWA functionality. No server or account is required for progress storage.
 
 ## V3 chanting studio
-Original synthesized tanpura-style drone (Pa–Sa–Sa–Sa), selectable tonic and volume. Start the drone separately; optionally mix it digitally into microphone recordings. Use headphones to avoid acoustic bleed. Playback and download use the browser's actual recording MIME type. No microphone audio is uploaded by this module. Download before leaving the page; recordings are not automatically archived. Requires HTTPS or localhost, Web Audio and MediaRecorder. Test on target phones before release. The drone is synthetic, not an authentic recorded tanpura.
+Original synthesized tanpura-style drone (Pa–Sa–Sa–Sa), selectable tonic and, except on iPhones, volume. Start the drone separately; optionally mix it digitally into microphone recordings. Use headphones to avoid acoustic bleed. Playback and download use the browser's actual recording MIME type. No microphone audio is uploaded by this module. Download before leaving the page; recordings are not automatically archived. Requires HTTPS or localhost, Web Audio and MediaRecorder. Test on target phones before release. The drone is synthetic, not an authentic recorded tanpura.
 
 ## V3.1 philosophical selection
 
@@ -46,7 +46,7 @@ The chanting list and lecture (प्रवचन) mode can each be limited to o
 
 ## Guided recitation
 
-`pacer.js` lights each syllable in turn in the स्वर पाठ tab. A laghu syllable lasts one mātrā and a guru two, with rests after each pāda and each half. The mātrā is 380, 280 or 200 ms. These speeds are practical starting points, not tempos fixed by the tradition. The optional music is synthesized on the device: the drone, with a soft flute line on the notes of Bhūpālī.
+`pacer.js` lights each syllable in turn in the स्वर पाठ tab. A laghu syllable lasts one mātrā and a guru two, with rests after each pāda and each half. The mātrā is 380, 280 or 200 ms. These speeds are practical starting points, not tempos fixed by the tradition. The optional music is two original synthesized files in `audio/`: a tanpura, and the tanpura with a slow flute line on the notes of Bhūpālī. They play through an ordinary audio element, because iPhones mute or drop Web Audio in home-screen apps. The service worker answers byte-range requests, which Safari needs for sound.
 
 ## Pāda-by-pāda reading
 

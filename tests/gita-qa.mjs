@@ -108,6 +108,13 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('#pace-verse .said').length >= 6);
   assert.equal(await page.locator('#pace-verse .now').count(), 1);
   assert.match(await text('#drone-toggle'), /रोक्नुहोस्/);
+  if (!useWebKit) {
+    await page.waitForFunction(() => {
+      const music = document.getElementById('music-player');
+      return !music.paused && music.currentTime > 0.5;
+    });
+    assert.match(await text('#music-status'), /बज्दैछ/);
+  }
   await click('#pace-play');
   assert.match(await text('#drone-toggle'), /सुरु/);
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('gita-pacer-v1')).speed), 'fast');
@@ -210,6 +217,13 @@ ${errors.join('\n')}`, { cause: error });
   }
   if (!useWebKit) await context.setOffline(true);
   assert((await page.goto(app.href)).ok());
+  const part = await page.evaluate(async () => {
+    const response = await fetch('./audio/tanpura.mp3', { headers: { Range: 'bytes=0-1' } });
+    return [response.status, response.headers.get('Content-Range'), (await response.arrayBuffer()).byteLength];
+  });
+  assert.equal(part[0], 206);
+  assert.match(part[1], /^bytes 0-1\/\d+$/);
+  assert.equal(part[2], 2);
   assert.match(await text('#progress-count'), /१ \/ १०८/);
   await tab('memory');
   assert.match(await text('#mem-stats'), /१\/१०८/);
