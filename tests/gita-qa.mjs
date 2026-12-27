@@ -58,6 +58,14 @@ try {
     }
   }
   assert.equal(await page.locator('#chant-list .pada-line').count(), 432);
+  const syllableCounts = await page.evaluate(() => window.GITA_DATA.shlokas.map(verse => window.GitaPada.lines(verse).map(line => {
+    const parts = window.GitaPada.syllables(line.text);
+    return [parts.length, parts.map(part => part.before + part.text).join('') === line.text];
+  })));
+  for (const [index, verse] of corpus.entries()) {
+    const expected = ['2.7', '2.20', '2.22', '2.70', '11.32', '15.15'].includes(`${verse.chapter}.${verse.verse}`) ? 11 : 8;
+    assert.deepEqual(syllableCounts[index], Array.from({length: 4}, () => [expected, true]), verse.ref);
+  }
   const click = selector => page.locator(selector).click();
   const tab = name => click(`[data-tab="${name}"]`);
   const text = selector => page.locator(selector).textContent();
@@ -94,6 +102,15 @@ try {
   await tab('chant');
   await page.locator('#chant-theme-select').selectOption('1');
   assert.equal(await page.locator('#chant-list .chant-item').count(), corpus.filter(verse => verse.theme === 1).length);
+
+  await click('[data-speed="fast"]');
+  await click('#pace-play');
+  await page.waitForFunction(() => document.querySelectorAll('#pace-verse .said').length >= 6);
+  assert.equal(await page.locator('#pace-verse .now').count(), 1);
+  assert.match(await text('#drone-toggle'), /रोक्नुहोस्/);
+  await click('#pace-play');
+  assert.match(await text('#drone-toggle'), /सुरु/);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('gita-pacer-v1')).speed), 'fast');
 
   await tab('memory');
   const first = [...corpus].sort((a,b) => a.chapter-b.chapter || a.verse-b.verse)[0];
@@ -188,7 +205,7 @@ ${errors.join('\n')}`, { cause: error });
     if (!name) return [];
     return (await (await caches.open(name)).keys()).map(request => request.url);
   });
-  for (const path of ['', 'app.js', 'memory.js', 'studio.js', 'shlokas-data.js', 'styles.css']) {
+  for (const path of ['', 'app.js', 'pacer.js', 'memory.js', 'studio.js', 'shlokas-data.js', 'styles.css']) {
     assert(cached.includes(new URL(path, app).href), `missing cached asset: ${path}`);
   }
   if (!useWebKit) await context.setOffline(true);

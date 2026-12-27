@@ -162,17 +162,20 @@
   function renderChanting() {
     const container = document.getElementById('chant-list');
     container.innerHTML = '';
-    versesForTheme(document.getElementById('chant-theme-select').value).forEach((s) => {
+    const verses = versesForTheme(document.getElementById('chant-theme-select').value);
+    window.GitaPacer.setList(verses);
+    verses.forEach((s) => {
       const card = document.createElement('div');
       card.className = 'chant-item';
       card.innerHTML = `
         <div class="chant-item-head">
           <strong>गीता ${s.ref}</strong>
-          <span>दिन ${nep(s.day)}</span>
+          <button class="copy-mini-btn" type="button" aria-label="गीता ${s.ref} लयमा पाठ गर्नुहोस्">लयमा पाठ</button>
         </div>
         <div class="chant-text"></div>
       `;
       window.GitaPada.render(card.querySelector('.chant-text'), s);
+      card.querySelector('button').addEventListener('click', () => window.GitaPacer.open(s.id));
       container.appendChild(card);
     });
   }

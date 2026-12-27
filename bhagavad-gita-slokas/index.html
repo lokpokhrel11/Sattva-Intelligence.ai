@@ -120,9 +120,32 @@
 
     <!-- TAB 2: CHANTING CADENCE & VOICE RECORDER -->
     <section id="view-chant" class="view-panel">
+      <div class="filter-row"><select id="chant-theme-select" class="select-control" aria-label="पाठका लागि विषय छान्नुहोस्"><option value="all">सबै १०८ श्लोक</option></select></div>
+      <div id="pacer">
+        <div class="card-meta"><span id="pace-ref" class="badge-ref"></span><span id="pace-count" class="badge-theme"></span></div>
+        <div class="pace-leaf">
+          <p id="pace-info"></p>
+          <div id="pace-verse" class="sanskrit-verse" lang="sa"></div>
+        </div>
+        <div class="card-footer-actions">
+          <button id="pace-prev" class="nav-btn" type="button" aria-label="अघिल्लो श्लोक"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button id="pace-play" class="present-launch-btn" type="button">पाठ सुरु गर्नुहोस्</button>
+          <button id="pace-next" class="nav-btn" type="button" aria-label="अर्को श्लोक"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="mode-toggle pace-speed" role="group" aria-label="पाठको गति">
+          <button type="button" data-speed="slow">बिस्तारै</button>
+          <button type="button" data-speed="medium">मध्यम</button>
+          <button type="button" data-speed="fast">छिटो</button>
+        </div>
+        <div class="pace-options">
+          <label><input id="pace-music" type="checkbox" checked> पाठसँगै मन्द संगीत</label>
+          <select id="pace-repeat" class="select-control" aria-label="कति पटक दोहोर्‍याउने"><option value="1">१ पटक, अनि अर्को</option><option value="3">३ पटक, अनि अर्को</option><option value="11">११ पटक, अनि अर्को</option><option value="loop">यही श्लोक दोहोर्‍याउने</option></select>
+        </div>
+        <p id="pace-meaning" class="meaning-box"></p>
+      </div>
       <div class="recorder-card">
         <div class="recorder-header">
-          <div class="recorder-title">स्वर अभ्यास</div>
+          <div class="recorder-title">संगीत र रेकर्डिङ</div>
           <div class="font-controls">
             <button id="font-dec" type="button" aria-label="अक्षर सानो बनाउनुहोस्">A-</button>
             <button id="font-reset" type="button" aria-label="सामान्य अक्षर">A</button>
@@ -134,17 +157,17 @@
           <span id="rec-status" class="rec-status">प्रत्येक पादपछि छोटो विराम लिनुहोस्।</span>
         </div>
         <div class="studio-controls">
-          <button id="drone-toggle" type="button">तानपुरा सुरु गर्नुहोस्</button>
+          <button id="drone-toggle" type="button">संगीत सुरु गर्नुहोस्</button>
+          <label>संगीत <select id="music-style"><option value="flute">तानपुरा र बाँसुरी</option><option value="tanpura">तानपुरा मात्र</option></select></label>
           <label>स्वर (Sa) <select id="drone-key"><option value="130.81">C</option><option value="146.83">D</option><option value="164.81">E</option><option value="174.61">F</option><option value="196">G</option><option value="110">A</option><option value="123.47">B</option></select></label>
-          <label>तानपुरा ध्वनि <input id="drone-volume" type="range" min="0" max="100" value="20"></label>
-          <label><input id="mix-drone" type="checkbox"> रेकर्डिङमा तानपुरा मिसाउनुहोस्</label>
+          <label>संगीतको ध्वनि <input id="drone-volume" type="range" min="0" max="100" value="40"></label>
+          <label><input id="mix-drone" type="checkbox"> रेकर्डिङमा संगीत मिसाउनुहोस्</label>
           <p>हेडफोन प्रयोग गर्दा स्वर स्पष्ट हुन्छ। रेकर्डिङ उपकरणमै रहन्छ।</p>
           <a id="save-chant" hidden download>रेकर्डिङ सुरक्षित गर्नुहोस्</a>
         </div>
         <audio id="audio-player" class="audio-playback" controls style="display:none;"></audio>
       </div>
 
-      <div class="filter-row"><select id="chant-theme-select" class="select-control" aria-label="पाठका लागि विषय छान्नुहोस्"><option value="all">सबै १०८ श्लोक</option></select></div>
       <div id="chant-list"></div>
     </section>
 
@@ -199,6 +222,7 @@
   <script src="./shlokas-data.js"></script>
   <script src="./pada.js"></script>
   <script src="./studio.js"></script>
+  <script src="./pacer.js"></script>
   <script src="./app.js"></script>
 <script src="./memory.js"></script>
 </body>

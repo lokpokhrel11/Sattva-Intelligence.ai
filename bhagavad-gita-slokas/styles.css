@@ -156,7 +156,7 @@ button { cursor: pointer; }
 .present-launch-btn, #mem-start, #mem-reveal { background: var(--action) !important; border-color: var(--action) !important; color: var(--on-action) !important; }
 
 /* The leaf: the one verse in focus */
-.trigger-box, #card-sanskrit, #mem-prompt {
+.trigger-box, .pace-leaf, #card-sanskrit, #mem-prompt {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -170,7 +170,7 @@ button { cursor: pointer; }
   text-align: center;
 }
 /* Ruled margins of a manuscript page */
-.trigger-box::before, #card-sanskrit::before, #mem-prompt::before, .presentation-overlay::before {
+.trigger-box::before, .pace-leaf::before, #card-sanskrit::before, #mem-prompt::before, .presentation-overlay::before {
   content: '';
   position: absolute;
   inset: 0 13px;
@@ -207,6 +207,16 @@ button { cursor: pointer; }
 .swipe-hint { margin-top: 14px; text-align: center; font-size: .85rem; color: var(--muted); }
 
 /* Recitation */
+#pacer { margin-bottom: 32px; scroll-margin-top: 84px; }
+#pace-info { color: var(--leaf-text); font-size: .85rem; margin-bottom: 10px; }
+#pace-verse.running { color: #97A3CE; }
+#pace-verse .said { color: var(--gold); }
+#pace-verse .now { color: #FFFFFF; text-shadow: 0 0 14px rgb(240 205 124 / .75); }
+#pace-play { flex: 1; }
+.pace-speed { margin-top: 14px; }
+.pace-options { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
+.pace-options label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.pace-options input { width: 20px; height: 20px; accent-color: var(--action); }
 .recorder-card { padding: 18px; margin-bottom: 20px; border-radius: 12px; background: var(--surface); }
 .recorder-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
 .recorder-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; }
@@ -317,11 +327,11 @@ button { cursor: pointer; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 350px) {
-  .trigger-box, #card-sanskrit, #mem-prompt { padding-inline: 20px; }
+  .trigger-box, .pace-leaf, #card-sanskrit, #mem-prompt { padding-inline: 20px; }
 }
 @media (min-width: 700px) {
-  .trigger-box, #card-sanskrit, #mem-prompt { min-height: 360px; }
-  #card-sanskrit, #mem-prompt { font-size: calc(1.7rem * var(--verse-scale)); }
+  .trigger-box, .pace-leaf, #card-sanskrit, #mem-prompt { min-height: 360px; }
+  #card-sanskrit, #pace-verse, #mem-prompt { font-size: calc(1.7rem * var(--verse-scale)); }
   .search-input { flex: 1 1 240px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

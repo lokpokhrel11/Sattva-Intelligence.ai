@@ -44,6 +44,10 @@ All verses were compared with the pinned verse dataset above, ignoring punctuati
 
 The chanting list and lecture (प्रवचन) mode can each be limited to one theme, shown in the order of the text.
 
+## Guided recitation
+
+`pacer.js` lights each syllable in turn in the स्वर पाठ tab. A laghu syllable lasts one mātrā and a guru two, with rests after each pāda and each half. The mātrā is 380, 280 or 200 ms. These speeds are practical starting points, not tempos fixed by the tradition. The optional music is synthesized on the device: the drone, with a soft flute line on the notes of Bhūpālī.
+
 ## Pāda-by-pāda reading
 
 Practice, chanting, reference, presentation, and revealed recall each display four metrical quarters. A small gap separates the two halves. The 102 anuṣṭubh verses have eight syllables per pāda. Verses 2.7, 2.20, 2.22, 2.70, 11.32 and 15.15 have eleven and are labeled as belonging to the triṣṭubh family. Some break points display sandhi resolved across a pāda boundary for recitation. The running Sanskrit remains the basis for copying and typed recall.
