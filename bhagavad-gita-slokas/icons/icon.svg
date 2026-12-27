@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect x="24" y="24" width="464" height="464" rx="110" fill="#B84A27" stroke="#D8C39E" stroke-width="12"/>
-  <circle cx="256" cy="256" r="176" fill="none" stroke="#F5E2B8" stroke-width="6" opacity="0.85"/>
-  <circle cx="256" cy="256" r="148" fill="none" stroke="#F5E2B8" stroke-width="3" opacity="0.55"/>
-  <text x="256" y="295" font-family="serif" font-size="190" fill="#FFFDF9" text-anchor="middle" font-weight="bold">ॐ</text>
+  <rect width="512" height="512" fill="#14214B"/>
+  <path d="M84 0v512M428 0v512" stroke="#55608A" stroke-width="5"/>
+  <text x="256" y="340" font-family="'Noto Serif Devanagari', serif" font-size="250" fill="#F0CD7C" text-anchor="middle" font-weight="600">ॐ</text>
 </svg>

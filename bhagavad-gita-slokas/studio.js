@@ -23,7 +23,7 @@
   $('drone-toggle').addEventListener('click',async()=>{if(timer){stopDrone();return;}try{await audio();if(timer)return;sequence=0;pluck();timer=setInterval(pluck,1500);$('drone-toggle').textContent='तानपुरा रोक्नुहोस्';}catch(e){status('तानपुरा उपलब्ध छैन: '+e.message);}});
   $('drone-volume').addEventListener('input',volume);
   function cleanup(){if(source){source.disconnect();source=null;}if(destination){try{mix.disconnect(destination);}catch{} destination.stream.getTracks().forEach(t=>t.stop());destination=null;}if(mic){mic.getTracks().forEach(t=>t.stop());mic=null;}}
-  function reset(){recording=false;pending=false;$('btn-record').disabled=false;$('btn-record').classList.remove('recording');$('btn-record').textContent='● स्वर रेकर्ड गर्नुहोस्';$('mix-drone').disabled=false;}
+  function reset(){recording=false;pending=false;$('btn-record').disabled=false;$('btn-record').classList.remove('recording');$('btn-record').textContent='स्वर रेकर्ड गर्नुहोस्';$('mix-drone').disabled=false;}
   async function toggleRecording(){
     if(pending)return;
     if(recording){pending=true;$('btn-record').disabled=true;recorder.stop();return;}

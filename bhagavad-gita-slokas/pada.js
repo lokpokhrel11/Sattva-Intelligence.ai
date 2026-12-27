@@ -13,7 +13,7 @@
     const meter = document.createElement('span');
     meter.className = 'pada-meter';
     meter.lang = 'ne';
-    meter.textContent = longer ? 'त्रिष्टुभ्-वर्ग · ११ अक्षर प्रति पाद' : 'अनुष्टुप् · ८ अक्षर प्रति पाद';
+    meter.textContent = longer ? 'त्रिष्टुभ्-वर्ग, ११ अक्षर प्रति पाद' : 'अनुष्टुप्, ८ अक्षर प्रति पाद';
     const rows = lines(verse).map(({text, pause}, index) => {
       const row = document.createElement('span');
       row.className = 'pada-line';

@@ -66,7 +66,7 @@ try {
   assert.deepEqual(await page.locator('#card-sanskrit .pada-line').allTextContents(), readings[0].map(line => line.text + line.pause));
   assert.equal(await text('#card-meaning'), corpus[0].meaning);
   await click('#btn-mastered');
-  assert.match(await text('#progress-count'), /1 \/ 108/);
+  assert.match(await text('#progress-count'), /१ \/ १०८/);
   await click('#btn-next');
   await click('#btn-prev');
   assert.match(await text('#btn-mastered'), /✓/);
@@ -89,7 +89,7 @@ try {
   await page.locator('#ref-search').fill('');
   await page.locator('#ref-theme-select').selectOption('10');
   await click('#btn-open-pres');
-  assert.match(await text('#pres-counter'), /^1 \/ 4 .*१\.१/);
+  assert.match(await text('#pres-counter'), /गीता १\.१ \(१\/४\)/);
   await click('#btn-close-pres');
   await tab('chant');
   await page.locator('#chant-theme-select').selectOption('1');
@@ -100,7 +100,7 @@ try {
   const memoryKey = `${first.chapter}.${first.verse}`;
   await page.locator('#mem-chapter').selectOption(String(first.chapter));
   await click('#mem-start');
-  assert.match(await text('#mem-ref'), new RegExp('^' + memoryKey.replace('.', '\\.')));
+  assert.match(await text('#mem-ref'), new RegExp(`गीता ${first.ref} `));
   for (const [mode, validate] of [
     ['read', value => value.includes('अनुष्टुप्')],
     ['first', value => value.endsWith(' …') && value.length < first.sanskrit.length],
@@ -113,6 +113,7 @@ try {
   }
   await click('#mem-hint');
   assert.match(await text('#mem-prompt'), / …$/);
+  await page.locator('#mem-exercise details summary').click();
   await page.locator('#mem-answer').fill(first.sanskrit);
   await click('#mem-check');
   assert.equal(await text('#mem-feedback'), 'पाठ मिल्यो।');
@@ -122,6 +123,7 @@ try {
   const record = await page.evaluate(key => JSON.parse(localStorage.getItem('gita-memory-v2'))[key], memoryKey);
   assert.equal(record.attempts, 1);
   assert(record.due > Date.now());
+  await page.locator('.memory-panel > details summary').click();
   const backupEvent = page.waitForEvent('download');
   await click('#mem-export');
   const backup = await backupEvent;
@@ -134,7 +136,7 @@ try {
   await page.locator('#mem-session').selectOption('due');
   await page.waitForFunction(key => JSON.parse(localStorage.getItem('gita-memory-v2'))[key].due < Date.now(), memoryKey);
   await click('#mem-start');
-  assert.match(await text('#mem-ref'), /1\/1/);
+  assert.match(await text('#mem-ref'), /१\/१\)/);
 
   if (checkAudio) {
     await tab('chant');
@@ -191,9 +193,9 @@ ${errors.join('\n')}`, { cause: error });
   }
   if (!useWebKit) await context.setOffline(true);
   assert((await page.goto(app.href)).ok());
-  assert.match(await text('#progress-count'), /1 \/ 108/);
+  assert.match(await text('#progress-count'), /१ \/ १०८/);
   await tab('memory');
-  assert.match(await text('#mem-stats'), /1\/108/);
+  assert.match(await text('#mem-stats'), /१\/१०८/);
   for (const width of [320, 360, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}px`);

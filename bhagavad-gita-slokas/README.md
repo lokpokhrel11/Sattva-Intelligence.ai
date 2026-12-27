@@ -4,7 +4,7 @@ An offline-capable, mobile-first Progressive Web App containing **108 selected B
 
 ## Included Files
 - `index.html` — Main PWA shell and semantic layout
-- `styles.css` — Warm manuscript-inspired responsive styling
+- `styles.css` — Responsive styling after nīlapatra manuscripts (gold on indigo), with light and dark themes
 - `app.js` — Interactive flashcard, swipe, voice memo, tracker, and presentation logic
 - `shlokas-data.js` — Complete structured dataset of all 108 ślokas, 10 themes, 51-day schedule, and 9 transition bridges
 - `manifest.json` — Web App Manifest configured with app name **Bhagavad Gītā Ślokas** (`standalone` display)
