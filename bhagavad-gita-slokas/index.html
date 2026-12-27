@@ -141,6 +141,8 @@
           <label><input id="pace-music" type="checkbox" checked> पाठसँगै मन्द संगीत</label>
           <select id="pace-repeat" class="select-control" aria-label="कति पटक दोहोर्‍याउने"><option value="1">१ पटक, अनि अर्को</option><option value="3">३ पटक, अनि अर्को</option><option value="11">११ पटक, अनि अर्को</option><option value="loop">यही श्लोक दोहोर्‍याउने</option></select>
         </div>
+        <p id="music-status" role="status"></p>
+        <audio id="music-player" loop preload="auto" playsinline></audio>
         <p id="pace-meaning" class="meaning-box"></p>
       </div>
       <div class="recorder-card">
@@ -160,9 +162,10 @@
           <button id="drone-toggle" type="button">संगीत सुरु गर्नुहोस्</button>
           <label>संगीत <select id="music-style"><option value="flute">तानपुरा र बाँसुरी</option><option value="tanpura">तानपुरा मात्र</option></select></label>
           <label>स्वर (Sa) <select id="drone-key"><option value="130.81">C</option><option value="146.83">D</option><option value="164.81">E</option><option value="174.61">F</option><option value="196">G</option><option value="110">A</option><option value="123.47">B</option></select></label>
-          <label>संगीतको ध्वनि <input id="drone-volume" type="range" min="0" max="100" value="40"></label>
+          <label id="volume-row">संगीतको ध्वनि <input id="drone-volume" type="range" min="0" max="100" value="70"></label>
           <label><input id="mix-drone" type="checkbox"> रेकर्डिङमा संगीत मिसाउनुहोस्</label>
           <p>हेडफोन प्रयोग गर्दा स्वर स्पष्ट हुन्छ। रेकर्डिङ उपकरणमै रहन्छ।</p>
+          <p>एप संस्करण ४.४</p>
           <a id="save-chant" hidden download>रेकर्डिङ सुरक्षित गर्नुहोस्</a>
         </div>
         <audio id="audio-player" class="audio-playback" controls style="display:none;"></audio>

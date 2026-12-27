@@ -427,6 +427,12 @@
 
   // Register Service Worker
   if ('serviceWorker' in navigator) {
+    // Show a new version straight away when it arrives just after opening.
+    if (navigator.serviceWorker.controller) {
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (performance.now() < 15000 && !window.chantStudio.musicOn()) location.reload();
+      }, { once: true });
+    }
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(error => console.warn('Offline setup failed', error));
     });

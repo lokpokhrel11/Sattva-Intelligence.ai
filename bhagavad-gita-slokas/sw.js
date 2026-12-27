@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bhagavad-gita-slokas-v4.3-sattva-1';
+const CACHE_NAME = 'bhagavad-gita-slokas-v4.4-sattva-1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const ASSETS_TO_CACHE = [
   './pada.js',
   './pacer.js',
   './studio.js',
+  './audio/tanpura-flute.mp3',
+  './audio/tanpura.mp3',
   './shlokas-data.js',
   './manifest.json',
   './icons/icon-192.png',
@@ -43,6 +45,23 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(event.request);
+    const range = /^bytes=(\d+)-(\d*)$/.exec(event.request.headers.get('range') || '');
+    if (cached && range) {
+      // Safari plays sound only from a server that answers with the part it asked for.
+      const data = await cached.arrayBuffer();
+      const first = Number(range[1]);
+      const last = range[2] ? Math.min(Number(range[2]), data.byteLength - 1) : data.byteLength - 1;
+      if (first > last) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${data.byteLength}` } });
+      return new Response(data.slice(first, last + 1), {
+        status: 206,
+        headers: {
+          'Content-Type': cached.headers.get('Content-Type') || 'audio/mpeg',
+          'Content-Range': `bytes ${first}-${last}/${data.byteLength}`,
+          'Content-Length': String(last - first + 1),
+          'Accept-Ranges': 'bytes'
+        }
+      });
+    }
     if (cached) return cached;
     try {
       return await fetch(event.request);
