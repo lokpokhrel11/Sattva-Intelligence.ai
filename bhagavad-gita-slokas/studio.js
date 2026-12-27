@@ -4,20 +4,41 @@
   let ctx, monitor, mix, droneBus, timer, recorder, mic, source, destination, url, pending=false, recording=false, sequence=0, pageSession=0, musicRequest=0;
   const voices = new Set();
   const status = msg => $('rec-status').textContent=msg;
+  // iPhones mute Web Audio in silent mode unless the page asks for a playback session.
+  // Older iOS versions have no such setting; there a silent looping media element does it.
+  let silent=null;
+  function audioMode(type){
+    try{ if(navigator.audioSession){navigator.audioSession.type=type;return true;} }catch{}
+    return false;
+  }
+  function unmute(){
+    if(recording||pending) return;
+    if(audioMode('playback')||!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)||!navigator.maxTouchPoints) return;
+    if(!silent){
+      const rate=8000, bytes=new DataView(new ArrayBuffer(44+rate));
+      const put=(at,text)=>[...text].forEach((c,i)=>bytes.setUint8(at+i,c.charCodeAt(0)));
+      put(0,'RIFF');bytes.setUint32(4,36+rate,true);put(8,'WAVEfmt ');bytes.setUint32(16,16,true);bytes.setUint16(20,1,true);bytes.setUint16(22,1,true);
+      bytes.setUint32(24,rate,true);bytes.setUint32(28,rate,true);bytes.setUint16(32,1,true);bytes.setUint16(34,8,true);put(36,'data');bytes.setUint32(40,rate,true);
+      for(let i=44;i<44+rate;i++)bytes.setUint8(i,128);
+      silent=new Audio(URL.createObjectURL(new Blob([bytes],{type:'audio/wav'})));silent.loop=true;silent.setAttribute('playsinline','');
+    }
+    silent.play().catch(()=>{});
+  }
   async function audio() {
     if (!ctx) {
       const AC=window.AudioContext||window.webkitAudioContext;
       if (!AC) throw Error('Web Audio unavailable');
       ctx=new AC(); droneBus=ctx.createGain(); monitor=ctx.createGain(); mix=ctx.createGain();
-      droneBus.connect(monitor); monitor.connect(ctx.destination); droneBus.connect(mix); volume();
+      const limiter=ctx.createDynamicsCompressor(); limiter.threshold.value=-10; limiter.ratio.value=12;
+      droneBus.connect(limiter); limiter.connect(monitor); monitor.connect(ctx.destination); limiter.connect(mix); volume();
     }
-    if(ctx.state==='suspended') await ctx.resume();
+    if(ctx.state!=='running') await ctx.resume();
   }
-  function volume(){ if(droneBus) droneBus.gain.setTargetAtTime(Number($('drone-volume').value)/100*0.64,ctx.currentTime,0.05); }
+  function volume(){ if(droneBus) droneBus.gain.setTargetAtTime(Number($('drone-volume').value)/100*1.3,ctx.currentTime,0.05); }
   function pluck(){
     const now=ctx.currentTime, sa=Number($('drone-key').value), f=sa*[1.5,2,2,1][sequence++%4];
     const envelope=ctx.createGain(); envelope.gain.setValueAtTime(0.0001,now); envelope.gain.exponentialRampToValueAtTime(0.34,now+0.045); envelope.gain.exponentialRampToValueAtTime(0.0001,now+4.5); envelope.connect(droneBus);
-    const group=[]; [1,2,3,4,5,6].forEach((h,i)=>{const o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=f*h; o.detune.value=i%2?1.5:-1.5; g.gain.value=[1,.35,.22,.12,.07,.04][i]; o.connect(g);g.connect(envelope);o.start(now);o.stop(now+4.6);group.push(o);voices.add(o);o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect();if(group.every(x=>!voices.has(x)))envelope.disconnect();};});
+    const group=[]; [1,2,3,4,5,6].forEach((h,i)=>{const o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=f*h; o.detune.value=i%2?1.5:-1.5; g.gain.value=[1,.6,.5,.4,.28,.2][i]; o.connect(g);g.connect(envelope);o.start(now);o.stop(now+4.6);group.push(o);voices.add(o);o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect();if(group.every(x=>!voices.has(x)))envelope.disconnect();};});
   }
   // A slow, soft flute line on the five notes of Bhūpālī (Sa Re Ga Pa Dha) over the drone.
   let flute=null, note=2;
@@ -37,13 +58,13 @@
     flute=setTimeout(playFlute,(length+rest)*1000);
   }
   function setFlute(){clearTimeout(flute);flute=null;if(timer&&$('music-style').value==='flute')flute=setTimeout(playFlute,1800);}
-  async function startMusic(){if(timer)return;const session=++musicRequest;try{await audio();if(timer||session!==musicRequest)return;sequence=0;pluck();timer=setInterval(pluck,1500);setFlute();$('drone-toggle').textContent='संगीत रोक्नुहोस्';}catch(e){status('संगीत उपलब्ध छैन: '+e.message);}}
+  async function startMusic(){if(timer)return;const request=++musicRequest;try{unmute();await audio();if(timer||request!==musicRequest)return;sequence=0;pluck();timer=setInterval(pluck,1500);setFlute();$('drone-toggle').textContent='संगीत रोक्नुहोस्';}catch(e){status('संगीत उपलब्ध छैन: '+e.message);}}
   $('music-style').addEventListener('change',setFlute);
-  function stopDrone(){musicRequest++;clearInterval(timer);timer=null;clearTimeout(flute);flute=null;for(const o of voices){try{o.stop();}catch{}} $('drone-toggle').textContent='संगीत सुरु गर्नुहोस्';}
+  function stopDrone(){musicRequest++;silent?.pause();clearInterval(timer);timer=null;clearTimeout(flute);flute=null;for(const o of voices){try{o.stop();}catch{}} $('drone-toggle').textContent='संगीत सुरु गर्नुहोस्';}
   $('drone-toggle').addEventListener('click',()=>{if(timer)stopDrone();else startMusic();});
   $('drone-volume').addEventListener('input',volume);
   function cleanup(){if(source){source.disconnect();source=null;}if(destination){try{mix.disconnect(destination);}catch{} destination.stream.getTracks().forEach(t=>t.stop());destination=null;}if(mic){mic.getTracks().forEach(t=>t.stop());mic=null;}}
-  function reset(){recording=false;pending=false;$('btn-record').disabled=false;$('btn-record').classList.remove('recording');$('btn-record').textContent='स्वर रेकर्ड गर्नुहोस्';$('mix-drone').disabled=false;}
+  function reset(){recording=false;pending=false;if(timer)unmute();else audioMode('auto');$('btn-record').disabled=false;$('btn-record').classList.remove('recording');$('btn-record').textContent='स्वर रेकर्ड गर्नुहोस्';$('mix-drone').disabled=false;}
   async function toggleRecording(){
     if(pending)return;
     if(recording){pending=true;$('btn-record').disabled=true;recorder.stop();return;}
@@ -51,6 +72,7 @@
     const session=pageSession;
     try{
       if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Microphone recording requires a supported HTTPS browser');
+      silent?.pause();audioMode('play-and-record');
       const include=$('mix-drone').checked; if(include)await audio();
       const microphone=await navigator.mediaDevices.getUserMedia({audio:true});
       if(session!==pageSession){microphone.getTracks().forEach(track=>track.stop());return;}
