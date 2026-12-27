@@ -31,15 +31,15 @@ try {
   assert((await page.goto(app.href)).ok());
   assert.equal(await page.evaluate(() => isSecureContext), true);
   const corpus = await page.evaluate(() => window.GITA_DATA.shlokas);
-  assert.equal(corpus.length, 50);
-  assert.equal(new Set(corpus.map(verse => verse.id)).size, 50);
-  assert.equal(new Set(corpus.map(verse => [verse.chapter, verse.verse].join('.'))).size, 50);
+  assert.equal(corpus.length, 108);
+  assert.equal(new Set(corpus.map(verse => verse.id)).size, 108);
+  assert.equal(new Set(corpus.map(verse => [verse.chapter, verse.verse].join('.'))).size, 108);
   assert(corpus.every(verse => /[\u0900-\u097F]/.test(verse.sanskrit) && verse.meaning.length > 0));
   assert.deepEqual([...new Set(corpus.map(verse => verse.chapter))].sort((a,b) => a-b),
-    Array.from({length: 17}, (_, index) => index + 2));
+    Array.from({length: 18}, (_, index) => index + 1));
   assert.equal(corpus.find(verse => verse.id === 31).ref, '७.१४');
   const schedule = await page.evaluate(() => window.GITA_DATA.schedule);
-  assert.equal(schedule.length, 22);
+  assert.equal(schedule.length, 51);
   assert.deepEqual(schedule.at(-1).ids, corpus.map(verse => verse.id));
   for (const verse of corpus.slice(31)) assert(schedule.find(day => day.day === verse.day).ids.includes(verse.id));
   const readings = await page.evaluate(() => window.GITA_DATA.shlokas.map(window.GitaPada.lines));
@@ -48,16 +48,24 @@ try {
     const lines = readings[index];
     assert.deepEqual(lines.map(line => line.pause), ['', '।', '', '॥'], verse.ref);
     const joined = [0, 2].map(i => (lines[i].text + ' ' + lines[i + 1].text)
-      .replace(/्\s+अ/gu, '').replace(/्\s+आ/gu, 'ा')).join(' ');
+      .replace(/्\s+अ/gu, '').replace(/्\s+आ/gu, 'ा').replace(/्\s+इ/gu, 'ि')).join(' ');
     assert.equal(stripSpacing(joined), stripSpacing(verse.sanskrit), verse.ref);
-    const expected = ['2.20', '2.22', '11.32'].includes(`${verse.chapter}.${verse.verse}`) ? 11 : 8;
+    const expected = ['2.7', '2.20', '2.22', '2.70', '11.32', '15.15'].includes(`${verse.chapter}.${verse.verse}`) ? 11 : 8;
     for (const {text} of lines) {
       const vowels = [...text.matchAll(/[अआइईउऊऋॠऌएऐओऔािीुूृॄॢेैोौ]/gu)].length;
       const inherent = [...text.matchAll(/[क-ह](?![ािीुूृॄॢेैोौ्])/gu)].length;
       assert.equal(vowels + inherent, expected, verse.ref);
     }
   }
-  assert.equal(await page.locator('#chant-list .pada-line').count(), 200);
+  assert.equal(await page.locator('#chant-list .pada-line').count(), 432);
+  const syllableCounts = await page.evaluate(() => window.GITA_DATA.shlokas.map(verse => window.GitaPada.lines(verse).map(line => {
+    const parts = window.GitaPada.syllables(line.text);
+    return [parts.length, parts.map(part => part.before + part.text).join('') === line.text];
+  })));
+  for (const [index, verse] of corpus.entries()) {
+    const expected = ['2.7', '2.20', '2.22', '2.70', '11.32', '15.15'].includes(`${verse.chapter}.${verse.verse}`) ? 11 : 8;
+    assert.deepEqual(syllableCounts[index], Array.from({length: 4}, () => [expected, true]), verse.ref);
+  }
   const click = selector => page.locator(selector).click();
   const tab = name => click(`[data-tab="${name}"]`);
   const text = selector => page.locator(selector).textContent();
@@ -66,14 +74,14 @@ try {
   assert.deepEqual(await page.locator('#card-sanskrit .pada-line').allTextContents(), readings[0].map(line => line.text + line.pause));
   assert.equal(await text('#card-meaning'), corpus[0].meaning);
   await click('#btn-mastered');
-  assert.match(await text('#progress-count'), /1 \/ 50/);
+  assert.match(await text('#progress-count'), /१ \/ १०८/);
   await click('#btn-next');
   await click('#btn-prev');
   assert.match(await text('#btn-mastered'), /✓/);
   await tab('schedule');
   assert(await page.locator('#view-schedule').isVisible());
   await tab('reference');
-  assert.equal(await page.locator('.ref-card').count(), 50);
+  assert.equal(await page.locator('.ref-card').count(), 108);
   for (const query of ['13.2', '१३.२']) {
     await page.locator('#ref-search').fill(query);
     assert.equal(await page.locator('.ref-card').count(), 1);
@@ -86,12 +94,30 @@ try {
   await click('#pres-next');
   await click('#btn-close-pres');
 
+  await page.locator('#ref-search').fill('');
+  await page.locator('#ref-theme-select').selectOption('10');
+  await click('#btn-open-pres');
+  assert.match(await text('#pres-counter'), /गीता १\.१ \(१\/४\)/);
+  await click('#btn-close-pres');
+  await tab('chant');
+  await page.locator('#chant-theme-select').selectOption('1');
+  assert.equal(await page.locator('#chant-list .chant-item').count(), corpus.filter(verse => verse.theme === 1).length);
+
+  await click('[data-speed="fast"]');
+  await click('#pace-play');
+  await page.waitForFunction(() => document.querySelectorAll('#pace-verse .said').length >= 6);
+  assert.equal(await page.locator('#pace-verse .now').count(), 1);
+  assert.match(await text('#drone-toggle'), /रोक्नुहोस्/);
+  await click('#pace-play');
+  assert.match(await text('#drone-toggle'), /सुरु/);
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('gita-pacer-v1')).speed), 'fast');
+
   await tab('memory');
   const first = [...corpus].sort((a,b) => a.chapter-b.chapter || a.verse-b.verse)[0];
   const memoryKey = `${first.chapter}.${first.verse}`;
   await page.locator('#mem-chapter').selectOption(String(first.chapter));
   await click('#mem-start');
-  assert.match(await text('#mem-ref'), new RegExp('^' + memoryKey.replace('.', '\\.')));
+  assert.match(await text('#mem-ref'), new RegExp(`गीता ${first.ref} `));
   for (const [mode, validate] of [
     ['read', value => value.includes('अनुष्टुप्')],
     ['first', value => value.endsWith(' …') && value.length < first.sanskrit.length],
@@ -104,6 +130,7 @@ try {
   }
   await click('#mem-hint');
   assert.match(await text('#mem-prompt'), / …$/);
+  await page.locator('#mem-exercise details summary').click();
   await page.locator('#mem-answer').fill(first.sanskrit);
   await click('#mem-check');
   assert.equal(await text('#mem-feedback'), 'पाठ मिल्यो।');
@@ -113,6 +140,7 @@ try {
   const record = await page.evaluate(key => JSON.parse(localStorage.getItem('gita-memory-v2'))[key], memoryKey);
   assert.equal(record.attempts, 1);
   assert(record.due > Date.now());
+  await page.locator('.memory-panel > details summary').click();
   const backupEvent = page.waitForEvent('download');
   await click('#mem-export');
   const backup = await backupEvent;
@@ -125,7 +153,7 @@ try {
   await page.locator('#mem-session').selectOption('due');
   await page.waitForFunction(key => JSON.parse(localStorage.getItem('gita-memory-v2'))[key].due < Date.now(), memoryKey);
   await click('#mem-start');
-  assert.match(await text('#mem-ref'), /1\/1/);
+  assert.match(await text('#mem-ref'), /१\/१\)/);
 
   if (checkAudio) {
     await tab('chant');
@@ -177,14 +205,14 @@ ${errors.join('\n')}`, { cause: error });
     if (!name) return [];
     return (await (await caches.open(name)).keys()).map(request => request.url);
   });
-  for (const path of ['', 'app.js', 'memory.js', 'studio.js', 'shlokas-data.js', 'styles.css']) {
+  for (const path of ['', 'app.js', 'pacer.js', 'memory.js', 'studio.js', 'shlokas-data.js', 'styles.css']) {
     assert(cached.includes(new URL(path, app).href), `missing cached asset: ${path}`);
   }
   if (!useWebKit) await context.setOffline(true);
   assert((await page.goto(app.href)).ok());
-  assert.match(await text('#progress-count'), /1 \/ 50/);
+  assert.match(await text('#progress-count'), /१ \/ १०८/);
   await tab('memory');
-  assert.match(await text('#mem-stats'), /1\/50/);
+  assert.match(await text('#mem-stats'), /१\/१०८/);
   for (const width of [320, 360, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}px`);

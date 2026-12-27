@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bhagavad-gita-slokas-v3.2-sattva-1';
+const CACHE_NAME = 'bhagavad-gita-slokas-v4.2-sattva-1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS_TO_CACHE = [
   './app.js',
   './memory.js',
   './pada.js',
+  './pacer.js',
   './studio.js',
   './shlokas-data.js',
   './manifest.json',

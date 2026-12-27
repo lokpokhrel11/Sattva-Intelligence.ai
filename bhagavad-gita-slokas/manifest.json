@@ -1,14 +1,14 @@
 {
   "name": "Bhagavad Gītā Ślokas",
   "short_name": "Gītā Ślokas",
-  "description": "श्रीमद्भगवद्गीताका ५० महत्वपूर्ण दार्शनिक तथा आध्यात्मिक श्लोकहरू — कण्ठस्थ अभ्यास तथा प्रवचन मार्गदर्शिका",
+  "description": "श्रीमद्भगवद्गीताका १०८ महत्वपूर्ण दार्शनिक तथा आध्यात्मिक श्लोकहरू — कण्ठस्थ अभ्यास तथा प्रवचन मार्गदर्शिका",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FAF6EE",
-  "theme_color": "#B84A27",
+  "background_color": "#FFFFFF",
+  "theme_color": "#14214B",
   "lang": "ne",
   "categories": [
     "education",
