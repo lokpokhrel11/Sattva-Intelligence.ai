@@ -19,6 +19,15 @@
   let revealed = false;
   let verseScale = 1;
   let presIndex = 0;
+  let presShlokas = DATA.shlokas;
+
+  // Verses of one theme in the order of the text; every verse in app order for 'all'.
+  function versesForTheme(value) {
+    if (value === 'all') return [...DATA.shlokas];
+    return DATA.shlokas
+      .filter((s) => String(s.theme) === String(value))
+      .sort((a, b) => a.chapter - b.chapter || a.verse - b.verse);
+  }
 
   // DOM References
   const progressCountEl = document.getElementById('progress-count');
@@ -69,6 +78,7 @@
       opt.value = String(t.id);
       opt.textContent = t.title;
       refThemeSelect.appendChild(opt);
+      document.getElementById('chant-theme-select').appendChild(opt.cloneNode(true));
     });
   }
 
@@ -83,7 +93,7 @@
         : [...DATA.shlokas];
     } else if (val.startsWith('theme-')) {
       const themeId = Number(val.split('-')[1]);
-      filteredShlokas = DATA.shlokas.filter((s) => s.theme === themeId);
+      filteredShlokas = versesForTheme(themeId);
     }
     currentIndex = 0;
     revealed = false;
@@ -149,7 +159,7 @@
   function renderChanting() {
     const container = document.getElementById('chant-list');
     container.innerHTML = '';
-    DATA.shlokas.forEach((s) => {
+    versesForTheme(document.getElementById('chant-theme-select').value).forEach((s) => {
       const card = document.createElement('div');
       card.className = 'chant-item';
       card.innerHTML = `
@@ -232,13 +242,20 @@
     const container = document.getElementById('ref-list');
     container.innerHTML = '';
 
+    // A complete reference such as 13.2 finds that verse, not 13.28 as well.
+    const exactReference = DATA.shlokas.some((s) => `${s.chapter}.${s.verse}` === referenceQuery);
+    const matchesReference = (s) => {
+      const reference = `${s.chapter}.${s.verse}`;
+      return exactReference ? reference === referenceQuery : reference.startsWith(referenceQuery);
+    };
+
     const results = DATA.shlokas.filter((s) => {
       const matchesTheme = themeFilter === 'all' || String(s.theme) === themeFilter;
       const matchesQuery =
         !query ||
         s.sanskrit.toLowerCase().includes(query) ||
         s.meaning.toLowerCase().includes(query) ||
-        `${s.chapter}.${s.verse}`.includes(referenceQuery) ||
+        matchesReference(s) ||
         String(s.id) === referenceQuery;
       return matchesTheme && matchesQuery;
     });
@@ -275,14 +292,15 @@
   // Presentation Mode
   function openPresentation() {
     presIndex = 0;
+    presShlokas = versesForTheme(document.getElementById('ref-theme-select').value);
     document.getElementById('pres-overlay').classList.add('open');
     renderPresentationSlide();
   }
 
   function renderPresentationSlide() {
-    const s = DATA.shlokas[presIndex];
+    const s = presShlokas[presIndex];
     const themeObj = DATA.themes.find((t) => t.id === s.theme);
-    document.getElementById('pres-counter').textContent = `${presIndex + 1} / ${DATA.shlokas.length} • अध्याय ${s.ref}`;
+    document.getElementById('pres-counter').textContent = `${presIndex + 1} / ${presShlokas.length} • अध्याय ${s.ref}`;
     document.getElementById('pres-theme').textContent = themeObj ? themeObj.title : '';
     window.GitaPada.render(document.getElementById('pres-sanskrit'), s);
     document.getElementById('pres-meaning').textContent = s.meaning;
@@ -357,16 +375,17 @@
 
   document.getElementById('ref-search').addEventListener('input', renderReference);
   document.getElementById('ref-theme-select').addEventListener('change', renderReference);
+  document.getElementById('chant-theme-select').addEventListener('change', renderChanting);
   document.getElementById('btn-open-pres').addEventListener('click', openPresentation);
   document.getElementById('btn-close-pres').addEventListener('click', () => {
     document.getElementById('pres-overlay').classList.remove('open');
   });
   document.getElementById('pres-prev').addEventListener('click', () => {
-    presIndex = (presIndex - 1 + DATA.shlokas.length) % DATA.shlokas.length;
+    presIndex = (presIndex - 1 + presShlokas.length) % presShlokas.length;
     renderPresentationSlide();
   });
   document.getElementById('pres-next').addEventListener('click', () => {
-    presIndex = (presIndex + 1) % DATA.shlokas.length;
+    presIndex = (presIndex + 1) % presShlokas.length;
     renderPresentationSlide();
   });
 

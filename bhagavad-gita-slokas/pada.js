@@ -9,8 +9,7 @@
   }
 
   function render(target, verse) {
-    const longer = verse.chapter === 2 && [20, 22].includes(verse.verse) ||
-      verse.chapter === 11 && verse.verse === 32;
+    const longer = ['2.7', '2.20', '2.22', '2.70', '11.32', '15.15'].includes(`${verse.chapter}.${verse.verse}`);
     const meter = document.createElement('span');
     meter.className = 'pada-meter';
     meter.lang = 'ne';

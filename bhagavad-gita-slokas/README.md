@@ -1,12 +1,12 @@
 # Bhagavad Gītā Ślokas — Progressive Web App (PWA)
 
-An offline-capable, mobile-first Progressive Web App containing **50 selected Bhagavad Gītā ślokas from chapters 2–18** in Devanagari Sanskrit with concise Nepali meanings (*bhāvartha*), rhythmic chanting cadence markers (`|` and `||`), per-verse memorization tips, a built-in voice recorder, a 22-day memorization tracker, and a full-screen presentation mode.
+An offline-capable, mobile-first Progressive Web App containing **108 selected Bhagavad Gītā ślokas from all 18 chapters** in Devanagari Sanskrit with concise Nepali meanings (*bhāvartha*), rhythmic chanting cadence markers (`|` and `||`), per-verse memorization tips, a built-in voice recorder, a 51-day memorization tracker, and a full-screen presentation mode.
 
 ## Included Files
 - `index.html` — Main PWA shell and semantic layout
 - `styles.css` — Warm manuscript-inspired responsive styling
 - `app.js` — Interactive flashcard, swipe, voice memo, tracker, and presentation logic
-- `shlokas-data.js` — Complete structured dataset of all 50 ślokas, 9 themes, 22-day schedule, and 6 transition bridges
+- `shlokas-data.js` — Complete structured dataset of all 108 ślokas, 10 themes, 51-day schedule, and 9 transition bridges
 - `manifest.json` — Web App Manifest configured with app name **Bhagavad Gītā Ślokas** (`standalone` display)
 - `sw.js` — Service Worker for full offline caching on mobile devices
 - `icons/` — App icons (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `icon.svg`)
@@ -36,6 +36,14 @@ The 19 additions cover defined gaps in the first 31 verses. The selection follow
 
 The Sanskrit of each new verse was checked against the [IIT Kanpur Gita Supersite](https://www.gitasupersite.iitk.ac.in/srimad?language=dv&field_chapter_value=13&field_nsutra_value=2) and [the Sanskrit verse dataset at a pinned revision](https://github.com/gita/gita/blob/c6fce39595445768876ddbb8d1268a9c935e1d2b/data/verse.json), disregarding punctuation, line wrapping, and speaker labels. The app follows those sources in numbering the field-and-knower verse 13.2. The Nepali glosses and rehearsal cues were written for the app.
 
+## V4 selection of 108
+
+All 50 earlier verses, their IDs and saved progress are kept. IDs 51–108 add 50 verses from the 100-verse recitation PDF and eight others: 2.3, 3.42, 13.8, 14.26, 15.6, 16.1, 18.20 and 18.73. Three PDF verses are left out because a neighbouring verse carries the same point: 7.3, 8.5 and 9.2. Days 23–51 extend the schedule. Theme 10 frames the text through Arjuna's question and his final answer.
+
+All verses were compared with the pinned verse dataset above, ignoring punctuation, spacing and nasal spelling. In 18.66 the reading is now त्वा, as in the dataset and the PDF. In 8.7 the app keeps असंशयम्; the PDF source also records असंशयः. Chapter 13 follows the 35-verse numbering.
+
+The chanting list and lecture (प्रवचन) mode can each be limited to one theme, shown in the order of the text.
+
 ## Pāda-by-pāda reading
 
-Practice, chanting, reference, presentation, and revealed recall each display four metrical quarters. A small gap separates the two halves. The 47 anuṣṭubh verses have eight syllables per pāda. Verses 2.20, 2.22 and 11.32 have eleven and are labeled as belonging to the triṣṭubh family. Some break points display sandhi resolved across a pāda boundary for recitation. The running Sanskrit remains the basis for copying and typed recall.
+Practice, chanting, reference, presentation, and revealed recall each display four metrical quarters. A small gap separates the two halves. The 102 anuṣṭubh verses have eight syllables per pāda. Verses 2.7, 2.20, 2.22, 2.70, 11.32 and 15.15 have eleven and are labeled as belonging to the triṣṭubh family. Some break points display sandhi resolved across a pāda boundary for recitation. The running Sanskrit remains the basis for copying and typed recall.
