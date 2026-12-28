@@ -197,6 +197,18 @@ button { cursor: pointer; }
 .flashcard { touch-action: pan-y; }
 .meaning-box { margin-top: 20px; font-size: 1.05rem; line-height: 1.75; }
 .meaning-label { display: block; font-size: .85rem; color: var(--muted); }
+/* Key words */
+.word-list { margin-top: 18px; }
+.word-list:empty { display: none; }
+.word-list div { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
+.word-list dt { font-family: var(--font-serif); font-weight: 600; overflow-wrap: anywhere; }
+.word-list dd { color: var(--muted); }
+.ref-card .word-list { margin-top: 10px; font-size: .95rem; }
+.pres-body .word-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .3em 1.8em; margin: 0 0 2.2vh; font-size: clamp(.95rem, 1.5vw, 1.3rem); }
+.pres-body .word-list div { display: flex; gap: .5em; padding: 0; border: 0; }
+.pres-body .word-list dt { color: var(--gold); }
+.pres-body .word-list dd { color: var(--leaf-text); }
+
 .tip-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
 .tip-box strong { color: var(--ink); font-weight: 600; }
 .card-footer-actions { display: flex; gap: 10px; margin-top: 20px; }
@@ -305,9 +317,9 @@ button { cursor: pointer; }
 .pres-bottom { justify-content: center; }
 .pres-body { width: 100%; max-width: 1100px; margin: auto; text-align: center; }
 .presentation-overlay .badge-theme { color: var(--leaf-text); font-size: clamp(.95rem, 1.5vw, 1.25rem); }
-.pres-sanskrit { margin: 2.2vh 0; color: var(--gold); font-size: clamp(1.25rem, 3.4vw + .75rem, 3.4rem); line-height: 1.75; }
+.pres-sanskrit { margin: 2.2vh 0; color: var(--gold); font-size: clamp(1.25rem, min(3.4vw + .75rem, 5.2vh), 3.4rem); line-height: 1.6; }
 .pres-sanskrit .pada-meter { font-size: clamp(.8rem, 1.2vw, 1rem); }
-.pres-meaning { max-width: 44em; margin: 0 auto; font-size: clamp(1.05rem, 1.9vw, 1.6rem); line-height: 1.7; }
+.pres-meaning { max-width: 44em; margin: 0 auto; font-size: clamp(1.05rem, min(1.9vw, 3.1vh), 1.6rem); line-height: 1.7; }
 .presentation-overlay .nav-btn { background: none; border-color: var(--leaf-line); color: var(--leaf-text); }
 .presentation-overlay .present-launch-btn { background: var(--gold) !important; border-color: var(--gold) !important; color: #14214B !important; }
 

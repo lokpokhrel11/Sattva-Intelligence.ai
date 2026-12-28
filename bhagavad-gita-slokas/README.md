@@ -44,6 +44,10 @@ All verses were compared with the pinned verse dataset above, ignoring punctuati
 
 The chanting list and lecture (प्रवचन) mode can each be limited to one theme, shown in the order of the text.
 
+## Key words
+
+Each verse has `words`: three or four key words in verse order, with sandhi undone, and short Nepali meanings. They are shown wherever the verse is opened, and search covers them. They were written for this app and should be read by Lok before teaching from them.
+
 ## Guided recitation
 
 `pacer.js` lights each syllable in turn in the स्वर पाठ tab. A laghu syllable lasts one mātrā and a guru two, with rests after each pāda and each half. The mātrā is 380, 280 or 200 ms. These speeds are practical starting points, not tempos fixed by the tradition. The optional music is two original synthesized files in `audio/`: a tanpura, and the tanpura with a slow flute line on the notes of Bhūpālī. They play through an ordinary audio element, because iPhones mute or drop Web Audio in home-screen apps. The service worker answers byte-range requests, which Safari needs for sound.

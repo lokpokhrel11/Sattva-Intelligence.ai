@@ -27,6 +27,7 @@ function prompt(){
     target.textContent=padas.slice(0,Math.min(3,1+hints)).map(pada=>pada.text+pada.pause).join('\n')+' …';
   } else if(mode==='blank') target.textContent=w.map((word,i)=>i%3===1&&i>=hints?'____':word).join(' ');
   else target.textContent=hints?w.slice(0,hints).join(' ')+' …':'श्लोक स्मरण गर्नुहोस्।';
+  if(revealed) window.GitaPada.renderWords($('mem-words'), verse); else $('mem-words').replaceChildren();
   $('mem-meaning').textContent=revealed?verse.meaning:'';
 }
 function reveal(){if(!queue[index])return;revealed=true;prompt();$('mem-ratings').hidden=false;}

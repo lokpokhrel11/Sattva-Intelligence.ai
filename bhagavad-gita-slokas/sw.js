@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bhagavad-gita-slokas-v4.4-sattva-1';
+const CACHE_NAME = 'bhagavad-gita-slokas-v4.5-sattva-1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

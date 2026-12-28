@@ -35,6 +35,8 @@ try {
   assert.equal(new Set(corpus.map(verse => verse.id)).size, 108);
   assert.equal(new Set(corpus.map(verse => [verse.chapter, verse.verse].join('.'))).size, 108);
   assert(corpus.every(verse => /[\u0900-\u097F]/.test(verse.sanskrit) && verse.meaning.length > 0));
+  assert(corpus.every(verse => verse.words.length >= 3 && verse.words.length <= 4 &&
+    verse.words.every(({word, meaning}) => /[\u0900-\u097F]/.test(word) && /[\u0900-\u097F]/.test(meaning))));
   assert.deepEqual([...new Set(corpus.map(verse => verse.chapter))].sort((a,b) => a-b),
     Array.from({length: 18}, (_, index) => index + 1));
   assert.equal(corpus.find(verse => verse.id === 31).ref, '७.१४');
@@ -73,6 +75,7 @@ try {
   await click('#btn-reveal');
   assert.deepEqual(await page.locator('#card-sanskrit .pada-line').allTextContents(), readings[0].map(line => line.text + line.pause));
   assert.equal(await text('#card-meaning'), corpus[0].meaning);
+  assert.equal(await page.locator('#card-words dt').count(), corpus[0].words.length);
   await click('#btn-mastered');
   assert.match(await text('#progress-count'), /१ \/ १०८/);
   await click('#btn-next');

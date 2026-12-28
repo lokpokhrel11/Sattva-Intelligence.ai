@@ -27,6 +27,20 @@
     return longer ? 'त्रिष्टुभ्-वर्ग, ११ अक्षर प्रति पाद' : 'अनुष्टुप्, ८ अक्षर प्रति पाद';
   }
 
+  // Key words in the order of the verse, with sandhi undone, and their Nepali meanings.
+  function renderWords(target, verse) {
+    target.replaceChildren(...verse.words.map(({ word, meaning }) => {
+      const row = document.createElement('div');
+      const term = document.createElement('dt');
+      const gloss = document.createElement('dd');
+      term.textContent = word;
+      term.lang = 'sa';
+      gloss.textContent = meaning;
+      row.append(term, gloss);
+      return row;
+    }));
+  }
+
   function render(target, verse) {
     const meter = document.createElement('span');
     meter.className = 'pada-meter';
@@ -43,5 +57,5 @@
     target.replaceChildren(meter, ...rows);
   }
 
-  window.GitaPada = {lines, syllables, metre, render};
+  window.GitaPada = {lines, syllables, metre, render, renderWords};
 })();
