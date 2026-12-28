@@ -55,6 +55,7 @@
             <label>अभ्यास विधि<select id="mem-mode"><option value="read">पूर्ण पाठ</option><option value="first">प्रथम शब्द</option><option value="line">पहिलो पाद</option><option value="blank">रिक्त स्थान</option><option value="recall">पूर्ण स्मरण</option></select></label>
           </div>
           <div id="mem-prompt" class="sanskrit-verse" lang="sa"></div>
+          <dl id="mem-words" class="word-list" aria-label="मुख्य शब्दको अर्थ"></dl>
           <p id="mem-meaning"></p>
           <div class="memory-row"><button id="mem-hint" type="button">सङ्केत</button><button id="mem-reveal" type="button">मूल पाठ</button><button id="mem-skip" type="button">पछि</button></div>
           <div id="mem-ratings" hidden>
@@ -100,6 +101,7 @@
 
         <div id="verse-display" class="verse-display" style="display:none;">
           <div id="card-sanskrit" class="sanskrit-verse"></div>
+          <dl id="card-words" class="word-list" aria-label="मुख्य शब्दको अर्थ"></dl>
           <div class="meaning-box">
             <span class="meaning-label">भावार्थ</span>
             <span id="card-meaning"></span>
@@ -143,6 +145,7 @@
         </div>
         <p id="music-status" role="status"></p>
         <audio id="music-player" loop preload="auto" playsinline></audio>
+        <dl id="pace-words" class="word-list" aria-label="मुख्य शब्दको अर्थ"></dl>
         <p id="pace-meaning" class="meaning-box"></p>
       </div>
       <div class="recorder-card">
@@ -165,7 +168,7 @@
           <label id="volume-row">संगीतको ध्वनि <input id="drone-volume" type="range" min="0" max="100" value="70"></label>
           <label><input id="mix-drone" type="checkbox"> रेकर्डिङमा संगीत मिसाउनुहोस्</label>
           <p>हेडफोन प्रयोग गर्दा स्वर स्पष्ट हुन्छ। रेकर्डिङ उपकरणमै रहन्छ।</p>
-          <p>एप संस्करण ४.४</p>
+          <p>एप संस्करण ४.५</p>
           <a id="save-chant" hidden download>रेकर्डिङ सुरक्षित गर्नुहोस्</a>
         </div>
         <audio id="audio-player" class="audio-playback" controls style="display:none;"></audio>
@@ -205,6 +208,7 @@
     <div class="pres-body">
       <div id="pres-theme" class="badge-theme"></div>
       <div id="pres-sanskrit" class="pres-sanskrit"></div>
+      <dl id="pres-words" class="word-list" aria-label="मुख्य शब्दको अर्थ"></dl>
       <div id="pres-meaning" class="pres-meaning"></div>
     </div>
     <div class="pres-bottom">

@@ -61,6 +61,7 @@
       return row;
     });
     $('pace-verse').replaceChildren(...rows);
+    window.GitaPada.renderWords($('pace-words'), verse);
     $('pace-meaning').textContent = verse.meaning;
     showInfo();
   }

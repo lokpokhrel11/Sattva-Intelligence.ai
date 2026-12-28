@@ -123,6 +123,7 @@
       triggerBox.style.display = 'none';
       verseDisplay.style.display = 'block';
       window.GitaPada.render(document.getElementById('card-sanskrit'), item);
+      window.GitaPada.renderWords(document.getElementById('card-words'), item);
       document.getElementById('card-meaning').textContent = item.meaning;
       document.getElementById('card-tip').textContent = item.tip;
     }
@@ -263,6 +264,7 @@
         !query ||
         s.sanskrit.toLowerCase().includes(query) ||
         s.meaning.toLowerCase().includes(query) ||
+        s.words.some(({ word, meaning }) => word.includes(query) || meaning.includes(query)) ||
         matchesReference(s) ||
         String(s.id) === referenceQuery;
       return matchesTheme && matchesQuery;
@@ -277,10 +279,12 @@
           <button class="copy-mini-btn" data-copy-id="${s.id}">प्रतिलिपि</button>
         </div>
         <div class="sanskrit-verse"></div>
+        <dl class="word-list" aria-label="मुख्य शब्दको अर्थ"></dl>
         <div class="meaning-box"><span class="meaning-label">भावार्थ</span>${s.meaning}</div>
         <div class="tip-box"><strong>सम्झने सूत्र:</strong> ${s.tip}</div>
       `;
       window.GitaPada.render(card.querySelector('.sanskrit-verse'), s);
+      window.GitaPada.renderWords(card.querySelector('.word-list'), s);
       container.appendChild(card);
     });
 
@@ -289,6 +293,7 @@
         const s = DATA.shlokas.find((item) => item.id === Number(btn.getAttribute('data-copy-id')));
         const text = `${s.sanskrit}
 (${s.ref})
+शब्दार्थ: ${s.words.map(({ word, meaning }) => `${word} = ${meaning}`).join('; ')}
 भावार्थ: ${s.meaning}`;
         navigator.clipboard?.writeText(text);
         btn.textContent = 'प्रतिलिपि भयो ✓';
@@ -311,6 +316,7 @@
     document.getElementById('pres-counter').textContent = `गीता ${s.ref} (${nep(`${presIndex + 1}/${presShlokas.length}`)})`;
     document.getElementById('pres-theme').textContent = themeObj ? themeObj.title : '';
     window.GitaPada.render(document.getElementById('pres-sanskrit'), s);
+    window.GitaPada.renderWords(document.getElementById('pres-words'), s);
     document.getElementById('pres-meaning').textContent = s.meaning;
   }
 
